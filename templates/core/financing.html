@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load humanize i18n i18n_fields ui %}
+{% block title %}التمويل | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<header class="page-head"><div class="container">
+  <nav class="breadcrumb" aria-label="{% trans 'مسار التنقل' %}"><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><span aria-current="page">{% trans "التمويل" %}</span></nav>
+  <p class="eyebrow">{% trans "خطّط بثقة" %}</p>
+  <h1>{% trans "حاسبة التمويل العقاري" %}</h1>
+  <p class="lede">{% trans "قدّر قسطك الشهري باستخدام بياناتك، دون تسجيل أو إرسال معلومات شخصية." %}</p>
+</div></header>
+<section class="section section-tight">
+  <div class="container financing-layout">
+    <div class="financing-intro">
+      <h2>{% trans "تقدير أولي لخطتك" %}</h2>
+      <p class="muted">{% trans "أدخل سعر الوحدة والدفعة الأولى ومعدل الربح والمدة. تتحدث النتائج مباشرة، ويمكنك الانتقال إلى الحاسبات التفصيلية لمقارنة خيارات أكثر." %}</p>
+      <a class="btn btn-outline" href="{% url 'calculators' %}">{% icon "calc" 18 %} {% trans "استكشف جميع الحاسبات" %}</a>
+    </div>
+    <div class="card form-card financing-calculator" id="calculator">
+      <h2>{% trans "بيانات الحاسبة" %}</h2>
+      <p><label>{% trans "سعر الوحدة (ر.س)" %}<input type="number" id="calc-price" value="500000" min="0" dir="ltr"></label></p>
+      <p><label>{% trans "الدفعة الأولى %" %}<input type="number" id="calc-down" value="20" min="0" max="90" dir="ltr"></label></p>
+      <p><label>{% trans "نسبة الربح السنوية %" %}<input type="number" id="calc-rate" value="5.5" step="0.1" min="0" dir="ltr"></label></p>
+      <p><label>{% trans "المدة (سنوات)" %}<input type="number" id="calc-years" value="25" min="1" max="30" dir="ltr"></label></p>
+      <div class="calc-result financing-result" role="status" aria-live="polite">
+        <div><span>{% trans "القسط الشهري التقريبي" %}</span><strong id="calc-monthly">—</strong></div>
+        <div><span>{% trans "مبلغ التمويل" %}</span><strong id="calc-amount">—</strong></div>
+        <div><span>{% trans "الدفعة الأولى" %}</span><strong id="calc-downpay">—</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if partners %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><h2>{% trans "الجهات التمويلية" %}</h2></div>
+    <div class="cards-grid">
+      {% for partner in partners %}
+      <div class="card partner-card">
+        {% if partner.logo %}<img src="{{ partner.logo.url }}" alt="{{ partner|tf:"name" }}">{% endif %}
+        <h3>{{ partner|tf:"name" }}</h3>
+        {% if partner.description %}<p>{{ partner|tf:"description"|linebreaksbr }}</p>{% endif %}
+        {% if partner.url %}<a href="{{ partner.url }}" target="_blank" rel="noopener">{% trans "الموقع الرسمي" %} {% icon "arrow" 16 %}</a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container narrow center">
+    <h2>{% trans "تحتاج مساعدة في التمويل؟" %}</h2>
+    <p>{% trans "فريقنا يساعدك في فهم الخيارات وتجهيز الخطوة التالية." %} {% if site.phone %}{% trans "اتصل بنا على" %} <a href="tel:{{ site.phone }}" dir="ltr">{{ site.phone }}</a>.{% else %}<a href="{% url 'core:contact' %}">{% trans "تواصل معنا" %}</a>.{% endif %}</p>
+    <a class="btn btn-accent" href="{% url 'core:contact' %}">{% trans "تواصل مع فريق المبيعات" %}</a>
+  </div>
+</section>
+{% endblock %}

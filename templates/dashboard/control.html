@@ -1,0 +1,101 @@
+{% extends "dashboard/base_staff.html" %}
+{% load humanize money %}
+{% block title %}مركز الإدارة | {{ site.company_name_ar }}{% endblock %}
+{% block eyebrow %}للمدير فقط{% endblock %}
+{% block heading %}مركز الإدارة{% endblock %}
+{% block head_actions %}
+<div class="seg" role="group" aria-label="الفترة">
+  <a href="?p=7" {% if period == "7" %}aria-current="true"{% endif %}>7 أيام</a>
+  <a href="?p=30" {% if period == "30" %}aria-current="true"{% endif %}>30 يوماً</a>
+  <a href="?p=90" {% if period == "90" %}aria-current="true"{% endif %}>90 يوماً</a>
+</div>
+<a class="btn btn-outline btn-sm" href="{% url 'dashboard:executive' %}?p={{ period }}">ملخص الإدارة</a>
+<a class="btn btn-outline btn-sm" href="{% url 'dashboard:leads_export' %}">تصدير العملاء CSV</a>
+<a class="btn btn-outline btn-sm" href="{{ system.admin_url }}">لوحة الأدمن</a>
+{% endblock %}
+{% block staff_content %}
+{% if alerts %}
+<section class="card dash-box alert-box" aria-label="تنبيهات تحتاج تصرفاً">
+  <h2 class="h3">يحتاج انتباهك ({{ alerts|length }})</h2>
+  <ul class="alert-list">
+    {% for level, text, url, qs in alerts %}
+    <li class="alert-{{ level }}"><span class="alert-dot" aria-hidden="true"></span><a href="{% url url %}{{ qs }}">{{ text }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% else %}
+<section class="card dash-box alert-box alert-ok"><strong>كل شيء تمام.</strong> لا توجد تنبيهات حالياً.</section>
+{% endif %}
+
+<div class="kpi-grid">
+  <div class="kpi card"><span>عملاء جدد ({{ days }} يوماً)</span><strong>{{ n_cur }}</strong>
+    <small>{% if n_delta is None %}لا مقارنة سابقة{% elif n_delta >= 0 %}<b class="up">▲ {{ n_delta }}%</b> عن الفترة السابقة{% else %}<b class="down">▼ {{ n_delta }}%</b> عن الفترة السابقة{% endif %}</small></div>
+  <div class="kpi card"><span>صفقات مغلقة</span><strong>{{ won_cur }}</strong>
+    <small>{% if won_delta is None %}لا مقارنة سابقة{% elif won_delta >= 0 %}<b class="up">▲ {{ won_delta }}%</b>{% else %}<b class="down">▼ {{ won_delta }}%</b>{% endif %}</small></div>
+  <div class="kpi card"><span>معدل التحويل</span><strong>{{ conv }}%</strong><small>السابقة: {{ conv_prev }}%</small></div>
+  <div class="kpi card"><span>قيمة المبيعات</span><strong>{{ revenue|sar }}</strong><small>ر.س (الوحدات المرتبطة)</small></div>
+  <div class="kpi card{% if uncontacted %} kpi-alert{% endif %}"><span>متوسط أول تواصل</span><strong class="kpi-text">{{ response|default:"—" }}</strong><small>{% if response_prev %}السابقة: {{ response_prev }}{% else %}يُقاس من الآن{% endif %}</small></div>
+</div>
+
+<div class="dash-grid">
+  <div class="card dash-box">
+    <h2 class="h3">قمع التحويل</h2>
+    {% for f in funnel %}
+    <div class="funnel-row"><span>{{ f.label }}</span><div class="progress"><span style="width:{{ f.pct }}%"></span></div><strong>{{ f.n }}</strong></div>
+    {% endfor %}
+    <p class="muted small">يُحسب كل عميل في المرحلة التي وصل إليها وما قبلها. مفقود/مرفوض: {{ lost }}.</p>
+  </div>
+  <div class="card dash-box">
+    <h2 class="h3">أداء المصادر</h2>
+    <div class="table-wrap"><table class="units-table"><thead><tr><th>المصدر</th><th>عملاء</th><th>مغلقة</th><th>تحويل</th></tr></thead><tbody>
+      {% for s in sources %}<tr><td data-label="المصدر"><a href="{% url 'dashboard:leads' %}?source={{ s.source }}">{{ s.label }}</a></td><td data-label="عملاء">{{ s.n }}</td><td data-label="مغلقة">{{ s.won }}</td><td data-label="تحويل">{{ s.conv }}%</td></tr>
+      {% empty %}<tr><td colspan="4" class="muted">لا بيانات في هذه الفترة.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+</div>
+
+<div class="card dash-box" id="lost-reasons">
+  <h2 class="h3">أسباب خسارة العملاء ({{ days }} يوماً)</h2>
+  {% for r in lost_reasons %}
+  <div class="funnel-row"><span>{% if r.id %}<a href="{% url 'dashboard:leads' %}?status=lost&reason={{ r.id }}">{{ r.name }}</a>{% else %}<a href="{% url 'dashboard:leads' %}?status=lost&reason=none">{{ r.name }}</a>{% endif %}</span><div class="progress"><span style="width:{{ r.pct }}%"></span></div><strong>{{ r.n }} · {{ r.pct }}%</strong></div>
+  {% empty %}<p class="muted">لا عملاء مفقودون في هذه الفترة.</p>{% endfor %}
+</div>
+
+<div class="card dash-box">
+  <div class="box-head"><h2 class="h3">أداء الفريق</h2><a href="{% url 'dashboard:team' %}">إدارة الفريق ←</a></div>
+  <div class="table-wrap"><table class="units-table"><thead><tr><th>المندوب</th><th>مفتوحة</th><th>جدد ({{ days }}ي)</th><th>مغلقة</th><th>تحويل</th><th>أول تواصل</th><th>متابعات متأخرة</th></tr></thead><tbody>
+    {% for t in team %}<tr>
+      <td data-label="المندوب"><span class="lead-name"><span class="avatar avatar-sm" aria-hidden="true">{{ t.user.first_name|default:t.user.username|slice:":1"|upper }}</span><strong>{{ t.user.get_full_name|default:t.user.username }}</strong></span></td>
+      <td data-label="مفتوحة">{{ t.open }}</td><td data-label="جدد">{{ t.new }}</td>
+      <td data-label="مغلقة"><div class="mini-bar"><span style="width:{% widthratio t.won max_won 100 %}%"></span></div> {{ t.won }}</td>
+      <td data-label="تحويل">{% if t.conv is None %}—{% else %}{{ t.conv }}%{% endif %}</td>
+      <td data-label="أول تواصل">{{ t.response|default:"—" }}</td>
+      <td data-label="متأخرة">{% if t.overdue %}<span class="badge badge-warn">{{ t.overdue }}</span>{% else %}0{% endif %}</td>
+    </tr>{% empty %}<tr><td colspan="7" class="muted">لا يوجد مندوبون.</td></tr>{% endfor %}
+  </tbody></table></div>
+</div>
+
+<div class="dash-grid">
+  <div class="card dash-box">
+    <h2 class="h3">سجل تدقيق الأدمن</h2>
+    {% for e in audit %}
+    <div class="task-row"><span class="task-time">{{ e.action_time|date:"d/m H:i" }}</span><span><strong>{{ e.user.get_full_name|default:e.user.username }}</strong><small>{% if e.is_addition %}أضاف{% elif e.is_deletion %}حذف{% else %}عدّل{% endif %} · {{ e.content_type.name }} · {{ e.object_repr|truncatechars:40 }}</small></span></div>
+    {% empty %}<div class="empty-mini">لا إجراءات مسجّلة بعد.</div>{% endfor %}
+  </div>
+  <div class="card dash-box">
+    <h2 class="h3">آخر نشاط على العملاء</h2>
+    {% for a in recent_activity %}
+    <a class="task-row" href="{% url 'dashboard:lead_detail' a.lead_id %}"><span class="task-time">{{ a.created_at|date:"H:i" }}</span><span><strong>{{ a.lead.name }}</strong><small>{{ a.text|truncatechars:60 }}</small></span></a>
+    {% empty %}<div class="empty-mini">لا نشاط بعد.</div>{% endfor %}
+  </div>
+  <div class="card dash-box">
+    <h2 class="h3">حالة النظام</h2>
+    <dl class="sys-list">
+      <dt>قاعدة البيانات</dt><dd>{{ system.db }}</dd>
+      <dt>وضع التطوير (DEBUG)</dt><dd>{% if system.debug %}<span class="badge badge-warn">مفعّل، أوقفه في الإنتاج</span>{% else %}متوقف ✓{% endif %}</dd>
+      <dt>العملاء / المشاريع / الوحدات</dt><dd>{{ system.leads }} / {{ system.projects }} / {{ system.units }}</dd>
+      <dt>مستخدمو الفريق</dt><dd>{{ system.users }}</dd>
+    </dl>
+  </div>
+</div>
+{% endblock %}

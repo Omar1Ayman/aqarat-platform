@@ -1,0 +1,140 @@
+{% extends "admin/index.html" %}
+{% load admin_dashboard %}
+{% block coltype %}colM{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block content %}
+{% admin_dashboard_summary as overview %}
+<section class="admin-dashboard" aria-labelledby="admin-dashboard-title">
+  <header class="admin-dashboard-hero">
+    <div>
+      <p class="admin-dashboard-eyebrow">منصة عقارات · مركز التشغيل</p>
+      <h2 id="admin-dashboard-title">أهلاً {{ overview.welcome }}</h2>
+      <p>إدارة المشاريع والعملاء والمحتوى من مكان واحد.</p>
+    </div>
+    <div class="admin-dashboard-hero-actions">
+      {% if perms.cms.change_aboutpage %}
+      <a class="admin-dashboard-button admin-dashboard-button-light" href="{% url 'admin:cms_aboutpage_changelist' %}">إدارة صفحة من نحن</a>
+      {% endif %}
+      {% if overview.can_view_sales %}
+      <a class="admin-dashboard-button admin-dashboard-button-light" href="{% url 'dashboard:index' %}">لوحة المبيعات</a>
+      {% endif %}
+      <a class="admin-dashboard-button" href="{% url 'core:home' %}" target="_blank" rel="noopener">معاينة الموقع ↗</a>
+    </div>
+  </header>
+
+  {% if overview.metrics %}
+  <div class="admin-dashboard-metrics" aria-label="ملخص الأداء">
+    {% for metric in overview.metrics %}
+    <a class="admin-dashboard-metric tone-{{ metric.tone }}" href="{{ metric.url }}">
+      <span>{{ metric.label }}</span>
+      <strong>{{ metric.value }}</strong>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="admin-dashboard-columns">
+    <section class="admin-dashboard-panel" aria-labelledby="admin-quick-title">
+      <div class="admin-dashboard-panel-heading">
+        <div>
+          <p class="admin-dashboard-eyebrow">اختصارات</p>
+          <h3 id="admin-quick-title">إنجاز سريع</h3>
+        </div>
+      </div>
+      {% with first_links=overview.quick_links|slice:":4" extra_links=overview.quick_links|slice:"4:" %}
+      <div class="admin-dashboard-links">
+        {% for link in first_links %}
+        <a class="admin-dashboard-link{% if link.tone %} link-{{ link.tone }}{% endif %}" href="{{ link.url }}">
+          <span>{{ link.label }}</span>
+          <small>{{ link.description }}</small>
+        </a>
+        {% endfor %}
+      </div>
+      {% if extra_links %}
+      <details class="admin-dashboard-more-links">
+        <summary>بقية الاختصارات <span>{{ extra_links|length }}</span></summary>
+        <div class="admin-dashboard-links">
+          {% for link in extra_links %}
+          <a class="admin-dashboard-link{% if link.tone %} link-{{ link.tone }}{% endif %}" href="{{ link.url }}">
+            <span>{{ link.label }}</span>
+            <small>{{ link.description }}</small>
+          </a>
+          {% endfor %}
+        </div>
+      </details>
+      {% endif %}
+      {% endwith %}
+    </section>
+
+    <div class="admin-dashboard-side">
+      <section class="admin-dashboard-panel" aria-labelledby="admin-alerts-title">
+        <div class="admin-dashboard-panel-heading">
+          <div>
+            <p class="admin-dashboard-eyebrow">متابعة</p>
+            <h3 id="admin-alerts-title">تنبيهات تحتاج انتباهك</h3>
+          </div>
+        </div>
+        {% if overview.alerts %}
+        <ul class="admin-dashboard-alerts">
+          {% for alert in overview.alerts %}
+          <li class="alert-{{ alert.tone }}"><a href="{{ alert.url }}">{{ alert.label }}</a></li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="admin-dashboard-empty">لا توجد تنبيهات عاجلة حالياً.</p>
+        {% endif %}
+      </section>
+
+      {% if overview.can_view_sales %}
+      <section class="admin-dashboard-panel" aria-labelledby="admin-recent-title">
+        <div class="admin-dashboard-panel-heading">
+          <div>
+            <p class="admin-dashboard-eyebrow">CRM</p>
+            <h3 id="admin-recent-title">أحدث العملاء</h3>
+          </div>
+          <a href="{% url 'dashboard:leads' %}">عرض الكل</a>
+        </div>
+        {% if overview.recent_leads %}
+        <ul class="admin-dashboard-recent">
+          {% for item in overview.recent_leads %}
+          <li>
+            <a href="{{ item.url }}">
+              <span>{{ item.lead.name }}</span>
+              <small>{{ item.lead.get_status_display }}{% if item.lead.project %} · {{ item.lead.project.name }}{% endif %}</small>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="admin-dashboard-empty">لا يوجد عملاء لعرضهم.</p>
+        {% endif %}
+      </section>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% if app_list %}
+<details class="admin-dashboard-catalog">
+  <summary>
+    <span><strong>جميع أقسام الإدارة</strong><small>افتح للوصول إلى كل السجلات والمحتوى</small></span>
+    <span class="admin-dashboard-catalog-count">{{ app_list|length }} أقسام</span>
+  </summary>
+  <div class="admin-dashboard-app-grid">
+    {% for app in app_list %}
+    <section class="admin-dashboard-app">
+      <h3>{{ app.name }}</h3>
+      <ul>
+        {% for model in app.models %}
+        <li>
+          {% if model.admin_url %}<a href="{{ model.admin_url }}">{{ model.name }}</a>{% else %}<span>{{ model.name }}</span>{% endif %}
+          {% if model.add_url %}<a class="admin-dashboard-add" href="{{ model.add_url }}" aria-label="إضافة {{ model.name }}">+</a>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+</details>
+{% endif %}
+{% endblock %}

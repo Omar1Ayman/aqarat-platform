@@ -1,0 +1,17 @@
+{% load i18n i18n_fields ui %}
+{% if trust_stats or site.rega_licence and not site.rega_licence_expired or site.wafi_licence and not site.wafi_licence_expired %}
+<section class="trust-strip{% if section.background_image %} has-home-background{% endif %}" aria-label="{{ section.title|default:_('لماذا يثق بنا عملاؤنا') }}">
+  {% include "core/sections/_background.html" %}
+  <div class="container trust-inner">
+    {% for stat in trust_stats %}
+    <div class="trust-stat reveal"><strong data-count-text="{{ stat.value }}">{{ stat.value }}</strong><span>{{ stat|tf:"label" }}</span></div>
+    {% endfor %}
+    {% if site.rega_licence and not site.rega_licence_expired %}
+    <div class="trust-licence reveal">{% icon "shield" 26 %}<div><strong>{% trans "مرخّص من الهيئة العامة للعقار" %}</strong><span dir="ltr">{{ site.rega_licence }}</span></div></div>
+    {% endif %}
+    {% if site.wafi_licence and not site.wafi_licence_expired %}
+    <div class="trust-licence reveal">{% icon "award" 26 %}<div><strong>{% trans "ترخيص وافي للبيع على الخارطة" %}</strong><span dir="ltr">{{ site.wafi_licence }}</span></div></div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}

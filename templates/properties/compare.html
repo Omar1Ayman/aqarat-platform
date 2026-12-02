@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load i18n money i18n_fields ui %}
+{% block title %}{% trans "قارن المشاريع" %} | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<header class="page-head"><div class="container">
+  <nav class="breadcrumb" aria-label="{% trans 'مسار التنقل' %}"><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><span aria-current="page">{% trans "قارن المشاريع" %}</span></nav>
+  <p class="eyebrow">{% trans "قرار أوضح" %}</p>
+  <h1>{% trans "قارن المشاريع" %}</h1>
+  <p class="lede">{% trans "اختر حتى 3 مشاريع وسنضعها جنباً إلى جنب، مع تمييز أفضل قيمة في كل بند." %}</p>
+</div></header>
+<section class="section section-tight">
+  <div class="container">
+    {% if all_projects %}
+    <form method="get" class="card compare-picker" aria-label="{% trans 'اختيار المشاريع للمقارنة' %}">
+      {% for p in all_projects %}
+      <label class="compare-check"><input type="checkbox" name="p" value="{{ p.slug }}" {% if p.slug in selected %}checked{% endif %}> {{ p|tf:"name" }}</label>
+      {% endfor %}
+      <button class="btn btn-accent btn-sm">{% trans "قارن" %}</button>
+    </form>
+
+    {% if projects %}
+    <div class="table-wrap card compare-wrap" tabindex="0" role="region" aria-label="{% trans 'جدول المقارنة' %}">
+      <table class="units-table compare-table">
+        <thead><tr><th scope="col"><span class="sr-only">{% trans "البند" %}</span></th>{% for p in projects %}<th scope="col"><a href="{{ p.get_absolute_url }}">{{ p|tf:"name" }}</a></th>{% endfor %}</tr></thead>
+        <tbody>
+          <tr><th scope="row">{% trans "الحي" %}</th>{% for p in projects %}<td>{{ p.district|tf:"name" }} - {{ p.district|tf:"city" }}</td>{% endfor %}</tr>
+          <tr><th scope="row">{% trans "حالة المشروع" %}</th>{% for p in projects %}<td><span class="badge badge-{{ p.status }}">{{ p.get_status_display }}</span></td>{% endfor %}</tr>
+          <tr data-best="max"><th scope="row">{% trans "نسبة الإنجاز" %}</th>{% for p in projects %}<td data-val="{{ p.completion_percent }}">{{ p.completion_percent }}%</td>{% endfor %}</tr>
+          <tr data-best="min"><th scope="row">{% trans "الأسعار تبدأ من" %}</th>{% for p in projects %}<td data-val="{{ p.starting_price|default_if_none:''|stringformat:'s' }}">{% if p.starting_price %}{{ p.starting_price|sar }} {% trans "ر.س" %}{% else %}—{% endif %}</td>{% endfor %}</tr>
+          <tr data-best="max"><th scope="row">{% trans "الوحدات المتاحة" %}</th>{% for p in projects %}<td data-val="{{ p.available_count }}">{{ p.available_count }}</td>{% endfor %}</tr>
+          <tr data-best="min"><th scope="row">{% trans "أقل سعر وحدة" %}</th>{% for p in projects %}<td data-val="{{ p.min_price|default_if_none:''|stringformat:'s' }}">{% if p.min_price %}{{ p.min_price|sar }} {% trans "ر.س" %}{% else %}—{% endif %}</td>{% endfor %}</tr>
+          <tr><th scope="row">{% trans "أعلى سعر وحدة" %}</th>{% for p in projects %}<td>{% if p.max_price %}{{ p.max_price|sar }} {% trans "ر.س" %}{% else %}—{% endif %}</td>{% endfor %}</tr>
+          <tr><th scope="row">{% trans "المساحات" %}</th>{% for p in projects %}<td>{% if p.min_area %}{{ p.min_area }} - {{ p.max_area }} {% trans "م²" %}{% else %}—{% endif %}</td>{% endfor %}</tr>
+          <tr><th scope="row">{% trans "خطط الدفع" %}</th>{% for p in projects %}<td>{% for plan in p.plan_list %}{{ plan|tf:"name" }}<br>{% empty %}—{% endfor %}</td>{% endfor %}</tr>
+          <tr><th scope="row"><span class="sr-only">{% trans "إجراء" %}</span></th>{% for p in projects %}<td><a class="btn btn-sm btn-accent" href="{% url 'crm:book' p.slug %}">{% trans "احجز معاينة" %}</a></td>{% endfor %}</tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="compare-hint">{% icon "star" 16 %} {% trans "النجمة تعني أفضل قيمة في البند بين المشاريع المختارة." %}</p>
+    {% else %}
+    <div class="card empty-state" style="margin-top:var(--s5)">{% icon "scale" 40 %}<strong>{% trans "اختر مشروعين على الأقل" %}</strong><p>{% trans "حدّد المشاريع من الأعلى ثم اضغط «قارن» لترى الفروق بوضوح." %}</p></div>
+    {% endif %}
+    {% else %}
+    <div class="card empty-state">{% icon "building" 40 %}<strong>{% trans "لا توجد مشاريع للمقارنة حالياً" %}</strong><p>{% trans "تصفّح المشاريع المنشورة، ثم عُد إلى هنا لمقارنتها." %}</p><a class="btn btn-accent" href="{% url 'properties:list' %}">{% trans "تصفح المشاريع" %}</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

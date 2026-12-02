@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n i18n_fields %}
+{% block title %}{% trans "تواصل واتساب" %} - {{ project|tf:"name" }} | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <h1>{% trans "خطوة أخيرة قبل الواتساب" %}</h1>
+    <p class="muted">{% trans "سجّل بياناتك عشان فريق المبيعات يقدر يرد عليك حتى لو ما كتبت شي في الواتساب." %}</p>
+    <form method="post" class="card form-card">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-accent btn-block">{% trans "متابعة إلى واتساب" %}</button>
+    </form>
+    <p class="center" style="margin-top:14px">
+      <a href="{% url 'crm:wa_skip' project.slug %}{% if unit %}?unit={{ unit.pk }}{% endif %}" class="muted">{% trans "تخطي والانتقال مباشرة" %}</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

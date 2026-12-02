@@ -1,0 +1,6 @@
+{% load media %}
+{% if section.background_image %}
+<div class="home-section-background" aria-hidden="true">
+  <img src="{{ section.background_image|webp_url }}" alt="" loading="lazy" decoding="async">
+</div>
+{% endif %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n static ui %}
+{% block title %}{% trans "خريطة المشاريع" %} | {{ site.company_name_ar }}{% endblock %}
+{% block extra_head %}
+{% if markers %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+{% endif %}
+{% endblock %}
+{% block content %}
+<header class="page-head{% if site.hero_image %} page-head--image{% endif %}">
+  {% include "partials/page_head_image.html" %}
+  <div class="container">
+  <nav class="breadcrumb" aria-label="{% trans 'مسار التنقل' %}"><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><span aria-current="page">{% trans "خريطة المشاريع" %}</span></nav>
+  <p class="eyebrow">{% trans "اعرف الموقع" %}</p>
+  <h1>{% trans "خريطة المشاريع" %}</h1>
+  <p class="lede">{% trans "اضغط على مشروع من القائمة لتراه على الخريطة، أو اضغط على العلامة لفتح التفاصيل." %}</p>
+</div></header>
+<section class="section section-tight">
+  <div class="container">
+    {% if markers %}
+    <div class="map-layout">
+      <div class="map-side" id="map-side" role="list" aria-label="{% trans 'قائمة المشاريع' %}"></div>
+      <div id="projects-map" class="project-map projects-map-page" role="application" aria-label="{% trans 'خريطة المشاريع' %}"></div>
+    </div>
+    {{ markers|json_script:"projects-map-data" }}
+    <p class="muted small" style="margin-top:var(--s3)">{% trans "الخريطة: OpenStreetMap. تظهر المشاريع التي أدخل فريق المبيعات إحداثياتها." %}</p>
+    <script src="{% static 'js/projects_map.js' %}" defer></script>
+    {% else %}
+    <div class="card empty-state">
+      {% icon "pin" 40 %}
+      <strong>{% trans "الخريطة غير متاحة حالياً" %}</strong>
+      <p>{% trans "ستظهر هنا المشاريع بعد إضافة إحداثيات مواقعها." %}</p>
+      <a class="btn btn-accent" href="{% url 'properties:list' %}">{% trans "تصفح المشاريع" %}</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

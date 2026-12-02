@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load humanize i18n i18n_fields media money ui %}
+{% block title %}{{ project|tf:"name" }} | {{ site.company_name_ar }}{% endblock %}
+{% block og_title %}{{ project|tf:"name" }}{% endblock %}
+{% block og_description %}{{ project|tf:"description"|truncatewords:25 }}{% endblock %}
+{% if project.cover %}{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{{ project.cover|webp_url }}{% endblock %}{% endif %}
+{% block body_class %}project-page{% endblock %}
+{% block mobile_bar_extra %}<a href="#book" class="mb-book">{% icon "calendar" 20 %}<span>{% trans "احجز معاينة" %}</span></a>{% endblock %}
+{% block extra_head %}
+{% if has_map %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+{% endif %}
+{% endblock %}
+{% block content %}
+<section class="project-hero">
+  <div class="ph-bg" aria-hidden="true">{% if project.cover %}<img src="{{ project.cover|webp_url }}" alt="" fetchpriority="high" decoding="async">{% endif %}<span class="hero-shade"></span><span class="hero-pattern"></span></div>
+  <div class="container ph-inner">
+    <nav class="breadcrumb breadcrumb-light" aria-label="{% trans 'مسار التنقل' %}"><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><a href="{% url 'properties:list' %}">{% trans "المشاريع" %}</a><span aria-hidden="true">/</span><span aria-current="page">{{ project|tf:"name" }}</span></nav>
+    <span class="badge badge-{{ project.status }}">{{ project.get_status_display }}</span>
+    <h1>{{ project|tf:"name" }} <button type="button" class="fav-btn fav-hero" data-fav-type="project" data-fav-id="{{ project.slug }}" aria-label="{% trans "أضف للمفضلة" %}" aria-pressed="false">{% icon "heart" 20 %}</button></h1>
+    <p class="ph-loc">{% icon "pin" 18 %} {{ project.district|tf:"name" }} - {{ project.district|tf:"city" }}</p>
+  </div>
+</section>
+<section class="facts-bar" aria-label="{% trans 'ملخص المشروع' %}">
+  <dl class="container facts-inner">
+    {% if project.starting_price %}<div><dt>{% trans "الأسعار تبدأ من" %}</dt><dd class="price">{{ project.starting_price|sar }} <small>{% trans "ر.س" %}</small></dd></div>{% endif %}
+    {% if facts.avg_ppm %}<div><dt>{% trans "متوسط سعر المتر" %}</dt><dd>{{ facts.avg_ppm|num0 }} <small>{% trans "ر.س/م²" %}</small></dd></div>{% endif %}
+    <div><dt>{% trans "وحدات متاحة" %}</dt><dd>{{ available_count }} <small>/ {{ facts.total }}</small></dd></div>
+    {% if facts.min_area %}<div><dt>{% trans "المساحات" %}</dt><dd>{% if facts.min_area == facts.max_area %}{{ facts.min_area }}{% else %}{{ facts.min_area }}-{{ facts.max_area }}{% endif %} <small>{% trans "م²" %}</small></dd></div>{% endif %}
+    {% if facts.min_beds is not None %}<div><dt>{% trans "غرف النوم" %}</dt><dd>{% if facts.min_beds == facts.max_beds %}{{ facts.min_beds }}{% else %}{{ facts.min_beds }}-{{ facts.max_beds }}{% endif %}</dd></div>{% endif %}
+    {% if project.status != 'ready' %}<div><dt>{% trans "نسبة الإنجاز" %}</dt><dd>{{ project.completion_percent }}<small>%</small></dd></div>{% endif %}
+  </dl>
+</section>
+
+<nav class="page-nav" aria-label="{% trans 'أقسام الصفحة' %}"><div class="container page-nav-in">
+  <a href="#units">{% trans "الوحدات" %}</a>
+  {% if payment_plans %}<a href="#plans">{% trans "خطط الدفع" %}</a>{% endif %}
+  {% if has_map or project.map_embed_url %}<a href="#location">{% trans "الموقع" %}</a>{% endif %}
+  {% if project.images.all %}<a href="#gallery">{% trans "الصور" %}</a>{% endif %}
+  <a href="#book" class="pn-cta">{% icon "calendar" 16 %} {% trans "احجز معاينة" %}</a>
+</div></nav>
+
+<section class="section section-alt" id="units">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">{% trans "اختر وحدتك" %}</p><h2>{% trans "الوحدات" %}</h2></div>
+      {% if units %}<label class="sort-box"><span>{% trans "رتّب حسب" %}</span><select data-unit-sort aria-label="{% trans 'ترتيب الوحدات' %}">
+        <option value="">{% trans "الافتراضي" %}</option><option value="price-asc">{% trans "الأرخص أولاً" %}</option><option value="price-desc">{% trans "الأغلى أولاً" %}</option><option value="ppm-asc">{% trans "الأقل سعراً للمتر" %}</option><option value="area-desc">{% trans "الأكبر مساحة" %}</option></select></label>{% endif %}</div>
+    {% if units %}
+    <div class="chips" role="group" aria-label="{% trans 'تصفية الوحدات' %}" data-unit-filter>
+      <button type="button" class="chip is-on" data-f="all" aria-pressed="true">{% trans "الكل" %}</button>
+      <button type="button" class="chip" data-f="available" aria-pressed="false">{% trans "المتاحة فقط" %}</button>
+      {% for b in facts.bed_options %}<button type="button" class="chip" data-f="beds" data-v="{{ b }}" aria-pressed="false">{{ b }} {% trans "غرف" %}</button>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="unit-grid" data-unit-grid>
+      {% for unit in units %}
+      {% include "partials/unit_card.html" with book_here=True %}
+      {% empty %}
+      <div class="empty-state grid-all">{% icon "building" 36 %}<strong>{% trans "الوحدات قيد التجهيز" %}</strong><p>{% trans "سنعلن عن الوحدات المتاحة قريباً. اترك بياناتك ليصلك الجديد أولاً." %}</p></div>
+      {% endfor %}
+    </div>
+    <div class="empty-state" data-units-empty hidden>{% icon "search" 32 %}<strong>{% trans "لا توجد وحدات بهذا الفلتر" %}</strong></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container project-layout">
+    <div>
+      {% if project.description %}<p class="lead">{{ project|tf:"description"|linebreaksbr }}</p>{% endif %}
+
+      <section class="project-visit-intro" aria-labelledby="project-visit-title">
+        <p class="visit-eyebrow">{% trans "زيارتك تبدأ هنا" %}</p>
+        <h2 id="project-visit-title">{% trans "خطّط لمعاينة المشروع" %}</h2>
+        <p>{% trans "اختر الوحدة والوقت المناسبين من نموذج الحجز، وسجّل بيانات التواصل لإرسال طلبك." %}</p>
+        <div class="visit-availability">
+          <span>{% trans "الوحدات المتاحة حالياً" %}</span>
+          <strong>{{ available_count }}</strong>
+        </div>
+        <ol class="visit-steps">
+          <li><span>1</span><div><strong>{% trans "اختر الوحدة" %}</strong><small>{% trans "يمكنك تركها فارغة إذا لم تحدد خيارك بعد." %}</small></div></li>
+          <li><span>2</span><div><strong>{% trans "حدد اليوم والوقت" %}</strong><small>{% trans "تظهر الأوقات المتاحة بعد اختيار اليوم." %}</small></div></li>
+          <li><span>3</span><div><strong>{% trans "أرسل طلبك" %}</strong><small>{% trans "سنستخدم بيانات التواصل لمتابعة طلب المعاينة." %}</small></div></li>
+        </ol>
+        {% if site.phone %}<a class="visit-phone" href="tel:{{ site.phone }}">{% icon "phone" 18 %}<span>{% trans "تفضّل الاتصال؟" %} <bdi dir="ltr">{{ site.phone }}</bdi></span></a>{% endif %}
+      </section>
+
+      {% if project.status != 'ready' %}
+      <h2 class="block-title">{% trans "متابعة الإنشاءات" %}</h2>
+      <div class="progress big"><span style="width:{{ project.completion_percent }}%"></span></div>
+      <p class="muted small">{% trans "نسبة الإنجاز" %} {{ project.completion_percent }}%</p>
+      {% if project.construction_updates.all %}
+      <ol class="timeline">
+        {% for update in project.construction_updates.all %}
+        <li class="timeline-item">
+          <span class="timeline-date" dir="ltr">{{ update.date }}</span>
+          <div class="timeline-body card">
+            <div class="timeline-head"><strong>{{ update|tf:"title" }}</strong><span class="badge badge-accent">{{ update.percent }}%</span></div>
+            {% if update.image %}<img src="{{ update.image|webp_url }}" alt="{{ update|tf:"title" }}" loading="lazy" class="timeline-img">{% endif %}
+            {% if update.body %}<p>{{ update|tf:"body"|linebreaksbr }}</p>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+      {% endif %}
+
+      {% if tours %}
+      <h2 class="block-title">{% trans "الجولات الافتراضية والفيديو" %}</h2>
+      <div class="tours-grid">
+        {% for tour in tours %}
+        <figure class="tour-card card">
+          <div class="tour-frame">
+            <iframe src="{{ tour.embed_url }}" loading="lazy" allowfullscreen
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    sandbox="allow-scripts allow-same-origin allow-presentation"
+                    title="{{ tour|tf:"title" }}"></iframe>
+          </div>
+          <figcaption><span class="badge badge-accent">{{ tour.get_kind_display }}</span> {{ tour|tf:"title" }}{% if tour.unit %} - {% trans "وحدة" %} {{ tour.unit.unit_number }}{% endif %}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if project.images.all %}
+      <h2 class="block-title" id="gallery">{% trans "معرض الصور" %}</h2>
+      <div class="gallery" data-gallery>
+        {% for image in project.images.all %}<a href="{{ image.image|webp_url }}" class="g-item" data-lightbox aria-label="{% trans 'تكبير الصورة' %} {{ forloop.counter }}"><img src="{{ image.image|thumb_url:480 }}" alt="{{ image.caption|default:project.name }}" width="480" height="320" loading="lazy" decoding="async"></a>{% endfor %}
+      </div>
+      {% endif %}
+
+      {% if project.floor_plans.all %}
+      <h2 class="block-title">{% trans "المخططات" %}</h2>
+      <div class="gallery">
+        {% for plan in project.floor_plans.all %}<figure><img src="{{ plan.image|webp_url }}" alt="{{ plan.title }}" loading="lazy"><figcaption>{{ plan.title }}</figcaption></figure>{% endfor %}
+      </div>
+      {% endif %}
+
+      {% if payment_plans %}
+      <h2 class="block-title" id="plans">{% trans "خطط الدفع" %}</h2>
+      <div class="table-wrap card">
+        <table class="units-table">
+          <thead><tr><th>{% trans "الخطة" %}</th><th>{% trans "الدفعة الأولى" %}</th><th>{% trans "الأقساط" %}</th><th><span class="sr-only">{% trans "إجراءات" %}</span></th></tr></thead>
+          <tbody>
+            {% for plan in payment_plans %}
+            <tr>
+              <td data-label="{% trans 'الخطة' %}">{{ plan|tf:"name" }}{% if plan.notes %}<br><span class="muted small">{{ plan|tf:"notes" }}</span>{% endif %}</td>
+              <td data-label="{% trans 'الدفعة الأولى' %}">{{ plan.down_payment_percent }}%</td>
+              <td data-label="{% trans 'الأقساط' %}">{{ plan.months }} {% trans "قسط شهري" %}</td>
+              <td data-label=""><a class="btn btn-sm btn-outline" href="{% url 'calculators' %}?plan={{ plan.pk }}{% if project.starting_price %}&plan_price={{ project.starting_price }}{% endif %}">{% trans "احسب" %}</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+
+      {% if has_map %}
+      <h2 class="block-title" id="location">{% trans "الموقع والأماكن القريبة" %}</h2>
+      <div id="project-map" class="project-map" data-lat="{{ project.latitude }}" data-lon="{{ project.longitude }}"
+           data-name="{{ project|tf:"name" }}"></div>
+      {{ nearby_places|json_script:"nearby-places-data" }}
+      <p class="muted small">{% trans "الخريطة: OpenStreetMap - الأماكن القريبة يضيفها فريق المبيعات من لوحة التحكم." %}</p>
+      {% elif project.map_embed_url %}
+      <h2 class="block-title" id="location">{% trans "الموقع" %}</h2>
+      <div class="map-embed"><iframe src="{{ project.map_embed_url }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      {% endif %}
+    </div>
+
+    <aside class="card project-side" id="book" aria-labelledby="project-booking-title">
+      {% if project.rega_licence or project.wafi_licence %}
+      <div class="licence-box">
+        <h3>{% trans "تراخيص المشروع" %}</h3>
+        {% if project.rega_licence %}<p>{% trans "ترخيص الهيئة العامة للعقار (REGA)" %}: <span dir="ltr">{{ project.rega_licence }}</span></p>{% endif %}
+        {% if project.wafi_licence %}<p>{% trans "ترخيص وافي (البيع على الخارطة)" %}: <span dir="ltr">{{ project.wafi_licence }}</span></p>{% endif %}
+        <p class="muted small">{% trans "تحقق من صحة التراخيص عبر المنصات الرسمية للهيئة العامة للعقار قبل التعاقد." %}</p>
+      </div>
+      {% endif %}
+      <p class="booking-eyebrow">{% trans "موعدك القادم" %}</p>
+      <h2 class="block-title" id="project-booking-title">{% trans "احجز معاينة" %}</h2>
+      <p class="muted small">{% blocktrans %}وحدة متاحة حالياً: {{ available_count }}{% endblocktrans %}</p>
+      <form method="post" action="{% url 'crm:book' project.slug %}" data-project="{{ project.slug }}" data-loading-form>
+        {% csrf_token %}
+        {{ booking_form.as_p }}
+        <button class="btn btn-accent btn-block"><span class="btn-label">{% trans "أرسل طلب المعاينة" %}</span><span class="btn-spin" aria-hidden="true"></span></button>
+      </form>
+      <a class="btn btn-outline btn-block" href="{% url 'crm:wa_capture' project.slug %}">{% trans "استفسر واتساب" %}</a>
+      <a class="btn btn-outline btn-block" href="{% url 'compare' %}?p={{ project.slug }}">{% trans "قارن هذا المشروع" %}</a>
+      <a class="btn btn-outline btn-block" href="{% url 'properties:brochure' project.slug %}" target="_blank" rel="noopener">{% icon "download" 18 %} {% trans "حمّل كتيّب المشروع (PDF)" %}</a>
+      <a class="btn btn-outline btn-block" target="_blank" rel="noopener" href="https://wa.me/?text={% filter urlencode %}{{ project|tf:"name" }} - {{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endfilter %}">{% trans "شارك المشروع على واتساب" %}</a>
+    </aside>
+  </div>
+</section>
+
+{% endblock %}

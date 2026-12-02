@@ -1,0 +1,22 @@
+# البيئة والأسرار
+.env
+.env.*
+!.env.example
+*.local
+.venv/
+.vercel/
+
+# قواعد بيانات محلية
+db.sqlite3
+*.sqlite3
+
+# ملفات مولّدة
+/staticfiles/
+/media/
+/logs/
+__pycache__/
+*.py[cod]
+
+# النسخ الاحتياطية
+*-backups/
+*.sql.gz

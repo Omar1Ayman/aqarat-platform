@@ -1,0 +1,99 @@
+{% extends "dashboard/base_staff.html" %}
+{% load humanize money %}
+{% block title %}لوحة التحكم | {{ site.company_name_ar }}{% endblock %}
+{% block heading %}لوحة التحكم{% endblock %}
+{% block head_actions %}<a class="btn btn-accent btn-sm" href="{% url 'dashboard:lead_create' %}">+ عميل جديد</a>
+<a class="btn btn-outline btn-sm" href="{% url 'admin:index' %}">الأدمن</a>{% endblock %}
+{% block staff_content %}
+{% if overdue_followups %}
+<section class="next-step" aria-label="الخطوة التالية"><div><span class="ns-label">الخطوة التالية</span><h2>عندك {{ overdue_followups }} متابعة متأخرة</h2><p>اتصل بالعملاء دول الأول. كل ما تتأخر، فرصة البيع بتقل.</p></div><a class="btn btn-accent" href="{% url 'dashboard:followups' %}">ابدأ المتابعات</a></section>
+{% elif new_leads %}
+<section class="next-step" aria-label="الخطوة التالية"><div><span class="ns-label">الخطوة التالية</span><h2>عندك {{ new_leads }} عميل جديد لم يتم التواصل معه</h2><p>أول مكالمة في أول ساعة بتفرق كتير. افتح العميل واتصل أو ابعت واتساب.</p></div><a class="btn btn-accent" href="{% url 'dashboard:leads' %}?status=new">افتح العملاء الجدد</a></section>
+{% elif unassigned %}
+<section class="next-step" aria-label="الخطوة التالية"><div><span class="ns-label">الخطوة التالية</span><h2>{{ unassigned }} عميل بدون مندوب</h2><p>اسند كل عميل لمندوب عشان ما يضيعش.</p></div><a class="btn btn-accent" href="{% url 'dashboard:leads' %}?who=unassigned">اسند الآن</a></section>
+{% elif match_alerts_total %}
+<section class="next-step" aria-label="الخطوة التالية"><div><span class="ns-label">الخطوة التالية</span><h2>{{ match_alerts_total }} وحدة جديدة تناسب عملاءك</h2><p>نزلت وحدات هذا الأسبوع مطابقة لطلبات عملاء عندك. ابعت الرابط لهم قبل المنافسين.</p></div><a class="btn btn-accent" href="#match-alerts">شوف الوحدات</a></section>
+{% else %}
+<section class="next-step is-calm" aria-label="الخطوة التالية"><div><span class="ns-label">الخطوة التالية</span><h2>كل شيء تحت السيطرة</h2><p>مفيش متابعات متأخرة ولا عملاء منتظرين. شارك رابط مشروع على واتساب أو أضف عميل جديد.</p></div><a class="btn btn-outline" href="{% url 'dashboard:lead_create' %}">+ عميل جديد</a></section>
+{% endif %}
+{% if match_alerts %}
+<section class="card dash-box" id="match-alerts" aria-label="وحدات جديدة تناسب عملاءك">
+  <h3>وحدات جديدة تناسب عملاءك <span class="muted small">آخر 7 أيام</span></h3>
+  {% for a in match_alerts %}
+  <article class="match-row">
+    <div class="match-info">
+      <strong><a href="{% url 'dashboard:lead_detail' a.lead.pk %}#unit-matches">{{ a.lead.name }}</a> <span class="muted small">← {{ a.unit.project.name }} · وحدة {{ a.unit.unit_number }}</span></strong>
+      <small class="muted">{{ a.unit.get_unit_type_display }} · {{ a.unit.bedrooms }} غرف · {{ a.unit.area_sqm }} م² · {{ a.unit.price|sar }} ر.س</small>
+      <span class="chips">{% for r in a.reasons %}<span class="chip">{{ r }}</span>{% endfor %}</span>
+    </div>
+    <div class="match-actions">
+      {% if a.wa %}<a class="btn btn-accent btn-sm" href="{% url 'dashboard:lead_detail' a.lead.pk %}#unit-matches">راجع وأرسل</a>{% else %}<a class="btn btn-outline btn-sm" href="{% url 'dashboard:lead_detail' a.lead.pk %}#unit-matches">افتح العميل</a>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+<div class="kpi-grid kpi-3">
+  <a class="kpi card" href="{% url 'dashboard:leads' %}?status=new"><span>عملاء جدد</span><strong data-count-text="{{ new_leads }}">{{ new_leads }}</strong><small>اليوم: {{ today_leads }}</small></a>
+  <a class="kpi card{% if overdue_followups %} kpi-alert{% endif %}" href="{% url 'dashboard:followups' %}"><span>متابعات متأخرة</span><strong data-count-text="{{ overdue_followups }}">{{ overdue_followups }}</strong><small>{% if overdue_followups %}تحتاج اتصالاً الآن{% else %}لا شيء متأخر{% endif %}</small></a>
+  <a class="kpi card" href="{% url 'dashboard:leads' %}?who=unassigned"><span>بدون مسؤول</span><strong data-count-text="{{ unassigned }}">{{ unassigned }}</strong><small>اسندها لمندوب</small></a>
+  <div class="kpi card"><span>قيمة الفرص المفتوحة</span><strong>{{ pipeline_value|sar }}</strong><small>ر.س</small></div>
+  <a class="kpi card" href="{% url 'dashboard:leads' %}?status=won"><span>صفقات مغلقة</span><strong data-count-text="{{ won_leads }}">{{ won_leads }}</strong><small>من {{ total_leads }} عميل</small></a>
+  <div class="kpi card"><span>وحدات متاحة</span><strong data-count-text="{{ available_units }}">{{ available_units }}</strong><small>مباعة: {{ sold_units }}</small></div>
+</div>
+
+<div class="dash-grid">
+  <div class="card dash-box dash-wide">
+    <h3>وارد العملاء، آخر 14 يوماً</h3>
+    <div class="bars" role="img" aria-label="رسم بياني لعدد العملاء اليومي">
+      {% for d in daily_series %}
+      <div class="bar-col" title="{{ d.day }}: {{ d.total }}">
+        <em>{% if d.total %}{{ d.total }}{% endif %}</em>
+        <div class="bar" style="--h:{% widthratio d.total daily_max 100 %}%"></div>
+        <span>{{ d.day }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card dash-box">
+    <h3>قمع المبيعات</h3>
+    {% for row in by_status %}
+    <a class="funnel-row" href="{% url 'dashboard:leads' %}?status={{ row.status }}"><span>{{ row.label }}</span>
+      <div class="progress"><span style="width:{{ row.percent }}%"></span></div>
+      <strong>{{ row.total }}</strong></a>
+    {% empty %}<div class="empty-mini">لا يوجد عملاء بعد.</div>{% endfor %}
+  </div>
+  <div class="card dash-box">
+    <h3>مصادر العملاء</h3>
+    {% for row in by_source %}
+    <a class="funnel-row" href="{% url 'dashboard:leads' %}?source={{ row.source }}"><span>{{ row.label }}</span><strong>{{ row.total }}</strong></a>
+    {% empty %}<div class="empty-mini">لا توجد بيانات.</div>{% endfor %}
+  </div>
+</div>
+
+<div class="dash-grid">
+  <div class="card dash-box">
+    <div class="box-head"><h3>متابعات اليوم</h3><a href="{% url 'dashboard:followups' %}">الكل ←</a></div>
+    {% for f in today_followups %}
+    <a class="task-row" href="{% url 'dashboard:lead_detail' f.lead_id %}"><span class="task-time">{{ f.due_at|date:"H:i" }}</span><span><strong>{{ f.note }}</strong><small>{{ f.lead.name }}</small></span></a>
+    {% empty %}<div class="empty-mini">لا متابعات مجدولة اليوم. يوم هادئ.</div>{% endfor %}
+  </div>
+  <div class="card dash-box">
+    <div class="box-head"><h3>مواعيد اليوم</h3><a href="{% url 'dashboard:appointments' %}">الكل ←</a></div>
+    {% for a in today_appointments %}
+    <a class="task-row" href="{% url 'dashboard:lead_detail' a.lead_id %}"><span class="task-time">{{ a.scheduled_at|date:"H:i" }}</span><span><strong>{{ a.lead.name }}</strong><small>{{ a.project|default:"بدون مشروع" }}</small></span></a>
+    {% empty %}<div class="empty-mini">لا مواعيد معاينة اليوم.</div>{% endfor %}
+  </div>
+  <div class="card dash-box">
+    <h3>آخر تغييرات حالة الوحدات</h3>
+    {% for h in recent_unit_changes %}
+    <div class="task-row"><span class="task-time">{{ h.unit.unit_number }}</span><span><strong>{{ h.unit.project.name }}</strong><small>{{ h.get_old_status_display|default:h.old_status }} ← {{ h.get_new_status_display }}</small></span></div>
+    {% empty %}<div class="empty-mini">لا تغييرات بعد.</div>{% endfor %}
+  </div>
+</div>
+
+<div class="card dash-box">
+  <div class="box-head"><h3>أحدث العملاء</h3><a href="{% url 'dashboard:leads' %}">كل العملاء ←</a></div>
+  {% include "dashboard/_lead_table.html" with leads=recent_leads %}
+</div>
+{% endblock %}

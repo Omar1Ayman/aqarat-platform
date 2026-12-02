@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load humanize i18n i18n_fields money ui %}
+{% block title %}{% trans "المشاريع" %} | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<header class="page-head{% if site.hero_image %} page-head--image{% endif %}">
+  {% include "partials/page_head_image.html" %}
+  <div class="container">
+  <nav class="breadcrumb" aria-label="{% trans 'مسار التنقل' %}"><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><span aria-current="page">{% trans "المشاريع" %}</span></nav>
+  <p class="eyebrow">{% trans "استكشف" %}</p>
+  <h1>{% trans "مشاريعنا" %}</h1>
+</div></header>
+<section class="section section-tight">
+  <div class="container">
+    <form method="get" class="filters card" aria-label="{% trans 'تصفية المشاريع' %}">
+      <label><span>{% trans "الحي" %}</span><select name="district">
+        <option value="">{% trans "كل الأحياء" %}</option>
+        {% for d in districts %}<option value="{{ d.slug }}" {% if selected_district == d.slug %}selected{% endif %}>{{ d|tf:"name" }}</option>{% endfor %}
+      </select></label>
+      <label><span>{% trans "الحالة" %}</span><select name="status">
+        <option value="">{% trans "كل الحالات" %}</option>
+        {% for value, label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select></label>
+      <button class="btn btn-primary">{% trans "تصفية" %}</button>
+      {% if filtered %}<a href="{% url 'properties:list' %}" class="btn btn-quiet">{% trans "مسح التصفية" %}</a>{% endif %}
+    </form>
+    <p class="result-count muted" aria-live="polite">{% blocktrans count n=projects|length %}{{ n }} مشروع{% plural %}{{ n }} مشاريع{% endblocktrans %}</p>
+    <h2 class="sr-only">{% trans "قائمة المشاريع" %}</h2>
+    <div class="cards-grid">
+      {% for project in projects %}{% include "partials/project_card.html" %}
+      {% empty %}
+      <div class="empty-state card empty-wide">{% icon "search" 40 %}<strong>{% trans "لا توجد مشاريع مطابقة" %}</strong>
+        <p>{% if filtered %}{% trans "جرّب تغيير الحي أو الحالة، أو اعرض كل المشاريع." %}{% else %}{% trans "لا توجد مشاريع منشورة حالياً. عُد قريباً." %}{% endif %}</p>
+        {% if filtered %}<a href="{% url 'properties:list' %}" class="btn btn-accent">{% trans "عرض كل المشاريع" %}</a>{% endif %}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

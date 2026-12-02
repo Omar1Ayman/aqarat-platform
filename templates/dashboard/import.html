@@ -1,0 +1,17 @@
+{% extends "dashboard/base_staff.html" %}
+{% block title %}استيراد عملاء | {{ site.company_name_ar }}{% endblock %}
+{% block eyebrow %}للمدير فقط{% endblock %}
+{% block heading %}استيراد عملاء من CSV{% endblock %}
+{% block staff_content %}
+{% if result %}
+<div class="card dash-box"><h2 class="h3">نتيجة الاستيراد</h2>
+<p>أُضيف <strong>{{ result.created }}</strong> عميل{% if result.dup %}، منهم <strong>{{ result.dup }}</strong> يُحتمل أنهم مكررون{% endif %}. صفوف مرفوضة: <strong>{{ result.bad }}</strong>.</p>
+{% if result.errors %}<ul>{% for e in result.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+<a class="btn btn-primary btn-sm" href="{% url 'dashboard:leads' %}">عرض العملاء</a></div>
+{% endif %}
+<div class="card dash-box">
+<form method="post" enctype="multipart/form-data" class="form-stack">{% csrf_token %}
+<label><span>ملف CSV (UTF-8، حتى 1000 صف)</span><input type="file" name="file" accept=".csv,text/csv" required></label>
+<p class="muted small">الأعمدة: name, phone (مطلوبان)، email, source, budget_max. أو بالعربية: الاسم، الجوال، الميزانية. <a href="?template=1">حمّل ملفاً نموذجياً</a>. يُكشف التكرار تلقائياً ويُعلَّم العميل «مكرر؟».</p>
+<button class="btn btn-accent">استيراد</button></form></div>
+{% endblock %}

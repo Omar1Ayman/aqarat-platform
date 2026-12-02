@@ -1,0 +1,14 @@
+{% load i18n i18n_fields ui %}
+{% if features %}
+<section class="section section-alt{% if section.background_image %} has-home-background{% endif %}">
+  {% include "core/sections/_background.html" %}
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">{% trans "ما يميّزنا" %}</p><h2>{{ section.title|default:_("لماذا نحن؟") }}</h2></div></div>
+    <div class="features-grid">
+      {% for f in features %}
+      <div class="feature reveal"><span class="feature-icon">{% icon f.icon 26 %}</span><h3>{{ f|tf:"title" }}</h3><p>{{ f|tf:"body" }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

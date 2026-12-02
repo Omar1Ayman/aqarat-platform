@@ -1,0 +1,18 @@
+{% extends "dashboard/base_staff.html" %}
+{% block title %}الفريق | {{ site.company_name_ar }}{% endblock %}
+{% block eyebrow %}للمدير فقط{% endblock %}
+{% block heading %}الفريق وعبء العمل{% endblock %}
+{% block head_actions %}<a class="btn btn-outline btn-sm" href="{% url 'admin:index' %}">إضافة / تعديل المستخدمين</a>{% endblock %}
+{% block staff_content %}
+<div class="card dash-box"><div class="table-wrap"><table class="units-table"><thead><tr><th>المستخدم</th><th>الدور</th><th>عملاء مفتوحون</th><th>مغلقة</th><th>متابعات متأخرة</th><th>آخر دخول</th></tr></thead><tbody>
+{% for r in rows %}<tr>
+<td data-label="المستخدم"><span class="lead-name"><span class="avatar avatar-sm" aria-hidden="true">{{ r.user.first_name|default:r.user.username|slice:":1"|upper }}</span><span><strong>{{ r.user.get_full_name|default:r.user.username }}</strong><small dir="ltr">{{ r.user.email }}</small></span></span></td>
+<td data-label="الدور">{{ r.groups }}</td>
+<td data-label="مفتوحة"><a href="{% url 'dashboard:leads' %}?who=mine">{{ r.open }}</a></td>
+<td data-label="مغلقة">{{ r.won }}</td>
+<td data-label="متأخرة">{% if r.overdue %}<span class="badge badge-warn">{{ r.overdue }}</span>{% else %}0{% endif %}</td>
+<td data-label="آخر دخول">{% if r.last_login %}{{ r.last_login|timesince }}{% else %}لم يدخل بعد{% endif %}</td>
+</tr>{% endfor %}
+</tbody></table></div>
+<p class="muted small">الأدوار: «مندوب مبيعات» يرى عملاءه فقط، «مدير مبيعات» يرى الكل ويدير الفريق. إنشاء المستخدمين وتغيير الأدوار من لوحة الأدمن (للمشرف فقط).</p></div>
+{% endblock %}

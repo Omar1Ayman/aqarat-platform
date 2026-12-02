@@ -1,0 +1,55 @@
+{% extends "dashboard/base_staff.html" %}
+{% block title %}الأدوار والصلاحيات | {{ site.company_name_ar }}{% endblock %}
+{% block eyebrow %}للمدير فقط{% endblock %}
+{% block heading %}الأدوار والصلاحيات{% endblock %}
+{% block staff_content %}
+<p class="muted">من يستطيع ماذا في المنصة. استخدم هذه الصفحة مرجعاً عند إنشاء حساب موظف جديد أو عند عرض النظام على الإدارة. تُدار الحسابات والمجموعات من لوحة الأدمن (للمشرف الأعلى فقط).</p>
+
+<div class="kpi-grid roles-grid">
+  <div class="kpi card"><span>مناديب مبيعات نشطون</span><strong>{{ counts.agents }}</strong><small>مجموعة «مندوب مبيعات»</small></div>
+  <div class="kpi card"><span>مديرو مبيعات نشطون</span><strong>{{ counts.managers }}</strong><small>مجموعة «مدير مبيعات»</small></div>
+  <div class="kpi card"><span>مشرفون أعلى</span><strong>{{ counts.superusers }}</strong><small>وصول كامل للنظام</small></div>
+</div>
+
+<div class="card dash-box">
+  <h2 class="h3">مصفوفة الصلاحيات</h2>
+  <div class="table-wrap"><table class="units-table roles-table">
+    <thead><tr>
+      <th>القدرة</th><th>زائر / عميل</th><th>مندوب مبيعات</th><th>مدير مبيعات</th><th>مشرف أعلى</th>
+    </tr></thead>
+    <tbody>
+      {% for row in matrix %}
+      <tr>
+        <td data-label="القدرة">{{ row.0 }}</td>
+        <td data-label="زائر / عميل" class="role-{{ row.1.cls }}">{{ row.1.text }}</td>
+        <td data-label="مندوب مبيعات" class="role-{{ row.2.cls }}">{{ row.2.text }}</td>
+        <td data-label="مدير مبيعات" class="role-{{ row.3.cls }}">{{ row.3.text }}</td>
+        <td data-label="مشرف أعلى" class="role-{{ row.4.cls }}">{{ row.4.text }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+
+<div class="dash-grid">
+  <div class="card dash-box">
+    <h2 class="h3">الأدوار باختصار</h2>
+    <ul class="plain-list">
+      <li><strong>الزائر / العميل:</strong> يتصفح الموقع العام ويرسل طلبات المعاينة والتواصل بعد موافقة الخصوصية. لا حساب له ولا يدخل أي لوحة.</li>
+      <li><strong>مندوب المبيعات:</strong> يرى عملاءه المسندين إليه فقط، ويدير ملاحظاتهم ومتابعاتهم ومواعيدهم ويرسل لهم وحدات مناسبة عبر واتساب. لا يرى عملاء زملائه ولا أي تقارير إدارية.</li>
+      <li><strong>مدير المبيعات:</strong> كل قدرات المندوب على كل العملاء، إضافة إلى الإسناد والحذف والاستيراد والتصدير والإجراءات الجماعية ومراكز الإدارة والتقارير وإدارة المشاريع والوحدات وخطط الدفع والحملات وقواعد الإسناد والمدونة وأقسام الرئيسية من الأدمن. بقية المحتوى (الصفحات والأسئلة الشائعة والعروض والوسائط...) وإعدادات الموقع والحسابات للمشرف الأعلى فقط.</li>
+      <li><strong>المشرف الأعلى:</strong> كل شيء، وحده من يدير إعدادات الموقع والهوية وحسابات الموظفين والمجموعات.</li>
+    </ul>
+  </div>
+  <div class="card dash-box">
+    <h2 class="h3">قواعد ثابتة في النظام</h2>
+    <ul class="plain-list">
+      <li>حساب staff بلا مجموعة مبيعات لا يرى لوحة التحكم ولا أي عميل.</li>
+      <li>لا يُسند عميل (تلقائياً أو يدوياً) إلا لعضو في فريق المبيعات.</li>
+      <li>إرسال واتساب للعميل يتطلب موافقته المسجلة على الخصوصية، ويراجع المندوب النص قبل الإرسال — لا إرسال تلقائي.</li>
+      <li>دخول الأدمن ولوحة التحكم يمكن حمايته برمز تحقق ثانٍ (2FA) لكل موظف.</li>
+      <li>محاولات الدخول والنماذج العامة محدودة المعدل لكل IP.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

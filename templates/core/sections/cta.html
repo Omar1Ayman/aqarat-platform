@@ -1,0 +1,20 @@
+{% load i18n ui %}
+<section class="section section-cta{% if section.background_image %} has-home-background{% endif %}" id="contact">
+  {% include "core/sections/_background.html" %}
+  <div class="container cta-grid">
+    <div class="cta-copy">
+      <p class="eyebrow eyebrow-light">{% trans "نسعد بخدمتك" %}</p>
+      <h2>{{ section.title|default:_("جاهز تختار وحدتك؟") }}</h2>
+      <p>{% trans "اترك بياناتك وسيتواصل معك فريق المبيعات، أو كلمنا مباشرة." %}</p>
+      <ul class="cta-contacts">
+        {% if site.phone %}<li>{% icon "phone" 20 %}<a href="tel:{{ site.phone }}" dir="ltr">{{ site.phone }}</a></li>{% endif %}
+        {% if site.whatsapp_number %}<li>{% icon "whatsapp" 20 %}<a href="https://wa.me/{{ site.whatsapp_number|wa_digits }}" target="_blank" rel="noopener">{% trans "واتساب" %}</a></li>{% endif %}
+      </ul>
+    </div>
+    <form method="post" action="{% url 'core:contact' %}" class="contact-form card" data-loading-form>
+      {% csrf_token %}
+      {{ contact_form.as_p }}
+      <button type="submit" class="btn btn-accent btn-block"><span class="btn-label">{% trans "أرسل الطلب" %}</span><span class="btn-spin" aria-hidden="true"></span></button>
+    </form>
+  </div>
+</section>

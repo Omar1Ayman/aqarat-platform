@@ -1,0 +1,42 @@
+{% load i18n humanize i18n_fields media ui %}
+<section class="hero{% if site.hero_image or site.hero_video %} hero-media{% endif %}" style="--overlay:{{ site.hero_overlay_alpha }}">
+  <div class="hero-bg" aria-hidden="true">
+    {% if section.background_image %}<img src="{{ section.background_image|webp_url }}" alt="" class="hero-img" fetchpriority="high" decoding="async">{% elif site.hero_image %}<img src="{{ site.hero_image|webp_url }}" alt="" class="hero-img" fetchpriority="high" decoding="async">{% endif %}
+    {% if site.hero_video %}<video class="hero-video" muted loop playsinline preload="none" data-hero-video {% if site.hero_image %}poster="{{ site.hero_image|webp_url }}"{% endif %}><source src="{{ site.hero_video.url }}"></video>{% endif %}
+    <span class="hero-shade"></span><span class="hero-pattern"></span>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      {% if site.hero_eyebrow or site.hero_eyebrow_en %}<p class="eyebrow eyebrow-light">{{ site|tf:"hero_eyebrow" }}</p>{% endif %}
+      <h1>{{ site|tf:"hero_title" }}</h1>
+      {% if site.hero_subtitle %}<p class="hero-sub">{{ site|tf:"hero_subtitle" }}</p>{% endif %}
+      <div class="hero-actions">
+        <a href="{% url 'properties:list' %}" class="btn btn-accent btn-lg">{% trans "تصفح المشاريع" %}</a>
+        <a href="{% url 'finder' %}" class="btn btn-ghost btn-lg">{% trans "ابحث عن وحدتك" %}</a>
+      </div>
+    </div>
+    {% if site.hero_video %}<button type="button" class="hero-playpause" data-hero-toggle aria-label="{% trans 'إيقاف/تشغيل الفيديو' %}" aria-pressed="false" hidden><span class="ico-pause">{% icon "pause" 18 %}</span><span class="ico-play">{% icon "play" 18 %}</span></button>{% endif %}
+    <form class="hero-search" method="get" action="{% url 'properties:list' %}" role="search" aria-label="{% trans 'بحث سريع' %}">
+      <label><span>{% trans "الحي" %}</span>
+        <select name="district"><option value="">{% trans "كل الأحياء" %}</option>{% for d in districts %}<option value="{{ d.slug }}">{{ d|tf:"name" }}</option>{% endfor %}</select></label>
+      <label><span>{% trans "حالة المشروع" %}</span>
+        <select name="status"><option value="">{% trans "الكل" %}</option><option value="ready">{% trans "جاهز" %}</option><option value="under_construction">{% trans "تحت الإنشاء" %}</option><option value="off_plan">{% trans "على الخارطة" %}</option></select></label>
+      <button class="btn btn-accent" type="submit">{% icon "search" 18 %} {% trans "ابحث" %}</button>
+    </form>
+    <div class="hero-meta">
+      <dl class="hero-stats">
+        <div><dt>{% trans "مشروع" %}</dt><dd data-count="{{ projects_count }}">{{ projects_count }}</dd></div>
+        <div><dt>{% trans "وحدة متاحة" %}</dt><dd data-count="{{ available_units }}">{{ available_units }}</dd></div>
+        {% if partners %}<div><dt>{% trans "جهة تمويلية" %}</dt><dd data-count="{{ partners|length }}">{{ partners|length }}</dd></div>{% endif %}
+      </dl>
+      {% if offer %}
+      <div class="offer-pill" data-offer-ends="{{ offer.ends_at.isoformat }}">
+        <div class="offer-text"><span class="badge badge-accent">{% trans "عرض خاص" %}</span><strong>{{ offer|tf:"title" }}</strong>{% if offer.project %} <a href="{{ offer.project.get_absolute_url }}">{% trans "اكتشف العرض" %}</a>{% endif %}</div>
+        <div class="offer-countdown" role="timer" aria-label="{% trans "الوقت المتبقي" %}">
+          <span><b data-cd="d">0</b>{% trans "يوم" %}</span><span><b data-cd="h">0</b>{% trans "ساعة" %}</span><span><b data-cd="m">0</b>{% trans "دقيقة" %}</span><span><b data-cd="s">0</b>{% trans "ثانية" %}</span>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

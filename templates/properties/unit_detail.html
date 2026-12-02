@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load humanize i18n i18n_fields media money ui %}
+{% block title %}{% trans "وحدة" %} {{ unit.unit_number }} - {{ project|tf:"name" }} | {{ site.company_name_ar }}{% endblock %}
+{% block og_title %}{% trans "وحدة" %} {{ unit.unit_number }} - {{ project|tf:"name" }}{% endblock %}
+{% block body_class %}project-page unit-page{% endblock %}
+{% block mobile_bar_extra %}{% if available %}<a href="#book" class="mb-book">{% icon "calendar" 20 %}<span>{% trans "احجز معاينة" %}</span></a>{% endif %}{% endblock %}
+{% block content %}
+<header class="unit-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="{% trans 'مسار التنقل' %}"><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><a href="{{ project.get_absolute_url }}">{{ project|tf:"name" }}</a><span aria-hidden="true">/</span><span aria-current="page">{% trans "وحدة" %} {{ unit.unit_number }}</span></nav>
+    <div class="unit-head-row">
+      <div>
+        <span class="badge badge-unit-{{ unit.status }}">{{ unit.get_status_display }}</span>
+        <h1>{{ unit.get_unit_type_display }} {% trans "رقم" %} {{ unit.unit_number }}</h1>
+        <p class="muted">{% icon "pin" 16 %} <a href="{{ project.get_absolute_url }}">{{ project|tf:"name" }}</a> · {{ project.district|tf:"name" }} - {{ project.district|tf:"city" }}{% if unit.floor %} · {{ unit.floor.building.name }} · {% trans "الدور" %} {{ unit.floor.label }}{% endif %}</p>
+      </div>
+      <div class="unit-price-box">
+        <strong>{{ unit.price|sar }} <small>{% trans "ر.س" %}</small></strong>
+        {% if unit.price_per_sqm %}<span class="ppm">{{ unit|ppsqm }} {% trans "ر.س / م²" %}</span>{% endif %}
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section section-tight">
+  <div class="container project-layout">
+    <div>
+      {% with imgs=unit.images.all %}
+      {% if imgs %}
+      <div class="unit-gallery" data-gallery>
+        <a href="{{ imgs.0.image|webp_url }}" class="ug-main" data-lightbox aria-label="{% trans 'تكبير الصورة' %}"><img src="{{ imgs.0.image|webp_url }}" alt="{{ imgs.0.caption|default:unit.unit_number }}" width="1200" height="800" decoding="async"></a>
+        {% if imgs|length > 1 %}<div class="ug-thumbs">{% for im in imgs|slice:"1:" %}<a href="{{ im.image|webp_url }}" class="g-item" data-lightbox aria-label="{% trans 'تكبير الصورة' %} {{ forloop.counter|add:1 }}"><img src="{{ im.image|thumb_url:480 }}" alt="{{ im.caption|default:unit.unit_number }}" width="480" height="320" loading="lazy" decoding="async"></a>{% endfor %}</div>{% endif %}
+      </div>
+      {% else %}
+      <div class="unit-gallery-empty">{% icon "building" 44 %}<strong>{% trans "صور هذه الوحدة قريباً" %}</strong><span class="muted small">{% trans "اطلب من فريق المبيعات صوراً إضافية عبر الواتساب." %}</span></div>
+      {% endif %}
+      {% endwith %}
+      <ul class="spec-grid">
+        <li>{% icon "bed" 26 %}<b>{{ unit.bedrooms }}</b><span>{% trans "غرف نوم" %}</span></li>
+        <li>{% icon "bath" 26 %}<b>{{ unit.bathrooms }}</b><span>{% trans "دورات مياه" %}</span></li>
+        <li>{% icon "area" 26 %}<b>{{ unit.area_sqm }}</b><span>{% trans "م² مساحة" %}</span></li>
+        {% if unit.finish_choice %}<li>{% icon "palette" 26 %}<b>{% trans "نعم" %}</b><span>{% trans "اختيار التشطيبات" %}</span></li>{% endif %}
+      </ul>
+      {% if unit.description %}<p class="lead">{{ unit.description|linebreaksbr }}</p>{% endif %}
+
+      {% if available and plan %}
+      <div class="card monthly-card">
+        <h2 class="block-title">{% trans "كم القسط تقريباً؟" %}</h2>
+        <p class="monthly"><strong>{{ monthly|sar }}</strong> <small>{% trans "ر.س شهرياً" %}</small></p>
+        <p class="muted small">{{ plan|tf:"name" }}: {% trans "دفعة أولى" %} {{ plan.down_payment_percent|floatformat:"-2" }}% {% trans "ثم" %} {{ plan.months }} {% trans "قسط. الرقم استرشادي ولا يشمل أي رسوم." %}</p>
+        <a class="btn btn-sm btn-outline" href="{% url 'calculators' %}?plan={{ plan.pk }}&plan_price={{ unit.price }}">{% trans "عدّل الحساب" %}</a>
+      </div>
+      {% endif %}
+
+      {% if unit.status != 'available' %}
+      <p class="flash-item flash-warn">{% trans "هذه الوحدة غير متاحة حالياً." %}</p>
+      {% endif %}
+
+      {% if alternatives %}
+      <h2 class="block-title">{% if available %}{% trans "وحدات مشابهة" %}{% else %}{% trans "بدائل متاحة" %}{% endif %}</h2>
+      <div class="unit-grid">
+        {% for alt in alternatives %}
+        {% include "partials/unit_card.html" with unit=alt %}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <aside class="card project-side" id="book">
+      {% if available %}
+      <h2 class="block-title">{% trans "احجز معاينة لهذه الوحدة" %}</h2>
+      <form method="post" action="{% url 'crm:book' project.slug %}" data-project="{{ project.slug }}" data-loading-form>
+        {% csrf_token %}
+        {{ booking_form.as_p }}
+        <button class="btn btn-accent btn-block"><span class="btn-label">{% trans "أرسل طلب المعاينة" %}</span><span class="btn-spin" aria-hidden="true"></span></button>
+      </form>
+      <a class="btn btn-outline btn-block" href="{% url 'unit_quote' unit.pk %}">{% trans "عرض سعر PDF" %}</a>
+      {% else %}
+      <h2 class="block-title">{% trans "مهتم بالمشروع؟" %}</h2>
+      <a class="btn btn-accent btn-block" href="{{ project.get_absolute_url }}#book">{% trans "احجز معاينة في المشروع" %}</a>
+      {% endif %}
+      <a class="btn btn-outline btn-block" target="_blank" rel="noopener" href="https://wa.me/?text={% filter urlencode %}{{ project|tf:"name" }} - {% trans "وحدة" %} {{ unit.unit_number }} - {{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endfilter %}">{% trans "شارك على واتساب" %}</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

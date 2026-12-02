@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n money i18n_fields %}
+{% block title %}{{ page|tf:"title" }} | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<header class="page-head"><div class="container narrow">
+  <nav class="breadcrumb" aria-label="{% trans 'مسار التنقل' %}"><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page|tf:"title" }}</span></nav>
+  <h1>{{ page|tf:"title" }}</h1>
+</div></header>
+<section class="section section-tight">
+  <div class="container narrow prose">
+    <div class="page-body">{{ page|tf:"body"|safe_html }}</div>
+  </div>
+</section>
+{% endblock %}

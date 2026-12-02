@@ -1,0 +1,19 @@
+<div class="table-wrap">
+  <table class="units-table lead-table">
+    <thead><tr>{% if selectable %}<th class="col-check"><input type="checkbox" data-bulk-all aria-label="تحديد الكل"></th>{% endif %}<th>العميل</th><th>المشروع</th><th>المصدر</th><th>الحرارة</th><th>الحالة</th><th>المسؤول</th><th>التاريخ</th></tr></thead>
+    <tbody>
+      {% for lead in leads %}
+      <tr>
+        {% if selectable %}<td class="col-check"><input type="checkbox" name="ids" value="{{ lead.pk }}" aria-label="تحديد {{ lead.name }}"></td>{% endif %}
+        <td data-label="العميل"><a class="lead-name" href="{% url 'dashboard:lead_detail' lead.pk %}"><span class="avatar avatar-sm" aria-hidden="true">{{ lead.name|slice:":1" }}</span><span><strong>{{ lead.name }}</strong><small dir="ltr">{{ lead.phone }}</small></span></a></td>
+        <td data-label="المشروع">{{ lead.project|default:"—" }}</td>
+        <td data-label="المصدر">{{ lead.get_source_display }}</td>
+        <td data-label="الحرارة">{% if lead.temperature %}<span class="badge badge-temp-{{ lead.temperature }}" title="{{ lead.temperature_why }}">{{ lead.temperature_label }}</span>{% endif %}{% if not lead.temperature %}<span class="muted">—</span>{% endif %}</td>
+        <td data-label="الحالة"><span class="badge badge-lead-{{ lead.status }}">{{ lead.get_status_display }}</span>{% if lead.duplicate_of_id %} <span class="badge badge-warn" title="يُحتمل أنه مكرر">مكرر؟</span>{% endif %}</td>
+        <td data-label="المسؤول">{% if lead.assigned_to %}{{ lead.assigned_to.get_full_name|default:lead.assigned_to.username }}{% else %}<span class="badge badge-warn">غير مسند</span>{% endif %}</td>
+        <td data-label="التاريخ"><time datetime="{{ lead.created_at|date:'c' }}">{{ lead.created_at|timesince }}</time></td>
+      </tr>
+      {% empty %}<tr><td colspan="8" class="muted">لا يوجد عملاء. ستظهر هنا طلبات «احجز معاينة» ونماذج التواصل تلقائياً.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>

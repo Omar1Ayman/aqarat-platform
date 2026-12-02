@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "سياسة الخصوصية" %} - {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<header class="page-head"><div class="container narrow">
+  <nav class="breadcrumb" aria-label="{% trans 'مسار التنقل' %}"><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><span aria-current="page">{% trans "سياسة الخصوصية" %}</span></nav>
+  <p class="eyebrow">{% trans "خصوصيتك تهمنا" %}</p>
+  <h1>{% trans "سياسة الخصوصية" %}</h1>
+  <p class="lede">{% trans "تعرّف على البيانات التي نجمعها، وكيف نستخدمها، والخيارات المتاحة لك." %}</p>
+</div></header>
+<section class="section section-tight">
+<div class="container prose privacy-page">
+  <nav class="toc card" aria-label="{% trans 'محتويات الصفحة' %}"><strong>{% trans "في هذه الصفحة" %}</strong>
+    <a href="#p-collect">{% trans "ما البيانات التي نجمعها؟" %}</a><a href="#p-use">{% trans "لماذا نستخدمها؟" %}</a><a href="#p-rights">{% trans "حقوقك" %}</a><a href="#p-keep">{% trans "الاحتفاظ والحماية" %}</a><a href="#p-request">{% trans "قدّم طلب خصوصية" %}</a></nav>
+  <p>{% trans "نحترم خصوصيتك ونلتزم بنظام حماية البيانات الشخصية في المملكة العربية السعودية ولائحته التنفيذية. توضح هذه الصفحة ما نجمعه ولماذا وكيف تمارس حقوقك." %}</p>
+
+  <h3 id="p-collect">{% trans "ما البيانات التي نجمعها؟" %}</h3>
+  <ul>
+    <li>{% trans "بيانات تقدّمها بنفسك في النماذج: الاسم ورقم الجوال والبريد (اختياري) وتفاصيل طلبك وميزانيتك." %}</li>
+    <li>{% trans "بيانات تقنية أساسية عند التصفح: عنوان IP لأغراض الحماية من إساءة الاستخدام." %}</li>
+    <li>{% trans "معلمات الحملات الإعلانية (UTM ومعرّفات النقر) إن وصلت عبر إعلان، لقياس فعالية الإعلانات." %}</li>
+  </ul>
+
+  <h3 id="p-use">{% trans "لماذا نستخدمها؟" %}</h3>
+  <ul>
+    <li>{% trans "الرد على طلبك وحجز المعاينات والتواصل بشأن الوحدات التي سألت عنها." %}</li>
+    <li>{% trans "لا نرسل رسائل تسويقية عبر واتساب أو غيره إلا بعد موافقتك في النموذج." %}</li>
+    <li>{% trans "لا نبيع بياناتك ولا نشاركها مع طرف ثالث خارج نطاق خدمة طلبك." %}</li>
+  </ul>
+
+  <h3 id="p-rights">{% trans "حقوقك" %}</h3>
+  <p>{% trans "لك طلب تصدير بياناتك أو تصحيحها أو حذفها في أي وقت عبر النموذج أدناه، ونعالج الطلب ونوثّق تنفيذه." %}</p>
+
+  <h3 id="p-keep">{% trans "الاحتفاظ والحماية" %}</h3>
+  <p>{% trans "نحتفظ بالبيانات للمدة اللازمة لخدمة طلبك والالتزامات النظامية، ونقيّد الوصول إليها على موظفي المبيعات المخوّلين فقط، مع سجلات تدقيق لتغييرات الحالات." %}</p>
+
+  <p class="muted">{% trans "هذه الصياغة نقطة انطلاق عامة وليست استشارة قانونية؛ راجعها مع مستشارك القانوني قبل النشر." %}</p>
+
+  <h3 id="p-request">{% trans "قدّم طلب خصوصية" %}</h3>
+  <form method="post" action="{% url 'core:privacy_request' %}" class="card form-card">
+    {% csrf_token %}
+    {{ privacy_form.as_p }}
+    <button type="submit" class="btn btn-primary">{% trans "إرسال الطلب" %}</button>
+  </form>
+</div></section>
+{% endblock %}

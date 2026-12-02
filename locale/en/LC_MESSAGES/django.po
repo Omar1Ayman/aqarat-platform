@@ -1,0 +1,1295 @@
+#
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "أرسل الطلب"
+msgstr "Send request"
+
+msgid "أهلاً، أرغب بالاستفسار عن مشاريعكم"
+msgstr "Hello, I'd like to ask about your projects"
+
+msgid "ابحث عن وحدة"
+msgstr "Find a unit"
+
+msgid "ابحث عن وحدتك"
+msgstr "Find your unit"
+
+msgid "احجز معاينة"
+msgstr "Book a viewing"
+
+msgid "احسب تمويلك ←"
+msgstr "Calculate your financing"
+
+msgid "استفسر واتساب"
+msgstr "Ask on WhatsApp"
+
+msgid "الأسئلة الشائعة"
+msgstr "FAQ"
+
+msgid "التراخيص"
+msgstr "Licences"
+
+msgid "التمويل"
+msgstr "Financing"
+
+msgid "التمويل وسكني"
+msgstr "Financing & Sakani"
+
+msgid "الجهات التمويلية"
+msgstr "Financing partners"
+
+msgid "الحالة"
+msgstr "Status"
+
+msgid "الحي"
+msgstr "District"
+
+msgid "الدفعة الأولى"
+msgstr "Down payment"
+
+msgid "الدفعة الأولى %"
+msgstr "Down payment %"
+
+msgid "الرئيسية"
+msgstr "Home"
+
+msgid "الرقم الموحد"
+msgstr "Unified number"
+
+msgid "السعر"
+msgstr "Price"
+
+msgid "القسط الشهري التقريبي"
+msgstr "Approx. monthly installment"
+
+msgid "المخططات"
+msgstr "Floor plans"
+
+msgid "المدة (سنوات)"
+msgstr "Term (years)"
+
+msgid "المساحة"
+msgstr "Area"
+
+msgid "المشاريع"
+msgstr "Projects"
+
+msgid "المشروع"
+msgstr "Project"
+
+msgid "الموقع"
+msgstr "Location"
+
+msgid "النوع"
+msgstr "Type"
+
+msgid "الوحدة"
+msgstr "Unit"
+
+msgid "بحث"
+msgstr "Search"
+
+msgid "تأكيد الطلب"
+msgstr "Confirm request"
+
+msgid "تابعنا"
+msgstr "Follow us"
+
+msgid "تحتاج مساعدة في التمويل؟"
+msgstr "Need help with financing?"
+
+msgid "تخطي والانتقال مباشرة"
+msgstr "Skip and go directly"
+
+msgid "ترخيص الهيئة العامة للعقار"
+msgstr "REGA licence"
+
+msgid "ترخيص وافي"
+msgstr "Wafi licence"
+
+msgid "تصفح المشاريع"
+msgstr "Browse projects"
+
+msgid "تصفية"
+msgstr "Filter"
+
+msgid "تواصل واتساب"
+msgstr "WhatsApp contact"
+
+msgid "جاهز تختار وحدتك؟"
+msgstr "Ready to pick your unit?"
+
+msgid "جميع الحقوق محفوظة"
+msgstr "All rights reserved"
+
+msgid "جهة تمويلية"
+msgstr "financing partner"
+
+msgid "حاسبة التمويل العقاري"
+msgstr "Mortgage calculator"
+
+msgid "خطوة أخيرة قبل الواتساب"
+msgstr "One step before WhatsApp"
+
+msgid "روابط سريعة"
+msgstr "Quick links"
+
+msgid ""
+"سجّل بياناتك عشان فريق المبيعات يقدر يرد عليك حتى لو ما كتبت شي في الواتساب."
+msgstr ""
+"Leave your details so our sales team can reach you even if you don't write "
+"anything on WhatsApp."
+
+msgid "سعر الوحدة (ر.س)"
+msgstr "Unit price (SAR)"
+
+msgid "شركاء التمويل"
+msgstr "Financing partners"
+
+msgid "عدد الغرف"
+msgstr "Bedrooms"
+
+msgid "غرف"
+msgstr "Beds"
+
+msgid "كل الأحياء"
+msgstr "All districts"
+
+msgid "كل الأنواع"
+msgstr "All types"
+
+msgid "كل الحالات"
+msgstr "All statuses"
+
+msgid "كل المشاريع ←"
+msgstr "All projects"
+
+msgid "لماذا نحن؟"
+msgstr "Why us?"
+
+msgid "لوحة التحكم"
+msgstr "Dashboard"
+
+msgid "ماذا قال عملاؤنا"
+msgstr "What our clients say"
+
+msgid "مبلغ التمويل"
+msgstr "Finance amount"
+
+msgid "متابعة إلى واتساب"
+msgstr "Continue to WhatsApp"
+
+msgid "متابعة الإنشاءات"
+msgstr "Construction progress"
+
+msgid "مشاريعنا"
+msgstr "Our projects"
+
+msgid "مشاريعنا المميزة"
+msgstr "Featured projects"
+
+msgid "مشروع"
+msgstr "project"
+
+msgid "معرض الصور"
+msgstr "Gallery"
+
+msgid "نسبة الربح السنوية %"
+msgstr "Annual profit rate %"
+
+msgid "واتساب"
+msgstr "WhatsApp"
+
+msgid "وحدة متاحة"
+msgstr "available unit"
+
+msgid "مواقع مختارة"
+msgstr "Selected locations"
+
+msgid "مشاريع في أحياء مميزة بمدينة جدة قريبة من الخدمات."
+msgstr "Projects in prime Jeddah districts, close to services."
+
+msgid "اختر تشطيباتك"
+msgstr "Choose your finishes"
+
+msgid "يختار المشتري الدهانات والديكورات قبل التسليم في الوحدات المحددة."
+msgstr "Buyers choose paint and decor before handover on selected units."
+
+msgid "تمويل ميسّر"
+msgstr "Easy financing"
+
+msgid "حلول تمويل بالتعاون مع البنوك وبرنامج سكني."
+msgstr "Financing solutions with partner banks and Sakani."
+
+msgid "شفافية كاملة"
+msgstr "Full transparency"
+
+msgid "حالة كل وحدة ومتابعة الإنشاءات أولاً بأول."
+msgstr "Live unit availability and construction updates."
+
+msgid "اترك بياناتك وبيتواصل معك فريق المبيعات، أو كلمنا مباشرة على"
+msgstr ""
+"Leave your details and our sales team will contact you, or call us directly "
+"at"
+
+msgid "محرك البحث الذكي"
+msgstr "Smart Finder"
+
+msgid "نتائج من الوحدات المتاحة فقط، مع سبب كل مطابقة"
+msgstr "Results from available units only, with the reason for every match"
+
+msgid "ميزانيتك القصوى (ر.س)"
+msgstr "Your maximum budget (SAR)"
+
+msgid "أي حالة تسليم"
+msgstr "Any delivery status"
+
+msgid "ابحث"
+msgstr "Search"
+
+msgid "مطابقات كاملة لكل معاييرك"
+msgstr "Full matches for all your criteria"
+
+msgid "خيارات قريبة من معاييرك"
+msgstr "Options close to your criteria"
+
+msgid "لا توجد مطابقة كاملة، هذه أقرب الخيارات المتاحة"
+msgstr "No full match; these are the closest available options"
+
+msgid "ر.س"
+msgstr "SAR"
+
+msgid "م²"
+msgstr "sqm"
+
+msgid "سجّل اهتمامك"
+msgstr "Register your interest"
+
+msgid ""
+"لم نجد وحدة تطابق كل معاييرك الآن. اترك بياناتك وسيتواصل معك فريق المبيعات "
+"فور توفر ما يناسبك."
+msgstr ""
+"No unit matches all your criteria right now. Leave your details and our "
+"sales team will contact you as soon as a suitable unit is available."
+
+msgid "أرسل"
+msgstr "Send"
+
+msgid ""
+"حدّد ميزانيتك وما يهمك، وسنعرض لك الوحدات المتاحة المطابقة مع تفسير كل "
+"نتيجة."
+msgstr ""
+"Set your budget and priorities; we will show matching available units with "
+"an explanation for each result."
+
+msgid "قارن المشاريع"
+msgstr "Compare projects"
+
+msgid "اختر حتى 3 مشاريع للمقارنة جنباً إلى جنب"
+msgstr "Pick up to 3 projects to compare side by side"
+
+msgid "قارن"
+msgstr "Compare"
+
+msgid "حالة المشروع"
+msgstr "Project status"
+
+msgid "نسبة الإنجاز"
+msgstr "Completion"
+
+msgid "الأسعار تبدأ من"
+msgstr "Prices start from"
+
+msgid "الوحدات المتاحة"
+msgstr "Available units"
+
+msgid "أقل سعر وحدة"
+msgstr "Lowest unit price"
+
+msgid "أعلى سعر وحدة"
+msgstr "Highest unit price"
+
+msgid "المساحات"
+msgstr "Areas"
+
+msgid "خطط الدفع"
+msgstr "Payment plans"
+
+msgid "الحاسبات"
+msgstr "Calculators"
+
+msgid "حاسبة خطة الدفع"
+msgstr "Payment plan calculator"
+
+msgid "خطة الدفع"
+msgstr "Payment plan"
+
+msgid "احسب"
+msgstr "Calculate"
+
+msgid "المتبقي"
+msgstr "Remaining"
+
+msgid "قسط شهري"
+msgstr "Monthly installment"
+
+msgid "شهر"
+msgstr "months"
+
+msgid "لا توجد خطط دفع مفعّلة بعد؛ يضيفها فريق المبيعات من لوحة التحكم."
+msgstr ""
+"No active payment plans yet; the sales team adds them from the dashboard."
+
+msgid "سعر العقار (ر.س)"
+msgstr "Property price (SAR)"
+
+msgid "هامش الربح السنوي %"
+msgstr "Annual profit rate %"
+
+msgid "إجمالي المدفوعات"
+msgstr "Total payments"
+
+msgid "إجمالي هامش الربح"
+msgstr "Total profit margin"
+
+msgid "حاسبة الاستطاعة"
+msgstr "Affordability calculator"
+
+msgid "القسط الشهري المريح لك (ر.س)"
+msgstr "A comfortable monthly payment (SAR)"
+
+msgid "الدفعة الأولى % (اختياري)"
+msgstr "Down payment % (optional)"
+
+msgid "أقصى مبلغ تمويل تقريبي"
+msgstr "Approximate maximum financing"
+
+msgid "يقابل سعر عقار حتى"
+msgstr "Equivalent to a property price up to"
+
+msgid ""
+"إخلاء مسؤولية: هذه الحاسبات لأغراض استرشادية فقط وتعتمد على الأرقام التي "
+"تدخلها. النتائج ليست عرض تمويل ولا التزاماً من الشركة أو أي جهة تمويلية. "
+"الشروط والأهلية الفعلية تحددها الجهة التمويلية بعد دراسة طلبك."
+msgstr ""
+"Disclaimer: these calculators are indicative only and depend on the figures "
+"you enter. Results are not a financing offer nor a commitment by the company"
+" or any lender. Actual terms and eligibility are set by the financing "
+"provider after reviewing your application."
+
+msgid "المدونة"
+msgstr "Blog"
+
+msgid "المدونة ومركز المعرفة"
+msgstr "Blog & knowledge center"
+
+msgid "لا توجد مقالات منشورة بعد."
+msgstr "No published articles yet."
+
+msgid "قارن هذا المشروع"
+msgstr "Compare this project"
+
+msgid "الخطة"
+msgstr "Plan"
+
+msgid "حاسبات التمويل"
+msgstr "Financing calculators"
+
+msgid "أقل مساحة م²"
+msgstr "Min area sqm"
+
+msgid "المبنى"
+msgstr "Building"
+
+msgid "الدور"
+msgstr "Floor"
+
+msgid "المفضلة"
+msgstr "Favorites"
+
+msgid "الخريطة"
+msgstr "Map"
+
+msgid "خريطة المشاريع"
+msgstr "Projects map"
+
+msgid "أضف للمفضلة"
+msgstr "Add to favorites"
+
+msgid "عرض خاص"
+msgstr "Special offer"
+
+msgid "اكتشف العرض"
+msgstr "View the offer"
+
+msgid "الوقت المتبقي"
+msgstr "Time left"
+
+msgid "يوم"
+msgstr "days"
+
+msgid "ساعة"
+msgstr "hrs"
+
+msgid "دقيقة"
+msgstr "min"
+
+msgid "ثانية"
+msgstr "sec"
+
+msgid "عرض جدول السداد الكامل"
+msgstr "Show full payment schedule"
+
+msgid "جدول السداد الكامل"
+msgstr "Full payment schedule"
+
+msgid "الشهر"
+msgstr "Month"
+
+msgid "القسط"
+msgstr "Payment"
+
+msgid "هامش الربح"
+msgstr "Profit"
+
+msgid "من الأصل"
+msgstr "Principal"
+
+msgid "الرصيد المتبقي"
+msgstr "Remaining balance"
+
+msgid "الإيجار أم التملّك؟"
+msgstr "Rent vs. own?"
+
+msgid "الإيجار السنوي الحالي (ر.س)"
+msgstr "Current annual rent (SAR)"
+
+msgid "قارن"
+msgstr "Compare"
+
+msgid "إيجارك الشهري الحالي"
+msgstr "Your current monthly rent"
+
+msgid "القسط الشهري التقريبي للتملّك"
+msgstr "Approx. monthly ownership payment"
+
+msgid "إجمالي الإيجار خلال المدة"
+msgstr "Total rent over the period"
+
+msgid "إجمالي ما تدفعه للتملّك"
+msgstr "Total paid to own"
+
+msgid "ما تملّكه من العقار بنهاية المدة"
+msgstr "What you own of the property at the end"
+
+msgid ""
+"المقارنة لا تفترض زيادة الإيجار ولا تغير قيمة العقار، وهي للاسترشاد فقط."
+msgstr ""
+"This comparison assumes no rent increases and no change in property value; "
+"it is indicative only."
+
+msgid "مشاريع"
+msgstr "Projects"
+
+msgid "وحدات"
+msgstr "Units"
+
+msgid "اختياراتك محفوظة على جهازك فقط، ولا يصلنا منها شيء."
+msgstr "Your picks stay on your device only; nothing is sent to us."
+
+msgid "لم تضف شيئاً بعد. تصفح المشاريع واضغط ♡ لحفظ ما يعجبك هنا."
+msgstr ""
+"Nothing saved yet. Browse projects and tap ♡ to keep what you like here."
+
+msgid "تصفح المشاريع"
+msgstr "Browse projects"
+
+msgid "لا توجد مشاريع بإحداثيات بعد؛ يضيفها فريق المبيعات من لوحة التحكم."
+msgstr ""
+"No projects with coordinates yet; the sales team adds them from the "
+"dashboard."
+
+msgid ""
+"الخريطة: OpenStreetMap. تظهر المشاريع التي أدخل فريق المبيعات إحداثياتها."
+msgstr ""
+"Map: OpenStreetMap. Shows projects whose coordinates were entered by the "
+"sales team."
+
+msgid "تبدأ من"
+msgstr "From"
+
+msgid "{{ avail }} وحدة متاحة من {{ total }}"
+msgstr "{{ avail }} available of {{ total }}"
+
+msgid "نسبة الإنجاز {{ percent }}%"
+msgstr "Completion {{ percent }}%"
+
+msgid "لا توجد مشاريع مطابقة حالياً."
+msgstr "No matching projects right now."
+
+msgid "على الخارطة"
+msgstr "Off-plan"
+
+msgid "تحت الإنشاء"
+msgstr "Under construction"
+
+msgid "جاهز"
+msgstr "Ready"
+
+msgid "متاحة"
+msgstr "Available"
+
+msgid "محجوزة"
+msgstr "Reserved"
+
+msgid "مباعة"
+msgstr "Sold"
+
+msgid "شقة"
+msgstr "Apartment"
+
+msgid "فيلا"
+msgstr "Villa"
+
+msgid "دوبلكس"
+msgstr "Duplex"
+
+msgid "بنتهاوس"
+msgstr "Penthouse"
+
+msgid "استوديو"
+msgstr "Studio"
+
+msgid "الأسعار تبدأ من"
+msgstr "Prices start from"
+
+msgid "وحدة متاحة حالياً: {{ available_count }}"
+msgstr "Units available now: {{ available_count }}"
+
+msgid "الوحدات"
+msgstr "Units"
+
+msgid "الوحدة"
+msgstr "Unit"
+
+msgid "النوع"
+msgstr "Type"
+
+msgid "غرف"
+msgstr "Beds"
+
+msgid "المساحة"
+msgstr "Area"
+
+msgid "السعر"
+msgstr "Price"
+
+msgid "الحالة"
+msgstr "Status"
+
+msgid "بدائل متاحة"
+msgstr "Available alternatives"
+
+msgid "أرسل طلب المعاينة"
+msgstr "Send viewing request"
+
+msgid "ر.س"
+msgstr "SAR"
+
+msgid "م²"
+msgstr "m²"
+
+msgid "آراء حقيقية"
+msgstr "Real feedback"
+
+msgid "أجوبة سريعة"
+msgstr "Quick answers"
+
+msgid "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة."
+msgstr "Enter the 6-digit code from your authenticator app."
+
+msgid "أو"
+msgstr "or"
+
+msgid "إذا كان لديك سؤال، تواصل معنا وسنرد عليك سريعاً."
+msgstr "Have a question? Contact us and we will reply quickly."
+
+msgid "إرسال الطلب"
+msgstr "Send request"
+
+msgid "إيقاف/تشغيل الفيديو"
+msgstr "Pause/play video"
+
+msgid "اترك بياناتك وسيتواصل معك فريق المبيعات، أو كلمنا مباشرة."
+msgstr ""
+"Leave your details and our sales team will contact you, or call us directly."
+
+msgid "اتصل"
+msgstr "Call"
+
+msgid "احسب تمويلك"
+msgstr "Calculate your financing"
+
+msgid "اختر وحدتك"
+msgstr "Choose your unit"
+
+msgid "اختيارنا لك"
+msgstr "Our picks for you"
+
+msgid "استكشف"
+msgstr "Explore"
+
+msgid "اكتشف مشاريعنا"
+msgstr "Discover our projects"
+
+msgid "الأقساط"
+msgstr "Installments"
+
+msgid "الاحتفاظ والحماية"
+msgstr "Retention and protection"
+
+msgid "التحقق الثاني"
+msgstr "Second verification"
+
+msgid "التفاصيل"
+msgstr "Details"
+
+msgid "التنقل الرئيسي"
+msgstr "Main navigation"
+
+msgid "الجولات الافتراضية والفيديو"
+msgstr "Virtual tours and video"
+
+msgid ""
+"الخريطة: OpenStreetMap - الأماكن القريبة يضيفها فريق المبيعات من لوحة "
+"التحكم."
+msgstr ""
+"Map: OpenStreetMap. Nearby places are added by the sales team from the admin"
+" panel."
+
+msgid "الرد على طلبك وحجز المعاينات والتواصل بشأن الوحدات التي سألت عنها."
+msgstr ""
+"Replying to your request, booking viewings and following up on the units you"
+" asked about."
+
+msgid "العودة للمشاريع"
+msgstr "Back to projects"
+
+msgid "القائمة"
+msgstr "Menu"
+
+msgid "الكل"
+msgstr "All"
+
+msgid "المتاحة فقط"
+msgstr "Available only"
+
+msgid "المزيد"
+msgstr "More"
+
+msgid "الموقع والأماكن القريبة"
+msgstr "Location and nearby places"
+
+msgid "الوحدات قيد التجهيز"
+msgstr "Units coming soon"
+
+msgid "بالتعاون مع"
+msgstr "In partnership with"
+
+msgid "بحث سريع"
+msgstr "Quick search"
+
+msgid ""
+"بيانات تقدّمها بنفسك في النماذج: الاسم ورقم الجوال والبريد (اختياري) وتفاصيل"
+" طلبك وميزانيتك."
+msgstr ""
+"Data you provide in forms: name, phone, email (optional), your request "
+"details and budget."
+
+msgid ""
+"بيانات تقنية أساسية عند التصفح: عنوان IP لأغراض الحماية من إساءة الاستخدام."
+msgstr ""
+"Basic technical data while browsing: IP address, for abuse protection."
+
+msgid "تأكيد"
+msgstr "Confirm"
+
+msgid "تبديل المظهر"
+msgstr "Toggle theme"
+
+msgid ""
+"تحقق من صحة التراخيص عبر المنصات الرسمية للهيئة العامة للعقار قبل التعاقد."
+msgstr "Verify licences on the official REGA platforms before contracting."
+
+msgid "تخطَّ إلى المحتوى"
+msgstr "Skip to content"
+
+msgid "تراخيص المشروع"
+msgstr "Project licences"
+
+msgid "ترخيص الهيئة العامة للعقار (REGA)"
+msgstr "Real Estate General Authority licence (REGA)"
+
+msgid "ترخيص وافي (البيع على الخارطة)"
+msgstr "Wafi licence (off-plan sales)"
+
+msgid "ترخيص وافي للبيع على الخارطة"
+msgstr "Wafi off-plan sales licence"
+
+msgid "تصفح المشاريع واضغط على القلب لحفظ ما يعجبك هنا."
+msgstr "Browse projects and tap the heart to save what you like here."
+
+msgid "تصفية المشاريع"
+msgstr "Filter projects"
+
+msgid "تصفية الوحدات"
+msgstr "Filter units"
+
+msgid "تكبير الصورة"
+msgstr "Enlarge image"
+
+msgid "تواصل سريع"
+msgstr "Quick contact"
+
+msgid "جرّب تغيير الحي أو الحالة، أو اعرض كل المشاريع."
+msgstr "Try changing the district or status, or show all projects."
+
+msgid "حتى"
+msgstr "until"
+
+msgid "حقوقك"
+msgstr "Your rights"
+
+msgid "حمّل عرض السعر PDF"
+msgstr "Download price quote PDF"
+
+msgid "خطوة بخطوة"
+msgstr "Step by step"
+
+msgid "رحلتك نحو بيتك"
+msgstr "Your journey to your home"
+
+msgid "سنعلن عن الوحدات المتاحة قريباً. اترك بياناتك ليصلك الجديد أولاً."
+msgstr ""
+"We will announce available units soon. Leave your details to hear first."
+
+msgid "سياسة الخصوصية"
+msgstr "Privacy policy"
+
+msgid "شكراً لك"
+msgstr "Thank you"
+
+msgid "شكراً لك!"
+msgstr "Thank you!"
+
+msgid "عرض سعر PDF"
+msgstr "Price quote PDF"
+
+msgid "عرض سعر فوري (PDF)"
+msgstr "Instant price quote (PDF)"
+
+msgid "عرض كل المشاريع"
+msgstr "Show all projects"
+
+msgid "غرف النوم"
+msgstr "Bedrooms"
+
+msgid "قائمتك"
+msgstr "Your list"
+
+msgid "قدّم طلب خصوصية"
+msgstr "Submit a privacy request"
+
+msgid "قصتنا"
+msgstr "Our story"
+
+msgid "كل الأسئلة"
+msgstr "All questions"
+
+msgid "كل المشاريع"
+msgstr "All projects"
+
+msgid "لا توجد أسئلة منشورة بعد"
+msgstr "No published questions yet"
+
+msgid "لا توجد مشاريع مطابقة"
+msgstr "No matching projects"
+
+msgid "لا توجد مشاريع منشورة حالياً. عُد قريباً."
+msgstr "No projects published right now. Check back soon."
+
+msgid "لا توجد وحدات بهذا الفلتر"
+msgstr "No units match this filter"
+
+msgid "لا نبيع بياناتك ولا نشاركها مع طرف ثالث خارج نطاق خدمة طلبك."
+msgstr ""
+"We do not sell your data or share it with third parties beyond serving your "
+"request."
+
+msgid "لا نرسل رسائل تسويقية عبر واتساب أو غيره إلا بعد موافقتك في النموذج."
+msgstr ""
+"We do not send marketing messages via WhatsApp or otherwise without your "
+"consent in the form."
+
+msgid ""
+"لك طلب تصدير بياناتك أو تصحيحها أو حذفها في أي وقت عبر النموذج أدناه، ونعالج"
+" الطلب ونوثّق تنفيذه."
+msgstr ""
+"You may request export, correction or deletion of your data at any time via "
+"the form below; we process and document each request."
+
+msgid "للتواصل الفوري:"
+msgstr "For immediate contact:"
+
+msgid "لم تضف شيئاً بعد"
+msgstr "Nothing added yet"
+
+msgid "لماذا نستخدمها؟"
+msgstr "Why do we use it?"
+
+msgid "لماذا يثق بنا عملاؤنا"
+msgstr "Why clients trust us"
+
+msgid "ما البيانات التي نجمعها؟"
+msgstr "What data do we collect?"
+
+msgid "ما يميّزنا"
+msgstr "What sets us apart"
+
+msgid "مرخّص من الهيئة العامة للعقار"
+msgstr "Licensed by the Real Estate General Authority"
+
+msgid "مركز المساعدة"
+msgstr "Help centre"
+
+msgid "مسار التنقل"
+msgstr "Breadcrumb"
+
+msgid "مسح التصفية"
+msgstr "Clear filter"
+
+msgid ""
+"معلمات الحملات الإعلانية (UTM ومعرّفات النقر) إن وصلت عبر إعلان، لقياس "
+"فعالية الإعلانات."
+msgstr ""
+"Campaign parameters (UTM and click IDs) if you arrived via an ad, to measure"
+" ad effectiveness."
+
+msgid "ملخص المشروع"
+msgstr "Project summary"
+
+msgid ""
+"نحترم خصوصيتك ونلتزم بنظام حماية البيانات الشخصية في المملكة العربية "
+"السعودية ولائحته التنفيذية. توضح هذه الصفحة ما نجمعه ولماذا وكيف تتمرّن "
+"حقوقك."
+msgstr ""
+"We respect your privacy and comply with the Saudi Personal Data Protection "
+"Law and its regulations. This page explains what we collect, why, and how to"
+" exercise your rights."
+
+msgid ""
+"نحتفظ بالبيانات للمدة اللازمة لخدمة طلبك والالتزامات النظامية، ونقيّد الوصول"
+" إليها على موظفي المبيعات المخوّلين فقط، مع سجلات تدقيق لتغييرات الحالات."
+msgstr ""
+"We keep data for as long as needed to serve your request and meet legal "
+"duties, restrict access to authorised sales staff, and keep audit logs of "
+"status changes."
+
+msgid "نسعد بخدمتك"
+msgstr "We are happy to help"
+
+msgid ""
+"هذه الصياغة نقطة انطلاق عامة وليست استشارة قانونية؛ راجعها مع مستشارك "
+"القانوني قبل النشر."
+msgstr ""
+"This wording is a generic starting point, not legal advice; review it with "
+"your legal counsel before publishing."
+
+msgid "وحدات متاحة"
+msgstr "Available units"
+
+msgid "وحدة"
+msgstr "Unit"
+
+msgid "وصلنا طلبك، وسيتواصل معك فريق المبيعات في أقرب وقت."
+msgstr "We received your request and the sales team will contact you shortly."
+
+msgid "إجراءات"
+msgstr "Actions"
+
+msgid "الصفحة غير موجودة"
+msgstr "Page not found"
+
+msgid "هذه الصفحة غير موجودة"
+msgstr "This page does not exist"
+
+msgid "ربما تغيّر الرابط أو أُزيل المشروع. جرّب البحث أو ارجع إلى مشاريعنا."
+msgstr "The link may have changed or the project was removed. Try searching or go back to our projects."
+
+msgid "ابحث عن مشروع أو وحدة"
+msgstr "Find a project or unit"
+
+msgid "غير مصرّح بالدخول"
+msgstr "Access denied"
+
+msgid "ليس لديك صلاحية لهذه الصفحة"
+msgstr "You do not have permission for this page"
+
+msgid "هذه الصفحة مخصصة لدور آخر في الفريق (مثل مدير المبيعات). إن كنت تحتاج الوصول، اطلب ذلك من مدير النظام."
+msgstr "This page is for another team role (such as the sales manager). If you need access, ask your administrator."
+
+msgid "لوحة الإدارة"
+msgstr "Admin panel"
+
+msgid "تسجيل الدخول"
+msgstr "Sign in"
+
+msgid "لا نتائج. جرّب اسم مشروع أو حي أو رقم وحدة."
+msgstr "No results. Try a project name, district or unit number."
+
+msgid "ابحث باسم المشروع أو الحي أو رقم الوحدة..."
+msgstr "Search by project, district or unit number..."
+
+msgid "إغلاق"
+msgstr "Close"
+
+msgid "ابحث في الأسئلة"
+msgstr "Search the questions"
+
+msgid "لا توجد نتائج مطابقة. جرّب كلمة أخرى أو تواصل معنا."
+msgstr "No matching results. Try another word or contact us."
+
+msgid "لم تجد إجابتك؟"
+msgstr "Did not find your answer?"
+
+msgid "فريقنا يرد عليك بسرعة."
+msgstr "Our team replies quickly."
+
+msgid "تواصل معنا"
+msgstr "Contact us"
+
+msgid "رمز التحقق"
+msgstr "Verification code"
+
+msgid "محتويات الصفحة"
+msgstr "Page contents"
+
+msgid "في هذه الصفحة"
+msgstr "On this page"
+
+msgid "نحترم خصوصيتك ونلتزم بنظام حماية البيانات الشخصية في المملكة العربية السعودية ولائحته التنفيذية. توضح هذه الصفحة ما نجمعه ولماذا وكيف تمارس حقوقك."
+msgstr "We respect your privacy and comply with the Saudi Personal Data Protection Law and its implementing regulations. This page explains what we collect, why, and how to exercise your rights."
+
+msgid "بيانات تقدّمها بنفسك في النماذج: الاسم ورقم الجوال والبريد (اختياري) وتفاصيل طلبك وميزانيتك."
+msgstr "Data you provide in forms: name, mobile number, email (optional), your request details and budget."
+
+msgid "بيانات تقنية أساسية عند التصفح: عنوان IP لأغراض الحماية من إساءة الاستخدام."
+msgstr "Basic technical data when browsing: IP address, for abuse protection."
+
+msgid "معلمات الحملات الإعلانية (UTM ومعرّفات النقر) إن وصلت عبر إعلان، لقياس فعالية الإعلانات."
+msgstr "Campaign parameters (UTM and click IDs) if you arrive through an ad, to measure ad performance."
+
+msgid "لك طلب تصدير بياناتك أو تصحيحها أو حذفها في أي وقت عبر النموذج أدناه، ونعالج الطلب ونوثّق تنفيذه."
+msgstr "You may request export, correction or deletion of your data at any time using the form below. We process and document each request."
+
+msgid "نحتفظ بالبيانات للمدة اللازمة لخدمة طلبك والالتزامات النظامية، ونقيّد الوصول إليها على موظفي المبيعات المخوّلين فقط، مع سجلات تدقيق لتغييرات الحالات."
+msgstr "We keep data for as long as needed to serve your request and meet legal obligations, restrict access to authorised sales staff only, and keep audit logs of status changes."
+
+msgid "هذه الصياغة نقطة انطلاق عامة وليست استشارة قانونية؛ راجعها مع مستشارك القانوني قبل النشر."
+msgstr "This wording is a general starting point, not legal advice. Review it with your legal counsel before publishing."
+
+msgid "جديد عندنا"
+msgstr "New with us"
+
+msgid "أحدث الوحدات المتاحة"
+msgstr "Latest available units"
+
+msgid "ابحث عن وحدة تناسبك"
+msgstr "Find a unit that suits you"
+
+msgid "صورة المشروع"
+msgstr "Project photo"
+
+msgid "الصور قريباً"
+msgstr "Photos soon"
+
+msgid "صور"
+msgstr "photos"
+
+msgid "حمام"
+msgstr "bath"
+
+msgid "السعر ÷ المساحة"
+msgstr "Price per area"
+
+msgid "ر.س / م²"
+msgstr "SAR / m²"
+
+msgid "مرخّص"
+msgstr "Licensed"
+
+msgid "مركز المعرفة"
+msgstr "Knowledge center"
+
+msgid "أدلة ونصائح عملية للشراء والتمويل والاستثمار العقاري."
+msgstr "Practical guides and tips for buying, financing and real estate investment."
+
+msgid "اقرأ المزيد"
+msgstr "Read more"
+
+msgid "لا توجد مقالات منشورة بعد"
+msgstr "No articles published yet"
+
+msgid "نعمل على محتوى مفيد، عُد قريباً."
+msgstr "We are preparing useful content. Check back soon."
+
+msgid "شارك المقال"
+msgstr "Share this article"
+
+msgid "نسخ الرابط"
+msgstr "Copy link"
+
+msgid "جاهز لخطوتك التالية؟"
+msgstr "Ready for your next step?"
+
+msgid "احجز معاينة أو جرّب حاسبات التمويل لتعرف قسطك."
+msgstr "Book a viewing or try the financing calculators to see your installment."
+
+msgid "اعرف الموقع"
+msgstr "Know the location"
+
+msgid "اضغط على مشروع من القائمة لتراه على الخريطة، أو اضغط على العلامة لفتح التفاصيل."
+msgstr "Select a project from the list to see it on the map, or tap a marker to open its details."
+
+msgid "قائمة المشاريع"
+msgstr "Project list"
+
+msgid "الخريطة: OpenStreetMap. تظهر المشاريع التي أدخل فريق المبيعات إحداثياتها."
+msgstr "Map: OpenStreetMap. Shows projects whose coordinates the sales team has entered."
+
+msgid "قرار أوضح"
+msgstr "A clearer decision"
+
+msgid "اختر حتى 3 مشاريع وسنضعها جنباً إلى جنب، مع تمييز أفضل قيمة في كل بند."
+msgstr "Choose up to 3 projects and we will place them side by side, highlighting the best value in each row."
+
+msgid "اختيار المشاريع للمقارنة"
+msgstr "Choose projects to compare"
+
+msgid "جدول المقارنة"
+msgstr "Comparison table"
+
+msgid "البند"
+msgstr "Item"
+
+msgid "إجراء"
+msgstr "Action"
+
+msgid "النجمة تعني أفضل قيمة في البند بين المشاريع المختارة."
+msgstr "The star marks the best value in each row among the selected projects."
+
+msgid "اختر مشروعين على الأقل"
+msgstr "Choose at least two projects"
+
+msgid "حدّد المشاريع من الأعلى ثم اضغط «قارن» لترى الفروق بوضوح."
+msgstr "Select projects above, then press Compare to see the differences clearly."
+
+msgid "مطابقة ذكية"
+msgstr "Smart match"
+
+msgid "نتائج من الوحدات المتاحة فقط، مع شرح سبب كل مطابقة."
+msgstr "Results from available units only, with the reason for each match."
+
+msgid "معايير البحث"
+msgstr "Search criteria"
+
+msgid "حالة التسليم"
+msgstr "Delivery status"
+
+msgid "لم نجد وحدة تطابق كل معاييرك الآن. اترك بياناتك وسيتواصل معك فريق المبيعات فور توفر ما يناسبك."
+msgstr "We found no unit matching all your criteria right now. Leave your details and the sales team will contact you as soon as something suitable is available."
+
+msgid "ابدأ بميزانيتك"
+msgstr "Start with your budget"
+
+msgid "حدّد ميزانيتك وما يهمك، وسنعرض لك الوحدات المتاحة المطابقة مع تفسير كل نتيجة."
+msgstr "Set your budget and what matters to you, and we will show matching available units with an explanation for each."
+
+msgid "رقم"
+msgstr "No."
+
+msgid "صور هذه الوحدة قريباً"
+msgstr "Photos of this unit soon"
+
+msgid "اطلب من فريق المبيعات صوراً إضافية عبر الواتساب."
+msgstr "Ask the sales team for more photos on WhatsApp."
+
+msgid "غرف نوم"
+msgstr "bedrooms"
+
+msgid "دورات مياه"
+msgstr "bathrooms"
+
+msgid "م² مساحة"
+msgstr "m² area"
+
+msgid "نعم"
+msgstr "Yes"
+
+msgid "اختيار التشطيبات"
+msgstr "Finishing selection"
+
+msgid "كم القسط تقريباً؟"
+msgstr "What is the approximate installment?"
+
+msgid "ر.س شهرياً"
+msgstr "SAR per month"
+
+msgid "دفعة أولى"
+msgstr "down payment"
+
+msgid "ثم"
+msgstr "then"
+
+msgid "قسط. الرقم استرشادي ولا يشمل أي رسوم."
+msgstr "installments. The figure is indicative and excludes any fees."
+
+msgid "عدّل الحساب"
+msgstr "Adjust the calculation"
+
+msgid "هذه الوحدة غير متاحة حالياً."
+msgstr "This unit is not currently available."
+
+msgid "وحدات مشابهة"
+msgstr "Similar units"
+
+msgid "احجز معاينة لهذه الوحدة"
+msgstr "Book a viewing for this unit"
+
+msgid "مهتم بالمشروع؟"
+msgstr "Interested in the project?"
+
+msgid "احجز معاينة في المشروع"
+msgstr "Book a viewing at the project"
+
+msgid "شارك على واتساب"
+msgstr "Share on WhatsApp"
+
+msgid "متوسط سعر المتر"
+msgstr "Average price per m²"
+
+msgid "ر.س/م²"
+msgstr "SAR/m²"
+
+msgid "أقسام الصفحة"
+msgstr "Page sections"
+
+msgid "الصور"
+msgstr "Photos"
+
+msgid "رتّب حسب"
+msgstr "Sort by"
+
+msgid "ترتيب الوحدات"
+msgstr "Sort units"
+
+msgid "الافتراضي"
+msgstr "Default"
+
+msgid "الأرخص أولاً"
+msgstr "Cheapest first"
+
+msgid "الأغلى أولاً"
+msgstr "Most expensive first"
+
+msgid "الأقل سعراً للمتر"
+msgstr "Lowest price per m²"
+
+msgid "الأكبر مساحة"
+msgstr "Largest area"
+
+msgid "الخريطة: OpenStreetMap - الأماكن القريبة يضيفها فريق المبيعات من لوحة التحكم."
+msgstr "Map: OpenStreetMap. Nearby places are added by the sales team from the dashboard."
+
+msgid "تحقق من صحة التراخيص عبر المنصات الرسمية للهيئة العامة للعقار قبل التعاقد."
+msgstr "Verify licences on the official General Authority for Real Estate platforms before contracting."
+
+msgid "حمّل كتيّب المشروع (PDF)"
+msgstr "Download project brochure (PDF)"
+
+msgid "شارك المشروع على واتساب"
+msgstr "Share the project on WhatsApp"
+
+msgid "عرض فوري"
+msgstr "Instant quote"
+
+msgid "خطط قبل أن تقرر"
+msgstr "Plan before you decide"
+
+msgid "حاسبات التمويل والتملّك"
+msgstr "Financing and ownership calculators"
+
+msgid "أدوات سريعة لتعرف قسطك واستطاعتك وهل التملّك أوفر لك من الإيجار، بدون تسجيل بيانات."
+msgstr "Quick tools to know your installment, your affordability, and whether buying beats renting, with no data entry required."
+
+msgid "اختر الحاسبة"
+msgstr "Choose a calculator"
+
+msgid "التمويل العقاري"
+msgstr "Mortgage financing"
+
+msgid "إيجار أم تملّك"
+msgstr "Rent or buy"
+
+msgid "الاستطاعة"
+msgstr "Affordability"
+
+msgid "قسطك الشهري"
+msgstr "Your monthly installment"
+
+msgid "عدد الأقساط"
+msgstr "Number of installments"
+
+msgid "نسبة الأصل من إجمالي المدفوعات"
+msgstr "Principal share of total payments"
+
+msgid "من أصل التمويل"
+msgstr "of the financed amount"
+
+msgid "القسط الشهري للتملّك"
+msgstr "Monthly cost of owning"
+
+msgid "المقارنة لا تفترض زيادة الإيجار ولا تغير قيمة العقار، وهي للاسترشاد فقط."
+msgstr "The comparison assumes no rent increase and no change in property value. It is indicative only."
+
+msgid "إخلاء مسؤولية: هذه الحاسبات لأغراض استرشادية فقط وتعتمد على الأرقام التي تدخلها. النتائج ليست عرض تمويل ولا التزاماً من الشركة أو أي جهة تمويلية. الشروط والأهلية الفعلية تحددها الجهة التمويلية بعد دراسة طلبك."
+msgstr "Disclaimer: these calculators are indicative only and rely on the numbers you enter. Results are not a financing offer or a commitment from the company or any lender. Actual terms and eligibility are set by the lender after reviewing your application."
+
+msgid "سجّل بياناتك عشان فريق المبيعات يقدر يرد عليك حتى لو ما كتبت شي في الواتساب."
+msgstr "Leave your details so the sales team can reply even if you wrote nothing on WhatsApp."
+
+msgid "حجز معاينة"
+msgstr "Book a viewing"
+
+msgid "خطوة واحدة"
+msgstr "One step"
+
+msgid "1. نتصل بك"
+msgstr "1. We call you"
+
+msgid "سنتواصل لتأكيد التفاصيل."
+msgstr "We will contact you to confirm the details."
+
+msgid "2. نرتب المعاينة"
+msgstr "2. We arrange the viewing"
+
+msgid "في الوقت الذي يناسبك."
+msgstr "At a time that suits you."
+
+msgid "3. تختار وحدتك"
+msgstr "3. You choose your unit"
+
+msgid "ونوضح لك خطط الدفع."
+msgstr "and we walk you through payment plans."

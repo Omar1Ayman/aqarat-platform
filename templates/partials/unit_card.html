@@ -1,0 +1,35 @@
+{% load i18n i18n_fields media money ui %}
+{% with cover=unit.cover_image %}
+<article class="unit-card has-media is-{{ unit.status }}" data-unit-card data-status="{{ unit.status }}" data-beds="{{ unit.bedrooms }}" data-price="{{ unit.price }}" data-area="{{ unit.area_sqm }}" data-ppm="{{ unit.price_per_sqm|default:0 }}" data-order="{{ forloop.counter|default:0 }}">
+  <a href="{% url 'unit_detail' unit.pk %}" class="uc-media" tabindex="-1" aria-hidden="true">
+    {% if cover %}<img src="{{ cover.image|thumb_url:640 }}" alt="{{ cover.caption }}" width="640" height="420" loading="lazy" decoding="async" class="uc-img">
+    {% elif unit.project.cover %}<img src="{{ unit.project.cover|thumb_url:640 }}" alt="" width="640" height="420" loading="lazy" decoding="async" class="uc-img"><span class="uc-fallback-tag">{% trans "صورة المشروع" %}</span>
+    {% else %}<span class="uc-placeholder">{% icon "building" 40 %}<small>{% trans "الصور قريباً" %}</small></span>{% endif %}
+    <span class="badge badge-unit-{{ unit.status }} uc-status">{{ unit.get_status_display }}</span>
+    {% if unit.images.all|length > 1 %}<span class="uc-count">{{ unit.images.all|length }} {% trans "صور" %}</span>{% endif %}
+  </a>
+  <button type="button" class="fav-btn" data-fav-type="unit" data-fav-id="{{ unit.pk }}" aria-label="{% trans "أضف للمفضلة" %}" aria-pressed="false">{% icon "heart" 16 %}</button>
+  <div class="uc-body">
+    <header class="uc-head">
+      <div><span class="uc-type">{{ unit.get_unit_type_display }}</span><h3><a href="{% url 'unit_detail' unit.pk %}">{% trans "وحدة" %} {{ unit.unit_number }}</a></h3>
+        {% if show_project %}<p class="muted small">{{ unit.project|tf:"name" }}{% if unit.project.district %} · {{ unit.project.district|tf:"name" }}{% endif %}</p>
+        {% elif unit.floor %}<p class="muted small">{{ unit.floor.building.name }} · {% trans "الدور" %} {{ unit.floor.label }}</p>{% endif %}</div>
+    </header>
+    <ul class="uc-specs">
+      <li>{% icon "bed" 18 %} <b>{{ unit.bedrooms }}</b> {% trans "غرف" %}</li>
+      <li>{% icon "bath" 18 %} <b>{{ unit.bathrooms }}</b> {% trans "حمام" %}</li>
+      <li>{% icon "area" 18 %} <b>{{ unit.area_sqm }}</b> {% trans "م²" %}</li>
+    </ul>
+    <div class="uc-price"><strong>{{ unit.price|sar }} <small>{% trans "ر.س" %}</small></strong>{% if unit.price_per_sqm %}<span class="ppm" title="{% trans 'السعر ÷ المساحة' %}">{{ unit|ppsqm }} {% trans "ر.س / م²" %}</span>{% endif %}</div>
+    {% if unit.status == 'sold' and unit.alternatives_list %}
+    <details class="alts"><summary>{% trans "بدائل متاحة" %}</summary>
+      <ul>{% for alt in unit.alternatives_list %}<li><a href="{% url 'unit_detail' alt.pk %}">{{ alt.unit_number }}</a> - {{ alt.area_sqm }} {% trans "م²" %} - {{ alt.price|sar }} {% trans "ر.س" %}</li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+    <footer class="uc-actions">
+      {% if unit.status == 'available' %}<a class="btn btn-sm btn-accent" href="{% if book_here %}?unit={{ unit.pk }}#book{% else %}{% url 'unit_detail' unit.pk %}#book{% endif %}">{% trans "احجز معاينة" %}</a>{% endif %}
+      <a class="btn btn-sm btn-outline" href="{% url 'unit_detail' unit.pk %}">{% trans "التفاصيل" %}</a>
+    </footer>
+  </div>
+</article>
+{% endwith %}

@@ -1,0 +1,4 @@
+{% load media %}
+{% if site.hero_image %}
+<img class="page-head-image" src="{{ site.hero_image|webp_url }}" alt="" aria-hidden="true" loading="eager" decoding="async">
+{% endif %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n access %}
+{% block title %}{% trans "غير مصرّح بالدخول" %} | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<section class="error-page container">
+  <div class="error-code" aria-hidden="true">403</div>
+  <h1>{% trans "ليس لديك صلاحية لهذه الصفحة" %}</h1>
+  <p class="muted">{% trans "هذه الصفحة مخصصة لدور آخر في الفريق (مثل مدير المبيعات). إن كنت تحتاج الوصول، اطلب ذلك من مدير النظام." %}</p>
+  <div class="actions">
+    {% if user.is_authenticated %}
+      {% can_access_dashboard user as can_dash %}
+      {% if can_dash %}<a class="btn btn-accent" href="{% url 'dashboard:index' %}">{% trans "لوحة التحكم" %}</a>{% elif user.is_staff %}<a class="btn btn-accent" href="/{% admin_url %}">{% trans "لوحة الإدارة" %}</a>{% endif %}
+    {% else %}<a class="btn btn-accent" href="{% url 'login' %}">{% trans "تسجيل الدخول" %}</a>{% endif %}
+    <a class="btn btn-outline" href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a>
+  </div>
+</section>
+{% endblock %}

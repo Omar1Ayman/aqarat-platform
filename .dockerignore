@@ -1,0 +1,11 @@
+.env.*
+!.env.example
+.venv/
+.vercel/
+db.sqlite3
+media/
+logs/
+.env
+__pycache__/
+*.pyc
+.git/

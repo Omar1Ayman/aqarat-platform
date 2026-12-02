@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n money i18n_fields ui %}
+{% block title %}{{ post|tf:"title" }} | {{ site.company_name_ar }}{% endblock %}
+{% block meta_description %}{% if post.meta_description %}<meta name="description" content="{{ post|tf:"meta_description" }}">{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block og_title %}{{ post|tf:"title" }}{% endblock %}
+{% block og_description %}{{ post|tf:"meta_description"|default:post.excerpt }}{% endblock %}
+{% block content %}
+<section class="section section-tight">
+  <div class="container article">
+    <header class="article-head">
+      <nav class="breadcrumb" aria-label="{% trans 'مسار التنقل' %}">
+        <a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><a href="{% url 'cms:blog' %}">{% trans "المدونة" %}</a><span aria-hidden="true">/</span><span aria-current="page">{{ post|tf:"title" }}</span>
+      </nav>
+      <h1>{{ post|tf:"title" }}</h1>
+      <div class="article-meta"><time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j F Y" }}</time></div>
+    </header>
+    <article>
+      {% if post.cover %}<img class="article-cover" src="{{ post.cover.url }}" alt="" fetchpriority="high">{% endif %}
+      <div class="article-body">{{ post|tf:"body"|safe_html }}</div>
+    </article>
+    <div class="share-row"><span class="muted small">{% trans "شارك المقال" %}:</span>
+      {% if site.whatsapp_number %}<a href="https://wa.me/?text={{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener">{% icon "whatsapp" 16 %} {% trans "واتساب" %}</a>{% endif %}
+      <button type="button" data-copy-link>{% trans "نسخ الرابط" %}</button></div>
+    <aside class="article-cta">
+      <div><h3>{% trans "جاهز لخطوتك التالية؟" %}</h3><p>{% trans "احجز معاينة أو جرّب حاسبات التمويل لتعرف قسطك." %}</p></div>
+      <div class="hero-actions" style="margin:0"><a class="btn btn-accent" href="{% url 'properties:list' %}">{% trans "تصفح المشاريع" %}</a><a class="btn btn-ghost" href="{% url 'calculators' %}">{% trans "الحاسبات" %}</a></div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% load i18n i18n_fields %}
+{% if steps %}
+<section class="section{% if section.background_image %} has-home-background{% endif %}">
+  {% include "core/sections/_background.html" %}
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">{% trans "خطوة بخطوة" %}</p><h2>{{ section.title|default:_("رحلتك نحو بيتك") }}</h2></div></div>
+    <ol class="steps">
+      {% for s in steps %}
+      <li class="step reveal"><span class="step-n">{{ forloop.counter }}</span><h3>{{ s|tf:"title" }}</h3>{% if s.body %}<p>{{ s|tf:"body" }}</p>{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}

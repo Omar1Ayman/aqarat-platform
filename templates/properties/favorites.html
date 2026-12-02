@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% trans "المفضلة" %} | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<header class="page-head"><div class="container narrow-left">
+<nav class="breadcrumb" aria-label="{% trans 'مسار التنقل' %}"><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><span aria-current="page">{% trans "المفضلة" %}</span></nav>
+<p class="eyebrow">{% trans "قائمتك" %}</p><h1>{% trans "المفضلة" %}</h1>
+<p class="muted">{% trans "اختياراتك محفوظة على جهازك فقط، ولا يصلنا منها شيء." %}</p></div></header>
+<section class="section section-tight">
+  <div class="container" id="favorites-app">
+    <div id="fav-loading" class="cards-grid" hidden><div class="card skeleton-card"></div><div class="card skeleton-card"></div><div class="card skeleton-card"></div></div>
+    <div id="fav-empty" class="card empty-state" hidden>
+      {% icon "heart" 40 %}<strong>{% trans "لم تضف شيئاً بعد" %}</strong>
+      <p>{% trans "تصفح المشاريع واضغط على القلب لحفظ ما يعجبك هنا." %}</p>
+      <a class="btn btn-accent" href="{% url 'properties:list' %}">{% trans "تصفح المشاريع" %}</a>
+    </div>
+    <h2 class="block-title" id="fav-projects-head" hidden>{% trans "مشاريع" %}</h2>
+    <div class="cards-grid" id="fav-projects"></div>
+    <h2 class="block-title" id="fav-units-head" hidden>{% trans "وحدات" %}</h2>
+    <div class="cards-grid" id="fav-units"></div>
+  </div>
+</section>
+{% endblock %}

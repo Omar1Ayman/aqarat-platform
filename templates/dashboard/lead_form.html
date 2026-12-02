@@ -1,0 +1,14 @@
+{% extends "dashboard/base_staff.html" %}
+{% block title %}عميل جديد | {{ site.company_name_ar }}{% endblock %}
+{% block heading %}إضافة عميل{% endblock %}
+{% block staff_content %}
+<div class="narrow-left" style="max-width:720px">
+  <form method="post" class="card form-card" data-loading-form>
+    {% csrf_token %}
+    <p class="muted small">للعملاء الواردين بالاتصال أو الزيارة المباشرة. يُفحص التكرار تلقائياً برقم الجوال.</p>
+    {{ form.as_p }}
+    <button class="btn btn-accent" type="submit"><span class="btn-spin"></span> حفظ العميل</button>
+    <a class="btn btn-quiet" href="{% url 'dashboard:leads' %}">إلغاء</a>
+  </form>
+</div>
+{% endblock %}

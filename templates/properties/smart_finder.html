@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load i18n money i18n_fields ui media %}
+{% block title %}{% trans "محرك البحث الذكي" %} | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<header class="page-head{% if site.hero_image %} page-head--image{% endif %}">
+  {% include "partials/page_head_image.html" %}
+  <div class="container">
+  <nav class="breadcrumb" aria-label="{% trans 'مسار التنقل' %}"><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><span aria-current="page">{% trans "ابحث عن وحدة" %}</span></nav>
+  <p class="eyebrow">{% trans "مطابقة ذكية" %}</p>
+  <h1>{% trans "محرك البحث الذكي" %}</h1>
+  <p class="lede">{% trans "نتائج من الوحدات المتاحة فقط، مع شرح سبب كل مطابقة." %}</p>
+</div></header>
+<section class="section section-tight">
+  <div class="container">
+    <form method="get" class="finder-form card" aria-label="{% trans 'معايير البحث' %}">
+      <label class="fld"><span>{% trans "ميزانيتك القصوى (ر.س)" %}</span><input type="number" name="budget_max" value="{{ request.GET.budget_max }}" placeholder="{% trans 'ميزانيتك القصوى (ر.س)' %}" min="0" dir="ltr"></label>
+      <label class="fld"><span>{% trans "الحي" %}</span><select name="district"><option value="">{% trans "كل الأحياء" %}</option>
+        {% for d in districts %}<option value="{{ d.slug }}" {% if request.GET.district == d.slug %}selected{% endif %}>{{ d|tf:"name" }}</option>{% endfor %}
+      </select></label>
+      <label class="fld"><span>{% trans "النوع" %}</span><select name="unit_type"><option value="">{% trans "كل الأنواع" %}</option>
+        {% for value, label in types %}<option value="{{ value }}" {% if request.GET.unit_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select></label>
+      <label class="fld"><span>{% trans "عدد الغرف" %}</span><select name="bedrooms"><option value="">{% trans "عدد الغرف" %}</option>
+        {% for n in "23456" %}<option value="{{ n }}" {% if request.GET.bedrooms == n %}selected{% endif %}>{{ n }}</option>{% endfor %}
+      </select></label>
+      <label class="fld"><span>{% trans "أقل مساحة م²" %}</span><input type="number" name="min_area" value="{{ request.GET.min_area }}" placeholder="{% trans 'أقل مساحة م²' %}" min="0" dir="ltr"></label>
+      <label class="fld"><span>{% trans "حالة التسليم" %}</span><select name="delivery"><option value="">{% trans "أي حالة تسليم" %}</option>
+        {% for value, label in deliveries %}<option value="{{ value }}" {% if request.GET.delivery == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select></label>
+      <button class="btn btn-accent">{% icon "search" 18 %} {% trans "ابحث" %}</button>
+    </form>
+
+    {% if searched %}
+      {% if perfect %}
+      <h3 class="finder-subhead">{% trans "مطابقات كاملة لكل معاييرك" %}</h3>
+      {% for unit, score, total, reasons, misses in perfect %}
+      <div class="card match-card match-perfect">
+        {% with cover=unit.cover_image %}<a class="match-thumb" href="{% url 'unit_detail' unit.pk %}" tabindex="-1" aria-hidden="true">{% if cover %}<img src="{{ cover.image|thumb_url:480 }}" alt="" width="480" height="320" loading="lazy" decoding="async">{% else %}<span class="uc-placeholder">{% icon "building" 32 %}</span>{% endif %}</a>{% endwith %}
+        <div class="match-main">
+        <div class="match-head">
+          <div><span class="uc-type">{{ unit.get_unit_type_display }}</span><strong><a href="{% url 'unit_detail' unit.pk %}">{{ unit.project|tf:"name" }} - {{ unit.unit_number }}</a></strong></div>
+          <div class="match-pricebox"><span class="match-price">{{ unit.price|sar }} {% trans "ر.س" %}</span>{% if unit.price_per_sqm %}<span class="ppm">{{ unit|ppsqm }} {% trans "ر.س / م²" %}</span>{% endif %}</div>
+        </div>
+        <ul class="uc-specs"><li>{% icon "bed" 16 %} <b>{{ unit.bedrooms }}</b> {% trans "غرف" %}</li><li>{% icon "bath" 16 %} <b>{{ unit.bathrooms }}</b></li><li>{% icon "area" 16 %} <b>{{ unit.area_sqm }}</b> {% trans "م²" %}</li><li>{% icon "pin" 16 %} {{ unit.project.district|tf:"name" }}</li><li>{{ unit.project.get_status_display }}</li></ul>
+        <ul class="match-reasons">{% for r in reasons %}<li>✓ {{ r }}</li>{% endfor %}</ul>
+        <div class="match-actions"><a class="btn btn-sm btn-accent" href="{% url 'unit_detail' unit.pk %}#book">{% trans "احجز معاينة" %}</a><a class="btn btn-sm btn-outline" href="{% url 'unit_detail' unit.pk %}">{% trans "التفاصيل" %}</a></div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      {% if near %}
+      <h3 class="finder-subhead">{% if perfect %}{% trans "خيارات قريبة من معاييرك" %}{% else %}{% trans "لا توجد مطابقة كاملة، هذه أقرب الخيارات المتاحة" %}{% endif %}</h3>
+      {% for unit, score, total, reasons, misses in near %}
+      <div class="card match-card">
+        {% with cover=unit.cover_image %}<a class="match-thumb" href="{% url 'unit_detail' unit.pk %}" tabindex="-1" aria-hidden="true">{% if cover %}<img src="{{ cover.image|thumb_url:480 }}" alt="" width="480" height="320" loading="lazy" decoding="async">{% else %}<span class="uc-placeholder">{% icon "building" 32 %}</span>{% endif %}</a>{% endwith %}
+        <div class="match-main">
+        <div class="match-head">
+          <div><span class="uc-type">{{ unit.get_unit_type_display }}</span><strong><a href="{% url 'unit_detail' unit.pk %}">{{ unit.project|tf:"name" }} - {{ unit.unit_number }}</a></strong></div>
+          <div class="match-pricebox"><span class="match-price">{{ unit.price|sar }} {% trans "ر.س" %}</span>{% if unit.price_per_sqm %}<span class="ppm">{{ unit|ppsqm }} {% trans "ر.س / م²" %}</span>{% endif %}</div>
+        </div>
+        <ul class="uc-specs"><li>{% icon "bed" 16 %} <b>{{ unit.bedrooms }}</b> {% trans "غرف" %}</li><li>{% icon "bath" 16 %} <b>{{ unit.bathrooms }}</b></li><li>{% icon "area" 16 %} <b>{{ unit.area_sqm }}</b> {% trans "م²" %}</li><li>{% icon "pin" 16 %} {{ unit.project.district|tf:"name" }}</li><li>{{ unit.project.get_status_display }}</li></ul>
+        <ul class="match-reasons">{% for r in reasons %}<li>✓ {{ r }}</li>{% endfor %}{% for m in misses %}<li class="miss">✗ {{ m }}</li>{% endfor %}</ul>
+        <div class="match-actions"><a class="btn btn-sm btn-accent" href="{% url 'unit_detail' unit.pk %}#book">{% trans "احجز معاينة" %}</a><a class="btn btn-sm btn-outline" href="{% url 'unit_detail' unit.pk %}">{% trans "التفاصيل" %}</a></div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      {% if inquiry_form %}
+      <div class="card inquiry-card">
+        <h3>{% trans "سجّل اهتمامك" %}</h3>
+        <p class="muted small">{% trans "لم نجد وحدة تطابق كل معاييرك الآن. اترك بياناتك وسيتواصل معك فريق المبيعات فور توفر ما يناسبك." %}</p>
+        <form method="post" action="{% url 'finder_inquiry' %}?{{ request.GET.urlencode }}">
+          {% csrf_token %}
+          {{ inquiry_form.as_p }}
+          <button class="btn btn-accent">{% trans "أرسل" %}</button>
+        </form>
+      </div>
+      {% endif %}
+    {% else %}
+      <div class="card finder-hero">{% icon "search" 40 %}<strong>{% trans "ابدأ بميزانيتك" %}</strong><p class="muted">{% trans "حدّد ميزانيتك وما يهمك، وسنعرض لك الوحدات المتاحة المطابقة مع تفسير كل نتيجة." %}</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

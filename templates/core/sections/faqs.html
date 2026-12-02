@@ -1,0 +1,13 @@
+{% load i18n i18n_fields %}
+{% if faqs %}
+<section class="section section-alt{% if section.background_image %} has-home-background{% endif %}">
+  {% include "core/sections/_background.html" %}
+  <div class="container narrow">
+    <div class="section-head"><div><p class="eyebrow">{% trans "أجوبة سريعة" %}</p><h2>{{ section.title|default:_("الأسئلة الشائعة") }}</h2></div></div>
+    {% for faq in faqs %}
+    <details class="faq-item"><summary>{{ faq|tf:"question" }}</summary><p>{{ faq|tf:"answer"|linebreaksbr }}</p></details>
+    {% endfor %}
+    <p class="center"><a href="{% url 'core:faq' %}" class="link-arrow">{% trans "كل الأسئلة" %} ←</a></p>
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,69 @@
+{% extends "dashboard/base_staff.html" %}
+{% load humanize money %}
+{% block title %}ملخص الإدارة | {{ site.company_name_ar }}{% endblock %}
+{% block eyebrow %}للمدير فقط{% endblock %}
+{% block heading %}ملخص الإدارة{% endblock %}
+{% block head_actions %}
+<div class="seg" role="group" aria-label="الفترة">
+  <a href="?p=7" {% if period == "7" %}aria-current="true"{% endif %}>7 أيام</a>
+  <a href="?p=30" {% if period == "30" %}aria-current="true"{% endif %}>30 يوماً</a>
+  <a href="?p=90" {% if period == "90" %}aria-current="true"{% endif %}>90 يوماً</a>
+</div>
+<a class="btn btn-outline btn-sm" href="{% url 'dashboard:control' %}?p={{ period }}">مركز الإدارة</a>
+<button type="button" class="btn btn-accent btn-sm" data-print>طباعة الملخص</button>
+{% endblock %}
+{% block staff_content %}
+<div class="print-only print-head" aria-hidden="true">
+  <strong>{{ site.company_name_ar }}</strong>
+  <span>ملخص الإدارة عن آخر {{ days }} يوماً</span>
+  <span>أُعدّ بتاريخ {% now "Y-m-d" %}</span>
+</div>
+<p class="muted">صورة واحدة لأداء المبيعات خلال آخر {{ days }} يوماً، جاهزة للعرض على الإدارة. زر «طباعة الملخص» يعطي نسخة ورقية نظيفة باسم الشركة والتاريخ.</p>
+
+<div class="kpi-grid kpi-3">
+  <div class="kpi card"><span>عملاء جدد</span><strong>{{ n_cur }}</strong><small>خلال {{ days }} يوماً</small></div>
+  <div class="kpi card"><span>صفقات مغلقة</span><strong>{{ won_cur }}</strong><small>معدل التحويل {{ conv }}%</small></div>
+  <div class="kpi card"><span>قيمة المبيعات</span><strong>{{ revenue|sar }}</strong><small>ر.س (الوحدات المرتبطة)</small></div>
+  <div class="kpi card"><span>قيمة الفرص المفتوحة</span><strong>{{ pipeline|sar }}</strong><small>ر.س (عملاء قيد المتابعة)</small></div>
+  <div class="kpi card"><span>متوسط أول تواصل</span><strong class="kpi-text">{{ response|default:"—" }}</strong><small>من وصول العميل لأول رد</small></div>
+  <div class="kpi card{% if hot %} kpi-alert{% endif %}"><span>ساخنون بلا متابعة</span><strong>{{ hot|length }}</strong><small>{% if hot_value %}قيمتها نحو {{ hot_value|sar }} ر.س{% else %}يحتاجون جدولة متابعة{% endif %}</small></div>
+</div>
+
+<div class="card dash-box" id="hot-open">
+  <div class="box-head"><h2 class="h3">عملاء ساخنون بلا متابعة مجدولة ({{ hot|length }})</h2><a href="{% url 'dashboard:leads' %}?temp=hot">كل العملاء الساخنين ←</a></div>
+  {% if hot %}
+  <p class="muted small">عميل «ساخن» أظهر إشارات شراء قوية (معاينة، تفاوض، ميزانية…) ولا توجد له مهمة متابعة قادمة. مرتبون من الأقدم نشاطاً، وهؤلاء أولى بالتدخل.</p>
+  <div class="table-wrap"><table class="units-table"><thead><tr><th>العميل</th><th>المرحلة</th><th>المندوب</th><th>لماذا ساخن</th><th>آخر نشاط</th></tr></thead><tbody>
+    {% for h in hot_shown %}<tr>
+      <td data-label="العميل"><a href="{% url 'dashboard:lead_detail' h.lead.pk %}"><strong>{{ h.lead.name }}</strong></a>{% if h.lead.project_id %}<br><small class="muted">{{ h.lead.project.name }}</small>{% endif %}</td>
+      <td data-label="المرحلة">{{ h.status_label }}</td>
+      <td data-label="المندوب">{% if h.lead.assigned_to %}{{ h.lead.assigned_to.get_full_name|default:h.lead.assigned_to.username }}{% else %}<span class="badge badge-warn">بلا مسؤول</span>{% endif %}</td>
+      <td data-label="لماذا ساخن"><small>{{ h.why|join:"، " }}</small></td>
+      <td data-label="آخر نشاط">{% if h.days_idle is None %}—{% elif h.days_idle == 0 %}اليوم{% elif h.days_idle == 1 %}أمس{% else %}منذ {{ h.days_idle }} يوم{% endif %}</td>
+    </tr>{% endfor %}
+  </tbody></table></div>
+  {% if hot|length > hot_shown|length %}<p class="muted small">+{{ hot|length|add:"-12" }} آخرون — راجع قائمة العملاء بفلتر «ساخن».</p>{% endif %}
+  {% else %}
+  <p class="empty-mini"><strong>ممتاز.</strong> كل عميل ساخن لديه متابعة مجدولة.</p>
+  {% endif %}
+</div>
+
+<div class="card dash-box">
+  <div class="box-head"><h2 class="h3">المندوبون بنظرة واحدة</h2><a href="{% url 'dashboard:team' %}">إدارة الفريق ←</a></div>
+  <div class="table-wrap"><table class="units-table"><thead><tr><th>المندوب</th><th>عملاء ({{ days }}ي)</th><th>مفتوحة</th><th>مغلقة</th><th>تحويل</th><th>أول تواصل</th><th>متابعات متأخرة</th><th>ساخن بلا متابعة</th></tr></thead><tbody>
+    {% for t in team %}<tr>
+      <td data-label="المندوب"><span class="lead-name"><span class="avatar avatar-sm" aria-hidden="true">{{ t.user.first_name|default:t.user.username|slice:":1"|upper }}</span><strong>{{ t.user.get_full_name|default:t.user.username }}</strong></span></td>
+      <td data-label="عملاء">{{ t.new }}</td>
+      <td data-label="مفتوحة">{{ t.open }}</td>
+      <td data-label="مغلقة">{{ t.won }}</td>
+      <td data-label="تحويل">{% if t.conv is None %}—{% else %}{{ t.conv }}%{% endif %}</td>
+      <td data-label="أول تواصل">{{ t.response|default:"—" }}</td>
+      <td data-label="متأخرة">{% if t.overdue %}<span class="badge badge-warn">{{ t.overdue }}</span>{% else %}0{% endif %}</td>
+      <td data-label="ساخن بلا متابعة">{% if t.hot_open %}<span class="badge badge-warn">{{ t.hot_open }}</span>{% else %}0{% endif %}</td>
+    </tr>{% empty %}<tr><td colspan="8" class="muted">لا يوجد مندوبون.</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% if unassigned_hot %}<p class="muted small">تنبيه: {{ unassigned_hot }} من العملاء الساخنين بلا مسؤول أصلاً، أسندهم من <a href="{% url 'dashboard:leads' %}?who=unassigned">قائمة غير المسندين</a>.</p>{% endif %}
+</div>
+
+<p class="muted small">التعريفات: «أول تواصل» = متوسط الوقت من وصول العميل لأول تغيير حالة أو ملاحظة. «ساخن» = نقاط من سلوك العميل (مرحلة متقدمة، حجز معاينة، وحدة محددة، ميزانية، نشاط حديث). «متابعة مجدولة» = مهمة غير منجزة في قائمة المتابعات.</p>
+{% endblock %}

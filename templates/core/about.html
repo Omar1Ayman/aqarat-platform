@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load i18n i18n_fields media ui %}
+{% block title %}{% if about_page.title or about_page.title_en %}{{ about_page|tf:"title" }}{% else %}{% trans "من نحن" %}{% endif %} | {{ site.company_name_ar }}{% endblock %}
+{% block meta_description %}{% if about_page.meta_description or about_page.meta_description_en %}{{ about_page|tf:"meta_description" }}{% else %}{{ site|tf:"meta_description"|default:site.company_name_ar }}{% endif %}{% endblock %}
+{% block og_title %}{% if about_page.title or about_page.title_en %}{{ about_page|tf:"title" }}{% else %}{% trans "من نحن" %}{% endif %} | {{ site.company_name_ar }}{% endblock %}
+{% block og_description %}{% if about_page.meta_description or about_page.meta_description_en %}{{ about_page|tf:"meta_description" }}{% elif about_page.intro or about_page.intro_en %}{{ about_page|tf:"intro" }}{% else %}{{ site|tf:"meta_description"|default:site.company_name_ar }}{% endif %}{% endblock %}
+{% block og_image %}{% if about_page.image %}{{ request.scheme }}://{{ request.get_host }}{{ about_page.image|webp_url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block content %}
+<section class="about-hero">
+  <div class="container about-hero-grid">
+    <div class="about-hero-copy">
+      <nav class="about-breadcrumb" aria-label="{% trans 'مسار التنقل' %}">
+        <a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><span aria-current="page">{% trans "من نحن" %}</span>
+      </nav>
+      <p class="eyebrow eyebrow-light">{% trans "قصتنا ورؤيتنا" %}</p>
+      <h1>{% if about_page.title or about_page.title_en %}{{ about_page|tf:"title" }}{% elif site.story_title or site.story_title_en %}{{ site|tf:"story_title" }}{% else %}{{ site.company_name_ar }}{% endif %}</h1>
+      {% if about_page.intro or about_page.intro_en %}<p class="about-hero-tagline">{{ about_page|tf:"intro" }}</p>{% elif site.tagline or site.tagline_en %}<p class="about-hero-tagline">{{ site|tf:"tagline" }}</p>{% endif %}
+      <p class="about-hero-summary">{% if about_page.body or about_page.body_en %}{{ about_page|tf:"body"|truncatewords:30 }}{% elif site.story_body %}{{ site|tf:"story_body"|truncatewords:30 }}{% else %}{% trans "اكتشف مشاريعنا وخيارات الوحدات، وتعرّف على فريقنا وطريقة عملنا." %}{% endif %}</p>
+      <div class="about-hero-actions">
+        <a href="{% url 'properties:list' %}" class="btn btn-accent btn-lg">{% trans "استكشف المشاريع" %}</a>
+        <a href="{% url 'core:contact' %}" class="btn btn-ghost btn-lg">{% trans "تواصل معنا" %}</a>
+      </div>
+    </div>
+    <div class="about-hero-visual">
+      {% if about_page.image %}
+        <img class="about-hero-image" src="{{ about_page.image|webp_url }}" alt="" fetchpriority="high" decoding="async">
+      {% elif site.story_image %}
+        <img class="about-hero-image" src="{{ site.story_image|webp_url }}" alt="" fetchpriority="high" decoding="async">
+      {% else %}
+        <div class="about-hero-placeholder" aria-hidden="true"><span>{{ site.company_name_ar|initial }}</span></div>
+      {% endif %}
+      <div class="about-visual-caption"><span>{% trans "نبني الثقة خطوة بخطوة" %}</span><bdi>{{ site.company_name_ar }}</bdi></div>
+      <span class="about-visual-ring" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<section class="about-proof section">
+  <div class="container about-proof-grid">
+    <div class="about-proof-intro"><p class="eyebrow">{% trans "حقائق من الموقع" %}</p><h2>{% trans "أرقام واضحة، بلا مبالغة" %}</h2></div>
+    <div class="about-proof-item"><strong>{{ projects_count }}</strong><span>{% trans "مشروع منشور" %}</span></div>
+    <div class="about-proof-item"><strong>{{ available_units }}</strong><span>{% trans "وحدة متاحة" %}</span></div>
+    {% for stat in trust_stats %}<div class="about-proof-item"><strong>{{ stat.value }}</strong><span>{{ stat|tf:"label" }}</span></div>{% endfor %}
+  </div>
+</section>
+
+<section class="section about-story-section">
+  <div class="container about-story-grid">
+    <div class="about-story-heading">
+      <p class="eyebrow">{% trans "من نحن" %}</p>
+      <h2>{% if about_page.title or about_page.title_en %}{{ about_page|tf:"title" }}{% elif site.story_title or site.story_title_en %}{{ site|tf:"story_title" }}{% else %}{% trans "عقارات تبدأ من احتياجك" %}{% endif %}</h2>
+      {% if about_page.signature or site.story_signature %}<p class="story-sign">{{ about_page.signature|default:site.story_signature }}</p>{% endif %}
+    </div>
+    <div class="about-story-copy">
+      {% if about_page.body or about_page.body_en %}
+        {{ about_page|tf:"body"|linebreaks }}
+      {% elif LANGUAGE_CODE == 'en' and site.story_body_en %}
+        {{ site.story_body_en|linebreaks }}
+      {% elif site.story_body %}
+        {{ site.story_body|linebreaks }}
+      {% else %}
+        <p>{% trans "نساعدك على استكشاف المشاريع والوحدات المتاحة، ومراجعة تفاصيلها وخيارات الدفع قبل اتخاذ قرارك." %}</p>
+      {% endif %}
+      <a href="{% url 'core:contact' %}" class="link-arrow">{% trans "تعرّف على خياراتك" %} ←</a>
+    </div>
+  </div>
+</section>
+
+{% if features %}
+<section class="section section-alt about-values">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">{% trans "ما يميّزنا" %}</p><h2>{% trans "كيف نساعدك" %}</h2></div><p>{% trans "معلومات واضحة تساعدك على اتخاذ قرارك بثقة." %}</p></div>
+    <div class="features-grid">
+      {% for feature in features %}
+      <article class="feature about-value-card">
+        <span class="feature-icon">{% icon feature.icon 26 %}</span>
+        <h3>{{ feature|tf:"title" }}</h3>
+        <p>{{ feature|tf:"body" }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if team_members %}
+<section class="section about-team">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">{% trans "فريقنا" %}</p><h2>{% trans "الأشخاص خلف العمل" %}</h2></div><p>{% trans "تعرّف على أعضاء الفريق الذين أضافهم مسؤولو الموقع." %}</p></div>
+    <div class="team-grid">
+      {% for member in team_members %}
+      <article class="team-card card">
+        {% if member.photo %}<img src="{{ member.photo|webp_url }}" alt="{{ member|tf:'name' }}" loading="lazy" decoding="async">{% endif %}
+        <div><h3>{{ member|tf:"name" }}</h3><p class="team-role">{{ member|tf:"role" }}</p>{% if member.bio or member.bio_en %}<p>{{ member|tf:"bio" }}</p>{% endif %}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if featured_projects %}
+<section class="section section-alt about-projects">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">{% trans "مشاريعنا" %}</p><h2>{% trans "اكتشف ما نبنيه" %}</h2></div><a href="{% url 'properties:list' %}" class="link-arrow">{% trans "جميع المشاريع" %} ←</a></div>
+    <div class="cards-grid">{% for project in featured_projects %}{% include "partials/project_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section about-contact">
+  <div class="container about-contact-inner">
+    <div><p class="eyebrow eyebrow-light">{% trans "خطوتك التالية" %}</p><h2>{% trans "هل ترغب في معرفة المزيد؟" %}</h2><p>{% trans "فريقنا جاهز للإجابة عن استفساراتك ومساعدتك في استكشاف المشاريع." %}</p></div>
+    <div class="about-contact-actions">
+      <a href="{% url 'core:contact' %}" class="btn btn-accent btn-lg">{% trans "تواصل معنا" %}</a>
+      {% if site.phone %}<a href="tel:{{ site.phone }}" class="about-contact-phone" dir="ltr">{{ site.phone }}</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

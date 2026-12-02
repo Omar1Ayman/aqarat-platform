@@ -1,0 +1,83 @@
+{% extends "dashboard/base_staff.html" %}
+{% load ui %}
+{% block title %}العملاء | {{ site.company_name_ar }}{% endblock %}
+{% block heading %}العملاء المحتملون{% endblock %}
+{% block head_actions %}{% if manager %}<a class="btn btn-outline btn-sm" href="{% url 'dashboard:leads_import' %}">استيراد</a><a class="btn btn-outline btn-sm" href="{% url 'dashboard:leads_export' %}?status={{ status }}&source={{ source }}&when={{ when }}">تصدير CSV</a>{% endif %}<a class="btn btn-accent btn-sm" href="{% url 'dashboard:lead_create' %}">+ عميل جديد</a>{% endblock %}
+{% block staff_content %}
+<form method="get" class="filters card toolbar" role="search" aria-label="بحث وتصفية العملاء">
+  <input type="hidden" name="view" value="{{ view }}">
+  {% if temp %}<input type="hidden" name="temp" value="{{ temp }}">{% endif %}
+  {% if when %}<input type="hidden" name="when" value="{{ when }}">{% endif %}
+  <label class="grow"><span>بحث</span><input type="search" name="q" value="{{ q }}" placeholder="الاسم، الجوال، البريد، أو المشروع"></label>
+  <label><span>المصدر</span><select name="source"><option value="">كل المصادر</option>{% for v, l in sources %}<option value="{{ v }}" {% if source == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+  <label><span>المسؤول</span><select name="who"><option value="">{% if manager %}الكل{% else %}عملائي{% endif %}</option><option value="mine" {% if who == 'mine' %}selected{% endif %}>عملائي</option>{% if manager %}<option value="unassigned" {% if who == 'unassigned' %}selected{% endif %}>غير مسندين</option>{% endif %}</select></label>
+  {% if status == 'lost' %}<label><span>سبب الخسارة</span><select name="reason"><option value="">الكل</option>{% for r in lost_reasons %}<option value="{{ r.pk }}" {% if reason == r.pk|stringformat:"s" %}selected{% endif %}>{{ r.name }}</option>{% endfor %}<option value="none" {% if reason == 'none' %}selected{% endif %}>غير محدد</option></select></label>{% endif %}
+  {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+  <button class="btn btn-primary btn-sm">تطبيق</button>
+  <div class="seg" role="group" aria-label="طريقة العرض">
+    <a href="?{% if request.GET %}{% for k, v in request.GET.items %}{% if k != 'view' and k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}{% endif %}view=list" {% if view != 'board' %}aria-current="true"{% endif %}>قائمة</a>
+    <a href="?{% if request.GET %}{% for k, v in request.GET.items %}{% if k != 'view' and k != 'page' %}{{ k }}={{ v|urlencode }}&{% endif %}{% endfor %}{% endif %}view=board" {% if view == 'board' %}aria-current="true"{% endif %}>لوحة</a>
+  </div>
+</form>
+
+<div class="chips" role="group" aria-label="تصفية بالحالة">
+  {% for c in chips %}<a class="chip{% if status == c.value %} is-on{% endif %}" href="?status={{ c.value }}&view={{ view }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if source %}&source={{ source }}{% endif %}{% if who %}&who={{ who }}{% endif %}{% if when %}&when={{ when }}{% endif %}">{{ c.label }} <b>{{ c.n }}</b></a>{% endfor %}
+</div>
+
+<div class="chips when-chips" role="group" aria-label="تصفية بالفترة">
+  <span class="muted small">الفترة:</span>
+  <a class="chip{% if not when %} is-on{% endif %}" href="?view={{ view }}&status={{ status }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if source %}&source={{ source }}{% endif %}{% if who %}&who={{ who }}{% endif %}{% if temp %}&temp={{ temp }}{% endif %}">كل الفترات</a>
+  <a class="chip{% if when == 'today' %} is-on{% endif %}" href="?view={{ view }}&status={{ status }}&when=today{% if q %}&q={{ q|urlencode }}{% endif %}{% if source %}&source={{ source }}{% endif %}{% if who %}&who={{ who }}{% endif %}{% if temp %}&temp={{ temp }}{% endif %}">اليوم</a>
+  <a class="chip{% if when == '7d' %} is-on{% endif %}" href="?view={{ view }}&status={{ status }}&when=7d{% if q %}&q={{ q|urlencode }}{% endif %}{% if source %}&source={{ source }}{% endif %}{% if who %}&who={{ who }}{% endif %}{% if temp %}&temp={{ temp }}{% endif %}">آخر 7 أيام</a>
+  <a class="chip{% if when == '30d' %} is-on{% endif %}" href="?view={{ view }}&status={{ status }}&when=30d{% if q %}&q={{ q|urlencode }}{% endif %}{% if source %}&source={{ source }}{% endif %}{% if who %}&who={{ who }}{% endif %}{% if temp %}&temp={{ temp }}{% endif %}">آخر 30 يوماً</a>
+</div>
+
+<div class="chips temp-chips" role="group" aria-label="تصفية بحرارة العميل">
+  <span class="muted small">حرارة العميل:</span>
+  <a class="chip{% if not temp %} is-on{% endif %}" href="?view={{ view }}&status={{ status }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if source %}&source={{ source }}{% endif %}{% if who %}&who={{ who }}{% endif %}{% if when %}&when={{ when }}{% endif %}">الكل</a>
+  {% for t in temps %}<a class="chip chip-temp-{{ t.key }}{% if temp == t.key %} is-on{% endif %}" href="?view={{ view }}&status={{ status }}&temp={{ t.key }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if source %}&source={{ source }}{% endif %}{% if who %}&who={{ who }}{% endif %}{% if when %}&when={{ when }}{% endif %}">{{ t.label }} <b>{{ t.n }}</b></a>{% endfor %}
+</div>
+
+{% include "dashboard/_lost_dialog.html" %}
+{% if view == "board" %}
+<p class="muted small board-hint">اسحب البطاقة إلى عمود آخر لتغيير حالة العميل، أو افتح العميل لمزيد من الإجراءات.</p>
+<div class="board" data-board data-csrf="{{ csrf_token }}">
+  {% for col in columns %}
+  <section class="board-col" data-status="{{ col.status }}" aria-label="{{ col.label }}">
+    <h2 class="board-title"><span class="dot dot-{{ col.status }}"></span>{{ col.label }} <b data-col-count>{{ col.n }}</b></h2>
+    <div class="board-list" data-dropzone>
+      {% for lead in col.leads %}
+      <article class="lead-card" draggable="true" data-id="{{ lead.pk }}" data-url="{% url 'dashboard:lead_status' lead.pk %}">
+        <a href="{% url 'dashboard:lead_detail' lead.pk %}" class="lc-name">{{ lead.name }}</a>
+        <small class="muted" dir="ltr">{{ lead.phone }}</small>
+        <div class="lc-meta"><span>{{ lead.project|default:"—" }}</span><span>{{ lead.get_source_display }}</span></div>
+        <label class="lc-move"><span class="sr-only">نقل {{ lead.name }} إلى</span><select data-move autocomplete="off" aria-label="نقل {{ lead.name }} إلى مرحلة">{% for c in columns %}<option value="{{ c.status }}"{% if c.status == col.status %} selected{% endif %}>{{ c.label }}</option>{% endfor %}</select></label>
+        <div class="lc-foot">{% if lead.temperature %}<span class="badge badge-temp-{{ lead.temperature }}" title="{{ lead.temperature_why }}">{{ lead.temperature_label }}</span>{% endif %} <span class="muted small">{{ lead.created_at|timesince }}</span>{% if not lead.assigned_to %}<span class="badge badge-warn">غير مسند</span>{% else %}<span class="avatar avatar-xs" title="{{ lead.assigned_to.get_full_name|default:lead.assigned_to.username }}">{{ lead.assigned_to.username|slice:":1"|upper }}</span>{% endif %}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card dash-box">
+  {% if manager %}<form method="post" action="{% url 'dashboard:leads_bulk' %}" data-bulk>{% csrf_token %}<input type="hidden" name="back" value="{{ request.get_full_path }}">
+  <div class="bulk-bar" role="group" aria-label="إجراءات جماعية"><span class="muted small" data-bulk-count>لم يُحدد أحد</span>
+    <select name="bulk_action" aria-label="الإجراء"><option value="">إجراء جماعي…</option>
+      <optgroup label="إسناد إلى">{% for a in agents %}<option value="assign:{{ a.pk }}">{{ a.get_full_name|default:a.username }}</option>{% endfor %}<option value="assign:none">بلا مسؤول</option></optgroup>
+      <optgroup label="تغيير الحالة">{% for v, l in statuses %}<option value="status:{{ v }}">{{ l }}</option>{% endfor %}</optgroup></select>
+    <select name="lost_reason" aria-label="سبب الخسارة" data-bulk-reason hidden><option value="">سبب الخسارة…</option>{% for r in lost_reasons %}<option value="{{ r.pk }}">{{ r.name }}</option>{% endfor %}</select>
+    <button class="btn btn-primary btn-sm" data-bulk-go disabled>تطبيق</button></div>{% endif %}
+  {% include "dashboard/_lead_table.html" with leads=page selectable=manager %}
+  {% if manager %}</form>{% endif %}
+  {% if page.paginator.num_pages > 1 %}
+  <nav class="pager" aria-label="الصفحات">
+    {% if page.has_previous %}<a class="btn btn-sm btn-outline" href="?{{ qs }}&page={{ page.previous_page_number }}">السابق</a>{% endif %}
+    <span class="muted">صفحة {{ page.number }} من {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="btn btn-sm btn-outline" href="?{{ qs }}&page={{ page.next_page_number }}">التالي</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endif %}
+{% load static %}{% if manager and view != "board" %}<script src="{% static 'js/bulk.js' %}" defer></script>{% endif %}<script src="{% static 'js/crm_extra.js' %}" defer></script>
+{% endblock %}

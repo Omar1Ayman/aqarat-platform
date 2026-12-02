@@ -1,0 +1,31 @@
+{% load i18n i18n_fields media money ui %}
+<article class="card project-card reveal">
+  <a href="{{ project.get_absolute_url }}" class="pc-media" tabindex="-1" aria-hidden="true">
+    {% if project.cover %}<img src="{{ project.cover|thumb_url:640 }}" alt="" width="640" height="480" loading="lazy" decoding="async" class="pc-img">
+    {% else %}<span class="pc-placeholder">{% icon "building" 44 %}</span>{% endif %}
+    <span class="badge badge-{{ project.status }} pc-status">{{ project.get_status_display }}</span>
+    {% if project.rega_licence or project.wafi_licence %}<span class="badge badge-verified pc-verified">{% icon "check" 14 %} {% trans "مرخّص" %}</span>{% endif %}
+  </a>
+  <button type="button" class="fav-btn" data-fav-type="project" data-fav-id="{{ project.slug }}" aria-label="{% trans "أضف للمفضلة" %}" aria-pressed="false">{% icon "heart" 18 %}</button>
+  <div class="card-body">
+    <p class="pc-loc">{% icon "pin" 15 %} {{ project.district|tf:"name" }}{% if project.district.city %} · {{ project.district|tf:"city" }}{% endif %}</p>
+    <h3><a href="{{ project.get_absolute_url }}">{{ project|tf:"name" }}</a></h3>
+    {% if project.total_count %}
+    <ul class="pc-facts">
+      {% if project.min_beds is not None %}<li>{% icon "bed" 16 %} {% if project.min_beds == project.max_beds %}{{ project.min_beds }}{% else %}{{ project.min_beds }}-{{ project.max_beds }}{% endif %} {% trans "غرف" %}</li>{% endif %}
+      {% if project.min_area %}<li>{% icon "area" 16 %} {% if project.min_area == project.max_area %}{{ project.min_area }}{% else %}{{ project.min_area }}-{{ project.max_area }}{% endif %} {% trans "م²" %}</li>{% endif %}
+      <li>{% icon "check" 16 %} {% blocktrans with n=project.avail_count %}{{ n }} متاحة{% endblocktrans %}</li>
+    </ul>
+    {% endif %}
+    {% if project.status != 'ready' %}
+    <div class="pc-progress" role="img" aria-label="{% blocktrans with percent=project.completion_percent %}نسبة الإنجاز {{ percent }}%{% endblocktrans %}">
+      <div class="progress"><span style="width:{{ project.completion_percent }}%"></span></div>
+      <small>{{ project.completion_percent }}%</small>
+    </div>
+    {% endif %}
+    <div class="pc-foot">
+      {% if project.starting_price %}<p class="price"><small>{% trans "تبدأ من" %}</small> <strong>{{ project.starting_price|sar }}</strong> <small>{% trans "ر.س" %}</small>{% if project.avg_ppm %}<span class="ppm">{{ project.avg_ppm|num0 }} {% trans "ر.س / م²" %}</span>{% endif %}</p>{% else %}<span></span>{% endif %}
+      <a href="{{ project.get_absolute_url }}" class="pc-more" aria-label="{% trans 'التفاصيل' %}: {{ project|tf:'name' }}">{% icon "arrow" 18 %}</a>
+    </div>
+  </div>
+</article>

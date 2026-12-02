@@ -1,0 +1,29 @@
+{% extends "dashboard/base_staff.html" %}
+{% block title %}المواعيد | {{ site.company_name_ar }}{% endblock %}
+{% block heading %}مواعيد المعاينة{% endblock %}
+{% block staff_content %}
+{% for day in days %}
+<h2 class="block-title">{% if day.is_today %}اليوم{% else %}{{ day.date|date:"l j F" }}{% endif %} <b>{{ day.items|length }}</b></h2>
+<div class="task-list">
+  {% for a in day.items %}
+  <div class="card task-card">
+    <span class="task-time">{{ a.scheduled_at|date:"H:i" }}</span>
+    <div><strong><a href="{% url 'dashboard:lead_detail' a.lead_id %}">{{ a.lead.name }}</a></strong>
+      <small>{{ a.project|default:"بدون مشروع" }}{% if a.unit %} · {{ a.unit.unit_number }}{% endif %}{% if a.location %} · {{ a.location }}{% endif %} · <span dir="ltr">{{ a.lead.phone }}</span></small></div>
+    <div class="task-actions">
+      <span class="badge badge-appt-{{ a.status }}">{{ a.get_status_display }}</span>
+      {% if a.status == scheduled_status %}
+      <form method="post" action="{% url 'dashboard:appointment_status' a.pk %}" class="inline-form">{% csrf_token %}
+        <label class="sr-only" for="st-{{ a.pk }}">تغيير حالة الموعد</label>
+        <select id="st-{{ a.pk }}" name="status">{% for v, l in statuses %}<option value="{{ v }}" {% if a.status == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+        <button class="btn btn-sm btn-primary">حفظ</button></form>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% empty %}
+<div class="card empty-state"><strong>لا مواعيد قادمة</strong><p>تظهر هنا المعاينات التي يحجزها العملاء من الموقع أو التي تجدولها من ملف العميل.</p><a class="btn btn-accent" href="{% url 'dashboard:leads' %}?status=qualified">عملاء مؤهلون للمعاينة</a></div>
+{% endfor %}
+{% if past %}<h2 class="block-title">سابقة</h2><div class="task-list">{% for a in past %}<div class="card task-card is-done"><span class="task-time">{{ a.scheduled_at|date:"m-d H:i" }}</span><div><strong>{{ a.lead.name }}</strong><small>{{ a.project|default:"—" }}</small></div><span class="badge badge-appt-{{ a.status }}">{{ a.get_status_display }}</span></div>{% endfor %}</div>{% endif %}
+{% endblock %}

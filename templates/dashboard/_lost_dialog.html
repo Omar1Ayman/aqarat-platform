@@ -1,0 +1,17 @@
+<dialog id="lost-dialog" class="modal" aria-labelledby="lost-title">
+  <form method="dialog" data-lost-form>
+    <h2 id="lost-title" class="h3">لماذا خسرنا هذا العميل؟</h2>
+    <p class="muted small">السبب يظهر في تقارير الإدارة ويساعدنا نحسّن المبيعات.</p>
+    <label for="lost-reason">السبب</label>
+    <select id="lost-reason" required>
+      <option value="">اختر السبب…</option>
+      {% for r in lost_reasons %}<option value="{{ r.pk }}">{{ r.name }}</option>{% endfor %}
+    </select>
+    <label for="lost-note">ملاحظة (اختياري)</label>
+    <input id="lost-note" type="text" maxlength="300" autocomplete="off">
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline btn-sm" data-lost-cancel>إلغاء</button>
+      <button type="submit" class="btn btn-primary btn-sm">تأكيد</button>
+    </div>
+  </form>
+</dialog>

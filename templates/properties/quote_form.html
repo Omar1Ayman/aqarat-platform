@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load humanize i18n money %}
+{% block title %}عرض سعر فوري - {{ unit.project.name }} | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<header class="page-head"><div class="container narrow">
+  <nav class="breadcrumb" aria-label="{% trans 'مسار التنقل' %}"><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><a href="{{ unit.project.get_absolute_url }}">{{ unit.project.name }}</a><span aria-hidden="true">/</span><a href="{% url 'unit_detail' unit.pk %}">{% trans "وحدة" %} {{ unit.unit_number }}</a><span aria-hidden="true">/</span><span aria-current="page">{% trans "عرض السعر" %}</span></nav>
+  <p class="eyebrow">{% trans "خطوتك التالية" %}</p>
+  <h1>{% trans "عرض سعر فوري (PDF)" %}</h1>
+  <p class="lede">{% trans "أدخل بياناتك لاختيار خطة الدفع وإنشاء عرض السعر." %}</p>
+</div></header>
+<section class="section section-tight">
+  <div class="container narrow">
+    <div class="card quote-summary">
+      <p><strong>{{ unit.project.name }}</strong> - {{ unit.project.district.name }}، {{ unit.project.district.city }}</p>
+      <p>وحدة {{ unit.unit_number }}: {{ unit.get_unit_type_display }}، {{ unit.bedrooms }} غرف، {{ unit.area_sqm }} م²</p>
+      <p class="price">{{ unit.price|sar }} ر.س</p>
+    </div>
+    <p class="muted">{% trans "اختر خطة الدفع وأدخل بياناتك، وسيُولَّد عرض سعر PDF بهوية الشركة. العرض استرشادي ولا يُعد التزاماً نهائياً." %}</p>
+    <form method="post" class="card form-card" data-loading-form>
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-accent btn-block btn-lg" type="submit"><span class="btn-spin"></span> {% trans "حمّل عرض السعر PDF" %}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+[Unit]
+Description=Aqarat platform (gunicorn)
+After=network.target postgresql.service redis-server.service
+Requires=postgresql.service redis-server.service
+
+[Service]
+User=aqarat
+Group=www-data
+WorkingDirectory=/srv/aqarat/app
+EnvironmentFile=/srv/aqarat/.env
+RuntimeDirectory=aqarat
+ExecStartPre=/srv/aqarat/venv/bin/python manage.py migrate --noinput
+ExecStartPre=/srv/aqarat/venv/bin/python manage.py setup_roles
+ExecStartPre=/srv/aqarat/venv/bin/python manage.py collectstatic --noinput
+ExecStart=/srv/aqarat/venv/bin/gunicorn aqarat.wsgi:application \
+    --bind unix:/run/aqarat/gunicorn.sock --umask 007 --workers 3 --timeout 60 --access-logfile -
+Restart=on-failure
+RestartSec=3
+# تقوية أساسية
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/srv/aqarat
+
+[Install]
+WantedBy=multi-user.target

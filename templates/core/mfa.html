@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% trans "التحقق الثاني" %} | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="card auth-card center">
+    <span class="thanks-icon" style="width:64px;height:64px;animation:none;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-ink)">{% icon "shield" 30 %}</span>
+    <h1>{% trans "التحقق الثاني" %}</h1>
+    <p class="muted">{% trans "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة." %}</p>
+    {% if error %}<div class="flash-item flash-error" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" data-loading-form>{% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <p><label class="sr-only" for="otp-code">{% trans "رمز التحقق" %}</label><input id="otp-code" class="otp-input" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" autofocus required dir="ltr" placeholder="••••••"></p>
+      <button class="btn btn-accent btn-block" type="submit"><span class="btn-spin"></span> {% trans "تأكيد" %}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

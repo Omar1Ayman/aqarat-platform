@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load icons_staff %}
+{% block body_class %}staff-area{% endblock %}
+{% block content %}
+<header class="page-head staff-head"><div class="container">
+  <div class="staff-head-row">
+    <div><p class="eyebrow">{% block eyebrow %}مساحة المبيعات{% endblock %}</p><h1>{% block heading %}{% endblock %}</h1></div>
+    <div class="staff-head-actions">{% block head_actions %}{% endblock %}</div>
+  </div>
+  <nav class="staff-nav" aria-label="أقسام لوحة المبيعات">{% staff_nav request %}</nav>
+</div></header>
+<section class="section section-tight"><div class="container">
+{% with n=request.resolver_match.url_name %}
+{% if n == "index" %}{% include "dashboard/_tip.html" with id="index" title="نظرة عامة" text="هنا ملخص يومك: العملاء الجدد، المتابعات المتأخرة، ومواعيد اليوم. ابدأ دائماً بالمتابعات المتأخرة، لأن أول مكالمة بسرعة تزيد فرصة البيع." %}
+{% elif n == "leads" %}{% include "dashboard/_tip.html" with id="leads" title="العملاء المحتملون" text="اضغط على اسم العميل لفتح ملفه. بدّل بين «قائمة» و«لوحة» للسحب بين المراحل. استخدم شرائح الحالة والحرارة للتركيز على الأهم، والبحث يشمل الاسم والجوال والمشروع." %}
+{% elif n == "lead_detail" %}{% include "dashboard/_tip.html" with id="lead_detail" title="ملف العميل" text="غيّر المرحلة من الشريط العلوي، وسجّل كل مكالمة كملاحظة، وأضف متابعة أو موعد معاينة من التبويبات. اختيار «مرفوض» يطلب سبباً ليظهر في التقارير." %}
+{% elif n == "followups" %}{% include "dashboard/_tip.html" with id="followups" title="المتابعات" text="المتأخرة بالأحمر في الأعلى. اضغط «اتصال» ثم «تمت» بعد المكالمة. إن اضغطت «تمت» بالخطأ يمكنك التراجع من ملف العميل." %}
+{% elif n == "appointments" %}{% include "dashboard/_tip.html" with id="appointments" title="المواعيد" text="مواعيد المعاينة القادمة. حدّث حالة كل موعد (تمت، لم يحضر، ملغي) ليدخل في معدل التحويل." %}
+{% elif n == "control" %}{% include "dashboard/_tip.html" with id="control" title="مركز الإدارة (للمدير)" text="يلخص أداء الفريق والتنبيهات: العملاء بلا مسؤول، المتابعات المتأخرة، والعملاء الساخنون بلا متابعة. غيّر الفترة (7/30/90 يوماً) من الأعلى." %}
+{% elif n == "team" %}{% include "dashboard/_tip.html" with id="team" title="الفريق" text="أضف مندوباً أو غيّر صلاحياته. المندوب يرى عملاءه فقط، والمدير يرى الجميع." %}
+{% elif n == "reports" %}{% include "dashboard/_tip.html" with id="reports" title="تقارير التسويق" text="قارن مصادر العملاء والحملات: أي مصدر يجلب أكثر عملاء وأعلى تحويل." %}
+{% endif %}{% endwith %}
+{% block staff_content %}{% endblock %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "dashboard/base_staff.html" %}
+{% load static %}
+{% block title %}ألوان الموقع | {{ site.company_name_ar }}{% endblock %}
+{% block eyebrow %}إعدادات الموقع{% endblock %}
+{% block heading %}ألوان الموقع ومظهره{% endblock %}
+{% block head_actions %}<a class="btn btn-outline btn-sm" href="{% url 'core:home' %}" target="_blank" rel="noopener">معاينة الموقع ↗</a>{% endblock %}
+{% block staff_content %}
+<div class="appearance-workspace">
+  <form method="post" class="card appearance-form" data-site-appearance-form>
+    {% csrf_token %}
+    <p class="appearance-intro">غيّر لوحة ألوان الموقع. لكل لون وصف يوضح أثره، ويتم فحص تباين النص تلقائياً قبل الحفظ.</p>
+    {% if form.non_field_errors %}<div class="flash-item flash-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
+    <fieldset class="appearance-group">
+      <legend>ألوان الهوية</legend>
+      <p class="muted small">تُستخدم في الشريط العلوي والأزرار والعناصر البارزة في الموقع.</p>
+      <div class="appearance-color-grid">
+        {% for field in brand_fields %}
+        <div class="appearance-color-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <div class="appearance-color-value">{{ field }}<output data-color-value="{{ field.name }}">{{ field.value }}</output></div>
+          {% if field.help_text %}<small id="{{ field.id_for_label }}_help">{{ field.help_text }}</small>{% endif %}
+          {% for error in field.errors %}<small class="appearance-field-error" role="alert">{{ error }}</small>{% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset class="appearance-group">
+      <legend>المظهر الفاتح</legend>
+      <p class="muted small">هذه الألوان تظهر عندما يختار الزائر المظهر الفاتح.</p>
+      <div class="appearance-color-grid">
+        {% for field in light_fields %}
+        <div class="appearance-color-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <div class="appearance-color-value">{{ field }}<output data-color-value="{{ field.name }}">{{ field.value }}</output></div>
+          {% if field.help_text %}<small id="{{ field.id_for_label }}_help">{{ field.help_text }}</small>{% endif %}
+          {% for error in field.errors %}<small class="appearance-field-error" role="alert">{{ error }}</small>{% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <fieldset class="appearance-group">
+      <legend>المظهر الداكن</legend>
+      <p class="muted small">هذه الألوان تظهر عندما يختار الزائر المظهر الداكن.</p>
+      <div class="appearance-color-grid">
+        {% for field in dark_fields %}
+        <div class="appearance-color-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <div class="appearance-color-value">{{ field }}<output data-color-value="{{ field.name }}">{{ field.value }}</output></div>
+          {% if field.help_text %}<small id="{{ field.id_for_label }}_help">{{ field.help_text }}</small>{% endif %}
+          {% for error in field.errors %}<small class="appearance-field-error" role="alert">{{ error }}</small>{% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="appearance-form-actions">
+      <button class="btn btn-accent" type="submit">حفظ الألوان</button>
+      <button class="btn btn-outline" type="submit" name="action" value="reset_defaults"
+              data-reset-appearance data-confirm="سيتم استبدال الألوان المحفوظة بالقيم الافتراضية. هل تريد المتابعة؟">
+        استعادة الألوان الافتراضية
+      </button>
+      <span class="muted small">التغييرات تُطبّق على الموقع بعد الحفظ.</span>
+    </div>
+  </form>
+
+  <aside class="appearance-preview-column" aria-label="معاينة لوحة الألوان">
+    <h2 class="h3">معاينة مباشرة</h2>
+    <p class="muted small">المعاينة تتحدث عند اختيار لون، قبل حفظه.</p>
+    <article class="appearance-preview" data-appearance-preview="light">
+      <header class="appearance-preview-header"><strong>{{ site.company_name_ar }}</strong><span>المظهر الفاتح</span></header>
+      <div class="appearance-preview-content">
+        <p class="appearance-preview-eyebrow">مشروع مميز</p>
+        <div class="appearance-preview-card">
+          <strong>عنوان بطاقة المشروع</strong>
+          <p class="appearance-preview-muted">وصف مختصر يوضح شكل النص الثانوي.</p>
+          <div class="appearance-preview-actions"><button type="button">زر أساسي</button><a href="#preview">رابط مميز</a></div>
+        </div>
+      </div>
+      <p class="appearance-contrast" data-contrast-message aria-live="polite"></p>
+    </article>
+    <article class="appearance-preview" data-appearance-preview="dark">
+      <header class="appearance-preview-header"><strong>{{ site.company_name_ar }}</strong><span>المظهر الداكن</span></header>
+      <div class="appearance-preview-content">
+        <p class="appearance-preview-eyebrow">مشروع مميز</p>
+        <div class="appearance-preview-card">
+          <strong>عنوان بطاقة المشروع</strong>
+          <p class="appearance-preview-muted">وصف مختصر يوضح شكل النص الثانوي.</p>
+          <div class="appearance-preview-actions"><button type="button">زر أساسي</button><a href="#preview">رابط مميز</a></div>
+        </div>
+      </div>
+      <p class="appearance-contrast" data-contrast-message aria-live="polite"></p>
+    </article>
+  </aside>
+</div>
+<script src="{% static 'js/site_appearance.js' %}" defer></script>
+{% endblock %}

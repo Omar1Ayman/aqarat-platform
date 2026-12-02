@@ -1,0 +1,137 @@
+{% extends "dashboard/base_staff.html" %}
+{% load money ui %}
+{% block title %}{{ lead.name }} | {{ site.company_name_ar }}{% endblock %}
+{% block eyebrow %}<a href="{% url 'dashboard:leads' %}">العملاء</a> / ملف العميل{% endblock %}
+{% block heading %}{{ lead.name }}{% endblock %}
+{% block head_actions %}
+<a class="btn btn-outline btn-sm" href="tel:{{ lead.phone }}">{% icon "phone" 16 %} اتصال</a>
+<a class="btn btn-accent btn-sm" href="https://wa.me/{{ wa_phone }}" target="_blank" rel="noopener">{% icon "whatsapp" 16 %} واتساب</a>
+{% endblock %}
+{% block staff_content %}
+<div class="stage-track" role="group" aria-label="مرحلة العميل">
+  {% for v, l in pipeline %}
+  <form method="post" action="{% url 'dashboard:lead_status' lead.pk %}">{% csrf_token %}<input type="hidden" name="status" value="{{ v }}">
+    <button type="submit" class="stage{% if lead.status == v %} is-current{% endif %}" {% if lead.status == v %}aria-current="step"{% endif %}>{{ l }}</button></form>
+  {% endfor %}
+  <form method="post" action="{% url 'dashboard:lead_status' lead.pk %}" class="stage-lost" data-lost-post>{% csrf_token %}<input type="hidden" name="status" value="lost"><input type="hidden" name="lost_reason"><input type="hidden" name="lost_note">
+    <button type="button" class="stage stage-bad{% if lead.status == 'lost' %} is-current{% endif %}" data-lost-open>مرفوض / مفقود</button></form>
+</div>
+
+{% if lead.status == 'lost' %}<p class="flash-item flash-warn lost-banner"><strong>سبب الخسارة:</strong> {{ lead.lost_reason.name|default:"غير محدد" }}{% if lead.lost_note %} · {{ lead.lost_note }}{% endif %}{% if lead.lost_at %} <small class="muted">({{ lead.lost_at|date:"Y-m-d" }})</small>{% endif %}</p>{% endif %}
+{% include "dashboard/_lost_dialog.html" %}
+
+<div class="lead-layout">
+  <aside class="card lead-side">
+    <div class="lead-id"><span class="avatar avatar-lg" aria-hidden="true">{{ lead.name|slice:":1" }}</span>
+      <div><span class="badge badge-lead-{{ lead.status }}">{{ lead.get_status_display }}</span> {% if lead.temperature %}<span class="badge badge-temp-{{ lead.temperature }}" title="{{ lead.temperature_why }}">{{ lead.temperature_label }}</span>{% endif %}<p class="muted small">منذ {{ lead.created_at|timesince }}</p></div></div>
+    {% if lead.temperature %}<div class="temp-why temp-{{ lead.temperature }}"><strong>{{ lead.temperature_label }}</strong><span>{{ lead.temperature_why }}</span></div>{% endif %}
+    <dl class="kv">
+      <div><dt>الجوال</dt><dd dir="ltr">{{ lead.phone }}</dd></div>
+      {% if lead.email %}<div><dt>البريد</dt><dd dir="ltr">{{ lead.email }}</dd></div>{% endif %}
+      <div><dt>المصدر</dt><dd>{{ lead.get_source_display }}{% if lead.utm_source %} <small class="muted" dir="ltr">({{ lead.utm_source }}/{{ lead.utm_medium }})</small>{% endif %}</dd></div>
+      <div><dt>المشروع</dt><dd>{{ lead.project|default:"—" }}</dd></div>
+      {% if lead.unit %}<div><dt>الوحدة</dt><dd>{{ lead.unit.unit_number }}{% if lead.unit.price %} · {{ lead.unit.price|sar }} ر.س{% endif %}</dd></div>{% endif %}
+      {% if lead.budget_max %}<div><dt>الميزانية القصوى</dt><dd>{{ lead.budget_max|sar }} ر.س</dd></div>{% endif %}
+      {% if lead.preferred_datetime %}<div><dt>الموعد المفضل</dt><dd>{{ lead.preferred_datetime }}</dd></div>{% endif %}
+      <div><dt>المسؤول</dt><dd>{% if lead.assigned_to %}{{ lead.assigned_to.get_full_name|default:lead.assigned_to.username }}{% else %}غير مسند{% endif %}{% if lead.assignment_note %} <small class="muted">({{ lead.assignment_note }})</small>{% endif %}</dd></div>
+    </dl>
+    {% if lead.message %}<blockquote class="lead-msg">{{ lead.message }}</blockquote>{% endif %}
+    {% if lead.duplicate_of %}<p class="flash-item flash-warn">يُحتمل أنه مكرر من <a href="{% url 'dashboard:lead_detail' lead.duplicate_of_id %}">{{ lead.duplicate_of.name }}</a>.</p>{% endif %}
+    {% if manager %}
+    <form method="post" class="assign-form">{% csrf_token %}<input type="hidden" name="action" value="assign">
+      <label for="agent-sel">إسناد إلى</label>
+      <div class="inline-form"><select id="agent-sel" name="agent"><option value="">غير مسند</option>{% for a in agents %}<option value="{{ a.pk }}" {% if lead.assigned_to_id == a.pk %}selected{% endif %}>{{ a.get_full_name|default:a.username }}</option>{% endfor %}</select><button class="btn btn-primary btn-sm">حفظ</button></div>
+    </form>
+    {% endif %}
+  </aside>
+
+  <div class="lead-main">
+    <div class="card tabs-card" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="إجراءات العميل">
+        <button role="tab" type="button" aria-selected="true" aria-controls="tab-note" id="t-note">ملاحظة</button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="tab-fu" id="t-fu" tabindex="-1">متابعة</button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="tab-ap" id="t-ap" tabindex="-1">موعد معاينة</button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="tab-msg" id="t-msg" tabindex="-1">رسالة جاهزة</button>
+      </div>
+      <div role="tabpanel" id="tab-note" aria-labelledby="t-note" class="tab-panel">
+        <form method="post" data-loading-form>{% csrf_token %}<input type="hidden" name="action" value="note">{{ forms.note.as_p }}<button class="btn btn-accent btn-sm"><span class="btn-spin"></span> حفظ الملاحظة</button></form>
+      </div>
+      <div role="tabpanel" id="tab-fu" aria-labelledby="t-fu" class="tab-panel" hidden>
+        <div class="chips fu-presets" role="group" aria-label="مواعيد متابعة جاهزة">
+          <span class="muted small">موعد جاهز:</span>
+          <button type="button" class="chip" data-fu-preset="1">غداً 9 صباحاً</button>
+          <button type="button" class="chip" data-fu-preset="3">بعد 3 أيام 9 صباحاً</button>
+          <button type="button" class="chip" data-fu-preset="7">بعد أسبوع 9 صباحاً</button>
+        </div>
+        <form method="post" data-loading-form>{% csrf_token %}<input type="hidden" name="action" value="followup">{{ forms.followup.as_p }}<button class="btn btn-accent btn-sm"><span class="btn-spin"></span> إضافة المتابعة</button></form>
+      </div>
+      <div role="tabpanel" id="tab-ap" aria-labelledby="t-ap" class="tab-panel" hidden>
+        <form method="post" data-loading-form>{% csrf_token %}<input type="hidden" name="action" value="appointment">{{ forms.appointment.as_p }}<button class="btn btn-accent btn-sm"><span class="btn-spin"></span> حجز الموعد</button></form>
+      </div>
+      <div role="tabpanel" id="tab-msg" aria-labelledby="t-msg" class="tab-panel" hidden data-msg-panel data-used-url="{% url 'dashboard:lead_template_used' lead.pk %}" data-wa="{{ wa_phone }}" data-csrf="{{ csrf_token }}">
+        {% if msg_templates %}
+        <label for="msg-tpl">القالب</label>
+        <select id="msg-tpl" data-msg-select autocomplete="off"><option value="">اختر قالباً…</option>
+          {% for t in msg_templates %}<option value="{{ t.id }}" data-text="{{ t.text }}">{{ t.category }} · {{ t.title }}</option>{% endfor %}</select>
+        <label for="msg-text">نص الرسالة (يمكنك تعديله قبل الإرسال)</label>
+        <textarea id="msg-text" rows="5" data-msg-text></textarea>
+        <div class="msg-actions"><button type="button" class="btn btn-accent btn-sm" data-msg-wa disabled>{% icon "whatsapp" 16 %} فتح في واتساب</button>
+          <button type="button" class="btn btn-outline btn-sm" data-msg-copy disabled>نسخ النص</button>
+          <span class="muted small" data-msg-status role="status"></span></div>
+        {% else %}<p class="muted">لا توجد قوالب نشطة. أضفها من لوحة الإدارة ← قوالب الرسائل.</p>{% endif %}
+      </div>
+    </div>
+
+
+    {% if unit_matches or lead.status != 'won' and lead.status != 'lost' %}
+    <div class="card dash-box match-box" id="unit-matches" data-match-box data-sent-url="{% url 'dashboard:lead_unit_sent' lead.pk %}" data-csrf="{{ csrf_token }}">
+      <h3>وحدات مناسبة <span class="muted small">من الوحدات المتاحة حالياً</span></h3>
+      {% if not lead.consent_at %}<p class="flash-item flash-warn">لا توجد موافقة مسجلة من العميل على سياسة الخصوصية، لذلك زر الواتساب غير متاح. يمكنك نسخ رابط الوحدة وإرساله بعد أخذ موافقته.</p>{% endif %}
+      {% for m in unit_matches %}
+      <article class="match-row" data-unit="{{ m.unit.pk }}">
+        {% with cover=m.unit.cover_image %}
+        <a class="match-thumb" href="{% url 'unit_detail' m.unit.pk %}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{% if cover %}<img src="{{ cover.image.url }}" alt="" loading="lazy" width="96" height="72">{% else %}<span>{% icon "building" 28 %}</span>{% endif %}</a>
+        {% endwith %}
+        <div class="match-info">
+          <strong><a href="{% url 'unit_detail' m.unit.pk %}" target="_blank" rel="noopener">{{ m.unit.project.name }} · وحدة {{ m.unit.unit_number }}</a>{% if m.is_new %} <span class="badge badge-new-unit">جديدة</span>{% endif %}</strong>
+          <small class="muted">{{ m.unit.get_unit_type_display }} · {{ m.unit.bedrooms }} غرف · {{ m.unit.area_sqm }} م² · {{ m.unit.project.district.name }}</small>
+          <span class="match-price">{{ m.unit.price|sar }} ر.س{% if m.unit.price_per_sqm %} <small class="muted">({{ m.unit.price_per_sqm|sar }} ر.س/م²)</small>{% endif %}</span>
+          <span class="chips">{% for r in m.reasons %}<span class="chip">{{ r }}</span>{% endfor %}</span>
+        </div>
+        <div class="match-actions">
+          {% if m.wa %}<a class="btn btn-accent btn-sm" href="{{ m.wa }}" target="_blank" rel="noopener" data-match-wa>{% icon "whatsapp" 16 %} واتساب</a>
+          {% else %}<button class="btn btn-accent btn-sm" type="button" disabled title="لا توجد موافقة مسجلة">{% icon "whatsapp" 16 %} واتساب</button>{% endif %}
+          <button type="button" class="btn btn-outline btn-sm" data-match-copy data-url="{{ m.url }}">نسخ الرابط</button>
+        </div>
+      </article>
+      {% empty %}<div class="empty-mini">لا توجد وحدات متاحة تناسب طلب العميل الآن{% if not lead.budget_max and not lead.unit and not lead.project %}. أضف ميزانية أو وحدة اهتم بها ليقترح النظام وحدات{% endif %}.</div>{% endfor %}
+      <p class="muted small" data-match-status role="status">النظام لا يرسل أي رسالة للعميل. أنت من يضغط «واتساب» ويراجع النص قبل الإرسال.</p>
+    </div>
+    {% endif %}
+    {% if followups or appointments %}
+    <div class="two-col">
+      <div class="card dash-box"><h3>المتابعات</h3>
+        {% for f in followups %}
+        <div class="task-row{% if f.done %} is-done{% endif %}"><span class="task-time{% if f.is_overdue %} is-late{% endif %}">{{ f.due_at|date:"m-d H:i" }}</span><span><strong>{{ f.note }}</strong><small>{{ f.agent.get_full_name|default:f.agent.username }}{% if f.done %} · تمت{% elif f.is_overdue %} · متأخرة{% endif %}</small></span>
+          {% if not f.done %}<form method="post" action="{% url 'dashboard:followup_done' f.pk %}">{% csrf_token %}<input type="hidden" name="back" value="{{ request.path }}"><button class="btn btn-sm btn-outline" aria-label="تمت: {{ f.note }}">تمت</button></form>{% endif %}</div>
+        {% empty %}<div class="empty-mini">لا متابعات.</div>{% endfor %}
+      </div>
+      <div class="card dash-box"><h3>المواعيد</h3>
+        {% for a in appointments %}
+        <div class="task-row"><span class="task-time">{{ a.scheduled_at|date:"m-d H:i" }}</span><span><strong>{{ a.project|default:"معاينة" }}</strong><small>{{ a.get_status_display }}{% if a.location %} · {{ a.location }}{% endif %}</small></span></div>
+        {% empty %}<div class="empty-mini">لا مواعيد.</div>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card dash-box">
+      <h3>السجل الزمني</h3>
+      <ol class="feed">
+        {% for n in notes %}<li class="feed-note"><span class="feed-dot"></span><div><strong>{% if n.author %}{{ n.author.get_full_name|default:n.author.username }}{% else %}—{% endif %}</strong><p>{{ n.text|linebreaksbr }}</p><time class="muted small">{{ n.created_at|date:"Y-m-d H:i" }}</time></div></li>{% endfor %}
+        {% for a in activities %}<li><span class="feed-dot"></span><div><p>{{ a.text }}</p><time class="muted small">{{ a.created_at|date:"Y-m-d H:i" }}</time></div></li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+</div>
+{% load static %}<script src="{% static 'js/crm_extra.js' %}" defer></script>
+{% endblock %}

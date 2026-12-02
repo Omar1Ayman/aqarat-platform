@@ -1,0 +1,53 @@
+{% extends "dashboard/base_staff.html" %}
+{% load humanize money %}
+{% block title %}تقارير التسويق | {{ site.company_name_ar }}{% endblock %}
+{% block heading %}تقارير التسويق والإسناد{% endblock %}
+{% block staff_content %}
+
+    <div class="kpi-grid">
+      <div class="kpi card"><span>إجمالي الإنفاق</span><strong>{{ total_spend|floatformat:0|sar }} ر.س</strong></div>
+      <div class="kpi card"><span>عملاء منسوبون لحملات</span><strong>{{ attributed }}</strong></div>
+      <div class="kpi card"><span>متوسط تكلفة العميل</span><strong>{% if overall_cpl %}{{ overall_cpl|floatformat:0|sar }} ر.س{% else %}—{% endif %}</strong></div>
+      <div class="kpi card"><span>نقرات واتساب</span><strong>{{ wa_clicks }}</strong></div>
+      <div class="kpi card"><span>عملاء مكررون</span><strong>{{ duplicates }}</strong></div>
+    </div>
+
+    <div class="card dash-box">
+      <h3>الحملات وتكلفة العميل (CPL)</h3>
+      <div class="table-wrap">
+        <table class="units-table">
+          <thead><tr><th>الحملة</th><th>utm_source</th><th>utm_medium</th><th>utm_campaign</th><th>الإنفاق</th><th>عملاء</th><th>مبيعات</th><th>CPL</th><th>تكلفة البيع</th></tr></thead>
+          <tbody>
+            {% for c in campaigns %}
+            <tr>
+              <td data-label="الحملة">{{ c.obj.name }}{% if not c.obj.is_active %} <span class="muted small">(موقوفة)</span>{% endif %}</td>
+              <td data-label="utm_source" dir="ltr">{{ c.obj.utm_source|default:"*" }}</td>
+              <td data-label="utm_medium" dir="ltr">{{ c.obj.utm_medium|default:"*" }}</td>
+              <td data-label="utm_campaign" dir="ltr">{{ c.obj.utm_campaign|default:"*" }}</td>
+              <td data-label="الإنفاق">{{ c.obj.spend|floatformat:0|sar }} ر.س</td>
+              <td data-label="عملاء">{{ c.leads }}</td>
+              <td data-label="مبيعات">{{ c.won }}</td>
+              <td data-label="CPL">{% if c.cpl %}{{ c.cpl|floatformat:0|sar }} ر.س{% else %}—{% endif %}</td>
+              <td data-label="تكلفة البيع">{% if c.cpw %}{{ c.cpw|floatformat:0|sar }} ر.س{% else %}—{% endif %}</td>
+            </tr>
+            {% empty %}<tr><td colspan="9" class="muted">أضف حملات من الأدمن (الحملات والإنفاق) واربطها بـ UTM.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card dash-box">
+        <h3>العملاء حسب utm_source</h3>
+        {% for row in by_utm_source %}
+        <div class="funnel-row"><span dir="ltr">{{ row.label }}</span><strong>{{ row.total }}</strong></div>
+        {% empty %}<p class="muted">لا بيانات.</p>{% endfor %}
+      </div>
+      <div class="card dash-box">
+        <h3>نقرات واتساب حسب المصدر</h3>
+        {% for row in wa_clicks_by_source %}
+        <div class="funnel-row"><span dir="ltr">{{ row.utm_source|default:"(مباشر)" }}</span><strong>{{ row.total }}</strong></div>
+        {% empty %}<p class="muted">لا نقرات مسجلة بعد.</p>{% endfor %}
+      </div>
+    </div>
+{% endblock %}

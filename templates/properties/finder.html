@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load humanize i18n i18n_fields money %}
+{% block title %}ابحث عن وحدة | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>{% trans "ابحث عن وحدتك" %}</h2><span class="muted">{{ total }} نتيجة</span></div>
+    <form method="get" class="filters card">
+      <input type="search" name="q" value="{{ request.GET.q }}" placeholder="اسم المشروع أو رقم الوحدة">
+      <select name="district"><option value="">كل الأحياء</option>
+        {% for d in districts %}<option value="{{ d.slug }}" {% if request.GET.district == d.slug %}selected{% endif %}>{{ d|tf:"name" }}</option>{% endfor %}
+      </select>
+      <select name="unit_type"><option value="">{% trans "كل الأنواع" %}</option>
+        {% for value, label in types %}<option value="{{ value }}" {% if request.GET.unit_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      <select name="bedrooms"><option value="">{% trans "عدد الغرف" %}</option>
+        {% for n in "23456" %}<option value="{{ n }}" {% if request.GET.bedrooms == n %}selected{% endif %}>{{ n }}</option>{% endfor %}
+      </select>
+      <input type="number" name="min_area" value="{{ request.GET.min_area }}" placeholder="أقل مساحة م²" min="0">
+      <input type="number" name="max_price" value="{{ request.GET.max_price }}" placeholder="أعلى سعر ر.س" min="0">
+      <select name="status"><option value="">كل الحالات</option>
+        {% for value, label in statuses %}<option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      <button class="btn btn-accent btn-sm">{% trans "بحث" %}</button>
+    </form>
+
+    <div class="table-wrap card">
+      <table class="units-table">
+        <thead><tr><th>{% trans "الوحدة" %}</th><th>{% trans "المشروع" %}</th><th>{% trans "الحي" %}</th><th>{% trans "النوع" %}</th><th>{% trans "غرف" %}</th><th>{% trans "المساحة" %}</th><th>{% trans "السعر" %}</th><th>{% trans "الحالة" %}</th><th></th></tr></thead>
+        <tbody>
+          {% for unit in units %}
+          <tr>
+            <td data-label="الوحدة">{{ unit.unit_number }}</td>
+            <td data-label="المشروع"><a href="{{ unit.project.get_absolute_url }}">{{ unit.project|tf:"name" }}</a></td>
+            <td data-label="الحي">{{ unit.project.district|tf:"name" }}</td>
+            <td data-label="النوع">{{ unit.get_unit_type_display }}</td>
+            <td data-label="غرف">{{ unit.bedrooms }}</td>
+            <td data-label="المساحة">{{ unit.area_sqm }} م²</td>
+            <td data-label="السعر">{{ unit.price|sar }} ر.س</td>
+            <td data-label="الحالة"><span class="badge badge-unit-{{ unit.status }}">{{ unit.get_status_display }}</span>
+              {% if unit.finish_choice %}<span class="badge badge-finish">اختيار التشطيبات</span>{% endif %}</td>
+            <td data-label="">{% if unit.status == 'available' %}<a class="btn btn-sm btn-accent" href="{% url 'crm:book' unit.project.slug %}">احجز</a>{% endif %}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="9" class="muted">لا توجد وحدات مطابقة للبحث.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

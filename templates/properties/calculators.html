@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% load i18n money i18n_fields ui %}
+{% block title %}{% trans "الحاسبات" %} | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<header class="page-head"><div class="container">
+  <nav class="breadcrumb" aria-label="{% trans 'مسار التنقل' %}"><a href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><span aria-hidden="true">/</span><span aria-current="page">{% trans "الحاسبات" %}</span></nav>
+  <p class="eyebrow">{% trans "خطط قبل أن تقرر" %}</p>
+  <h1>{% trans "حاسبات التمويل والتملّك" %}</h1>
+  <p class="lede">{% trans "أدوات سريعة لتعرف قسطك واستطاعتك وهل التملّك أوفر لك من الإيجار، بدون تسجيل بيانات." %}</p>
+</div></header>
+<section class="section section-tight">
+  <div class="container">
+    <nav class="calc-tabs" aria-label="{% trans 'اختر الحاسبة' %}">
+      <a href="#plan" class="is-on">{% trans "خطة الدفع" %}</a><a href="#mortgage">{% trans "التمويل العقاري" %}</a><a href="#rvo">{% trans "إيجار أم تملّك" %}</a><a href="#afford">{% trans "الاستطاعة" %}</a>
+    </nav>
+
+    <div class="calc-grid">
+      <div class="card calc-card" id="plan">
+        <h2><span class="calc-ico">{% icon "calendar" 20 %}</span>{% trans "حاسبة خطة الدفع" %}</h2>
+        <form method="get">
+          <p><label for="c-plan">{% trans "خطة الدفع" %}</label>
+            <select id="c-plan" name="plan">
+              {% for plan in plans %}<option value="{{ plan.pk }}" {% if selected_plan and selected_plan.pk == plan.pk %}selected{% endif %}>{{ plan|tf:"name" }}</option>{% endfor %}
+            </select></p>
+          <p><label for="c-plan_price">{% trans "سعر الوحدة (ر.س)" %}</label>
+            <input id="c-plan_price" type="number" name="plan_price" value="{{ request.GET.plan_price }}" min="1" dir="ltr" required></p>
+          <button class="btn btn-accent">{% trans "احسب" %}</button>
+        </form>
+        {% if plan_result %}
+        <div class="calc-result">
+          <p class="is-key">{% trans "قسطك الشهري" %}<strong>{{ plan_result.monthly|sar }} {% trans "ر.س" %}</strong></p>
+          <p>{% trans "الدفعة الأولى" %}<strong>{{ plan_result.down_payment|sar }} {% trans "ر.س" %}</strong></p>
+          <p>{% trans "المتبقي" %}<strong>{{ plan_result.remaining|sar }} {% trans "ر.س" %}</strong></p>
+          <p>{% trans "عدد الأقساط" %}<strong>{{ plan_result.months }} {% trans "شهر" %}</strong></p>
+        </div>
+        {% elif not plans %}
+        <p class="muted small">{% trans "لا توجد خطط دفع مفعّلة بعد؛ يضيفها فريق المبيعات من لوحة التحكم." %}</p>
+        {% endif %}
+      </div>
+
+      <div class="card calc-card" id="mortgage">
+        <h2><span class="calc-ico">{% icon "calc" 20 %}</span>{% trans "حاسبة التمويل العقاري" %}</h2>
+        <form method="get">
+          <p><label for="c-m_price">{% trans "سعر العقار (ر.س)" %}</label><input id="c-m_price" type="number" name="m_price" value="{{ request.GET.m_price }}" min="1" dir="ltr" required></p>
+          <div class="field-row"><p><label for="c-m_down">{% trans "الدفعة الأولى %" %}</label><input id="c-m_down" type="number" name="m_down" value="{{ request.GET.m_down }}" min="0" max="99" step="0.01" dir="ltr" required></p>
+          <p><label for="c-m_years">{% trans "المدة (سنوات)" %}</label><input id="c-m_years" type="number" name="m_years" value="{{ request.GET.m_years }}" min="1" max="30" dir="ltr" required></p></div>
+          <p><label for="c-m_rate">{% trans "هامش الربح السنوي %" %}</label><input id="c-m_rate" type="number" name="m_rate" value="{{ request.GET.m_rate }}" min="0" step="0.01" dir="ltr" required></p>
+          <p class="check"><label class="check-label"><input type="checkbox" name="schedule" value="1" {% if request.GET.schedule == '1' %}checked{% endif %}> {% trans "عرض جدول السداد الكامل" %}</label></p>
+          <button class="btn btn-accent">{% trans "احسب" %}</button>
+        </form>
+        {% if mortgage_result %}
+        <div class="calc-result">
+          <p class="is-key">{% trans "القسط الشهري التقريبي" %}<strong>{{ mortgage_result.monthly|sar }} {% trans "ر.س" %}</strong></p>
+          <p>{% trans "مبلغ التمويل" %}<strong>{{ mortgage_result.loan|sar }} {% trans "ر.س" %}</strong></p>
+          <p>{% trans "إجمالي المدفوعات" %}<strong>{{ mortgage_result.total|sar }} {% trans "ر.س" %}</strong></p>
+          <p>{% trans "إجمالي هامش الربح" %}<strong>{{ mortgage_result.profit|sar }} {% trans "ر.س" %}</strong></p>
+        </div>
+        {% widthratio mortgage_result.loan mortgage_result.total 100 as pct %}
+        <div class="donut-row"><div class="donut" style="--pct:{{ pct }}" data-label="{{ pct }}%" role="img" aria-label="{% trans "نسبة الأصل من إجمالي المدفوعات" %}"></div>
+          <ul class="donut-legend"><li><i></i>{% trans "من أصل التمويل" %}</li><li><i></i>{% trans "هامش الربح" %}</li></ul></div>
+        {% endif %}
+      </div>
+
+      <div class="card calc-card" id="rvo">
+        <h2><span class="calc-ico">{% icon "scale" 20 %}</span>{% trans "الإيجار أم التملّك؟" %}</h2>
+        <form method="get">
+          <p><label for="c-r_rent">{% trans "الإيجار السنوي الحالي (ر.س)" %}</label><input id="c-r_rent" type="number" name="r_rent" value="{{ request.GET.r_rent }}" min="1" dir="ltr" required></p>
+          <p><label for="c-r_price">{% trans "سعر العقار (ر.س)" %}</label><input id="c-r_price" type="number" name="r_price" value="{{ request.GET.r_price }}" min="1" dir="ltr" required></p>
+          <p><label for="c-r_down">{% trans "الدفعة الأولى %" %}</label><input id="c-r_down" type="number" name="r_down" value="{{ request.GET.r_down }}" min="0" max="99" step="0.01" dir="ltr" required></p>
+          <p><label for="c-r_rate">{% trans "هامش الربح السنوي %" %}</label><input id="c-r_rate" type="number" name="r_rate" value="{{ request.GET.r_rate }}" min="0" step="0.01" dir="ltr" required></p>
+          <p><label for="c-r_years">{% trans "المدة (سنوات)" %}</label><input id="c-r_years" type="number" name="r_years" value="{{ request.GET.r_years }}" min="1" max="30" dir="ltr" required></p>
+          <button class="btn btn-accent">{% trans "قارن" %}</button>
+        </form>
+        {% if rvo_result %}
+        <div class="calc-result">
+          <p>{% trans "إيجارك الشهري الحالي" %}<strong>{{ rvo_result.monthly_rent|sar }} {% trans "ر.س" %}</strong></p>
+          <p>{% trans "القسط الشهري للتملّك" %}<strong>{{ rvo_result.monthly_mortgage|sar }} {% trans "ر.س" %}</strong></p>
+          <p>{% trans "إجمالي الإيجار خلال المدة" %}<strong>{{ rvo_result.total_rent|sar }} {% trans "ر.س" %}</strong></p>
+          <p>{% trans "إجمالي ما تدفعه للتملّك" %}<strong>{{ rvo_result.total_paid|sar }} {% trans "ر.س" %}</strong></p>
+          <p class="is-key">{% trans "ما تملّكه من العقار بنهاية المدة" %}<strong>{{ rvo_result.equity|sar }} {% trans "ر.س" %}</strong></p>
+        </div>
+        <p class="muted small">{% trans "المقارنة لا تفترض زيادة الإيجار ولا تغير قيمة العقار، وهي للاسترشاد فقط." %}</p>
+        {% endif %}
+      </div>
+
+      <div class="card calc-card" id="afford">
+        <h2><span class="calc-ico">{% icon "wallet" 20 %}</span>{% trans "حاسبة الاستطاعة" %}</h2>
+        <form method="get">
+          <p><label for="c-a_monthly">{% trans "القسط الشهري المريح لك (ر.س)" %}</label><input id="c-a_monthly" type="number" name="a_monthly" value="{{ request.GET.a_monthly }}" min="1" dir="ltr" required></p>
+          <p><label for="c-a_rate">{% trans "هامش الربح السنوي %" %}</label><input id="c-a_rate" type="number" name="a_rate" value="{{ request.GET.a_rate }}" min="0" step="0.01" dir="ltr" required></p>
+          <p><label for="c-a_years">{% trans "المدة (سنوات)" %}</label><input id="c-a_years" type="number" name="a_years" value="{{ request.GET.a_years }}" min="1" max="30" dir="ltr" required></p>
+          <p><label for="c-a_down">{% trans "الدفعة الأولى % (اختياري)" %}</label><input id="c-a_down" type="number" name="a_down" value="{{ request.GET.a_down }}" min="0" max="99" step="0.01" dir="ltr"></p>
+          <button class="btn btn-accent">{% trans "احسب" %}</button>
+        </form>
+        {% if afford_result %}
+        <div class="calc-result">
+          <p class="is-key">{% trans "أقصى مبلغ تمويل تقريبي" %}<strong>{{ afford_result.max_loan|sar }} {% trans "ر.س" %}</strong></p>
+          <p>{% trans "يقابل سعر عقار حتى" %}<strong>{{ afford_result.max_price|sar }} {% trans "ر.س" %}</strong></p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if schedule_rows %}
+    <div class="card schedule-card">
+      <h3>{% trans "جدول السداد الكامل" %}</h3>
+      <div class="table-wrap schedule-wrap">
+        <table class="units-table">
+          <thead><tr><th>{% trans "الشهر" %}</th><th>{% trans "القسط" %}</th><th>{% trans "هامش الربح" %}</th><th>{% trans "من الأصل" %}</th><th>{% trans "الرصيد المتبقي" %}</th></tr></thead>
+          <tbody>
+            {% for row in schedule_rows %}
+            <tr>
+              <td data-label="{% trans 'الشهر' %}">{{ row.month }}</td>
+              <td data-label="{% trans 'القسط' %}">{{ row.payment|sar }}</td>
+              <td data-label="{% trans 'هامش الربح' %}">{{ row.profit|sar }}</td>
+              <td data-label="{% trans 'من الأصل' %}">{{ row.principal|sar }}</td>
+              <td data-label="{% trans 'الرصيد المتبقي' %}">{{ row.balance|sar }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    <p class="disclaimer card">{% icon "info" 20 %}<span>
+      {% trans "إخلاء مسؤولية: هذه الحاسبات لأغراض استرشادية فقط وتعتمد على الأرقام التي تدخلها. النتائج ليست عرض تمويل ولا التزاماً من الشركة أو أي جهة تمويلية. الشروط والأهلية الفعلية تحددها الجهة التمويلية بعد دراسة طلبك." %}
+    </span></p>
+  </div>
+</section>
+{% endblock %}

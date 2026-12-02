@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% trans "الصفحة غير موجودة" %} | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<section class="error-page container">
+  <div class="error-code" aria-hidden="true">404</div>
+  <h1>{% trans "هذه الصفحة غير موجودة" %}</h1>
+  <p class="muted">{% trans "ربما تغيّر الرابط أو أُزيل المشروع. جرّب البحث أو ارجع إلى مشاريعنا." %}</p>
+  <form action="{% url 'finder' %}" method="get" role="search"><label class="sr-only" for="e-q">{% trans "ابحث" %}</label><input id="e-q" type="search" name="q" placeholder="{% trans 'ابحث عن مشروع أو وحدة' %}" style="padding:11px 14px;min-height:46px;border:1.5px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font:inherit"><button class="btn btn-primary">{% trans "بحث" %}</button></form>
+  <div class="actions"><a class="btn btn-accent" href="{% url 'core:home' %}">{% trans "الرئيسية" %}</a><a class="btn btn-outline" href="{% url 'properties:list' %}">{% trans "المشاريع" %}</a><a class="btn btn-outline" href="{% url 'core:faq' %}">{% trans "الأسئلة الشائعة" %}</a></div>
+</section>
+{% endblock %}

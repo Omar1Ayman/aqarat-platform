@@ -1,0 +1,15 @@
+{% extends "dashboard/base_staff.html" %}
+{% block title %}المتابعات | {{ site.company_name_ar }}{% endblock %}
+{% block heading %}المتابعات{% endblock %}
+{% block head_actions %}<span class="muted">{{ total_open }} مفتوحة</span>{% endblock %}
+{% block staff_content %}
+{% if overdue %}<h2 class="block-title late-title">متأخرة <b>{{ overdue|length }}</b></h2>
+<div class="task-list">{% for f in overdue %}{% include "dashboard/_followup_row.html" with f=f late=True %}{% endfor %}</div>{% endif %}
+<h2 class="block-title">اليوم <b>{{ today_list|length }}</b></h2>
+<div class="task-list">{% for f in today_list %}{% include "dashboard/_followup_row.html" with f=f %}{% empty %}<div class="card empty-state"><strong>لا متابعات لليوم</strong><p>كل شيء مغطى. افتح العملاء الجدد وابدأ بالتواصل.</p><a class="btn btn-accent" href="{% url 'dashboard:leads' %}?status=new">العملاء الجدد</a></div>{% endfor %}</div>
+{% if upcoming %}<h2 class="block-title">قادمة <b>{{ upcoming|length }}</b></h2>
+<div class="task-list">{% for f in upcoming %}{% include "dashboard/_followup_row.html" with f=f %}{% endfor %}</div>{% endif %}
+{% if done %}<h2 class="block-title">أُنجزت مؤخراً</h2>
+<div class="task-list">{% for f in done %}<div class="card task-card is-done"><span class="task-time">{{ f.done_at|date:"m-d H:i" }}</span><div><strong>{{ f.note }}</strong><small>{{ f.lead.name }}</small></div>
+<form method="post" action="{% url 'dashboard:followup_done' f.pk %}">{% csrf_token %}<input type="hidden" name="undo" value="1"><button class="btn btn-quiet btn-sm">تراجع</button></form></div>{% endfor %}</div>{% endif %}
+{% endblock %}

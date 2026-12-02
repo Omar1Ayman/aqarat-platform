@@ -1,0 +1,187 @@
+{% load static i18n i18n_fields media ui %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'ar' }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="{{ site.primary_color }}">
+<script>(function(){var t=null;try{t=localStorage.getItem("aqarat-theme")}catch(e){}if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t);document.documentElement.className+=" js"})();</script>
+<title>{% block title %}{{ site.company_name_ar }}{% endblock %}</title>
+{% block meta_description %}{% with d=site|tf:"meta_description" %}<meta name="description" content="{% if d %}{{ d }}{% else %}{{ site.company_name_ar }}{% if site.tagline %} - {{ site|tf:"tagline" }}{% endif %}{% endif %}">{% endwith %}{% endblock %}
+<link rel="canonical" href="{% block canonical %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{% block og_title %}{{ site.company_name_ar }}{% endblock %}">
+<meta property="og:description" content="{% block og_description %}{{ site|tf:"meta_description"|default:site.company_name_ar }}{% endblock %}">
+<meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+<meta property="og:locale" content="{% if LANGUAGE_CODE == 'ar' %}ar_SA{% else %}en_US{% endif %}">
+<meta property="og:image" content="{% block og_image %}{% if site.hero_image %}{{ request.scheme }}://{{ request.get_host }}{{ site.hero_image|webp_url }}{% elif site.logo %}{{ request.scheme }}://{{ request.get_host }}{{ site.logo|webp_url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'img/og-default.png' %}{% endif %}{% endblock %}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+{% if ld %}<script type="application/ld+json">{{ ld|safe }}</script>{% endif %}
+<link rel="preload" href="{% static 'fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/amiri-arabic-700-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+<link rel="stylesheet" href="{% static 'css/luxe.css' %}">
+{% block extra_head %}{% endblock %}
+<style>
+@media screen {
+  :root {
+    --primary: {{ site.primary_color }}; --accent: {{ site.accent_color }};
+    --on-accent: {{ site.on_accent }}; --on-primary: {{ site.on_primary }};
+    --bg: {{ site.light_background_color }}; --surface: {{ site.light_surface_color }};
+    --surface-2: {{ site.light_surface_alt_color }}; --text: {{ site.light_text_color }};
+    --muted: {{ site.light_muted_color }}; --border: {{ site.light_border_color }};
+  }
+  html[data-theme="dark"] {
+    --primary: {{ site.primary_color }}; --accent: {{ site.accent_color }};
+    --on-accent: {{ site.on_accent }}; --on-primary: {{ site.on_primary }};
+    --bg: {{ site.dark_background_color }}; --surface: {{ site.dark_surface_color }};
+    --surface-2: {{ site.dark_surface_alt_color }}; --text: {{ site.dark_text_color }};
+    --muted: {{ site.dark_muted_color }}; --border: {{ site.dark_border_color }};
+  }
+}
+</style>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip-link" href="#main">{% trans "تخطَّ إلى المحتوى" %}</a>
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="{% url 'core:home' %}" class="brand" aria-label="{{ site.company_name_ar|default:"الرئيسية" }}" title="{{ site.company_name_ar }}">
+      {% if site.logo %}<img src="{{ site.logo.url }}" alt="" class="brand-logo" height="38">{% else %}<span class="brand-mark" aria-hidden="true">{{ site.company_name_ar|initial }}</span>{% endif %}
+      <span class="brand-name">{{ site.company_name_ar }}</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="{% trans 'التنقل الرئيسي' %}">
+      <a href="{% url 'core:home' %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>{% trans "الرئيسية" %}</a>
+      <a href="{% url 'properties:list' %}"{% if request.resolver_match.namespace == 'properties' and request.resolver_match.url_name in 'list detail' %} aria-current="page"{% endif %}>{% trans "المشاريع" %}</a>
+      <a href="{% url 'finder' %}"{% if request.resolver_match.url_name == 'finder' %} aria-current="page"{% endif %}>{% trans "ابحث عن وحدة" %}</a>
+      <a href="{% url 'core:financing' %}"{% if request.resolver_match.url_name == 'financing' %} aria-current="page"{% endif %}>{% trans "التمويل" %}</a>
+      <a href="{% url 'core:contact' %}"{% if request.resolver_match.url_name == 'contact' %} aria-current="page"{% endif %} class="nav-contact">{% trans "تواصل معنا" %}</a>
+      <details class="nav-more{% if request.resolver_match.url_name == 'compare' or request.resolver_match.namespace == 'properties' and request.resolver_match.url_name == 'map' or request.resolver_match.url_name == 'calculators' or request.resolver_match.namespace == 'cms' and request.resolver_match.url_name == 'blog' or request.resolver_match.namespace == 'core' and request.resolver_match.url_name == 'faq' %} is-current{% endif %}">
+        <summary>{% trans "المزيد" %} {% icon "chevron" 16 %}</summary>
+        <div class="nav-more-panel">
+          <a href="{% url 'compare' %}"{% if request.resolver_match.url_name == 'compare' %} aria-current="page"{% endif %}>{% trans "قارن المشاريع" %}</a>
+          <a href="{% url 'properties:map' %}"{% if request.resolver_match.namespace == 'properties' and request.resolver_match.url_name == 'map' %} aria-current="page"{% endif %}>{% trans "الخريطة" %}</a>
+          <a href="{% url 'calculators' %}"{% if request.resolver_match.url_name == 'calculators' %} aria-current="page"{% endif %}>{% trans "الحاسبات" %}</a>
+          <a href="{% url 'cms:blog' %}"{% if request.resolver_match.namespace == 'cms' and request.resolver_match.url_name == 'blog' %} aria-current="page"{% endif %}>{% trans "المدونة" %}</a>
+          <a href="{% url 'core:faq' %}"{% if request.resolver_match.namespace == 'core' and request.resolver_match.url_name == 'faq' %} aria-current="page"{% endif %}>{% trans "الأسئلة الشائعة" %}</a>
+          <a href="{% url 'core:about' %}"{% if request.resolver_match.namespace == 'core' and request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>{% trans "من نحن" %}</a>
+        </div>
+      </details>
+      {% if perms.crm.view_lead %}<a href="{% url 'dashboard:index' %}" class="nav-dash">{% trans "لوحة التحكم" %}</a>{% endif %}
+      <div class="nav-mobile-actions">
+        {% if site.phone %}<a href="tel:{{ site.phone }}" class="btn btn-outline-light" dir="ltr">{% icon "phone" 18 %} {{ site.phone }}</a>{% endif %}
+        {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number|wa_digits }}" target="_blank" rel="noopener" class="btn btn-accent">{% icon "whatsapp" 18 %} {% trans "واتساب" %}</a>{% endif %}
+      </div>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="icon-btn" id="search-open" aria-label="{% trans 'بحث سريع' %}" title="{% trans 'بحث سريع' %} (Ctrl+K)" aria-haspopup="dialog">{% icon "search" 20 %}</button>
+      <a href="{% url 'favorites' %}" class="icon-btn" aria-label="{% trans 'المفضلة' %}" title="{% trans 'المفضلة' %}">{% icon "heart" 20 %}<span class="fav-count" id="fav-count" hidden></span></a>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="{% trans "تبديل المظهر" %}" title="{% trans "تبديل المظهر" %}"><span class="ico-moon">{% icon "moon" 20 %}</span><span class="ico-sun">{% icon "sun" 20 %}</span></button>
+      <form action="{% url 'set_language' %}" method="post" class="lang-form">{% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        {% if LANGUAGE_CODE == 'ar' %}<button name="language" value="en" class="lang-btn" lang="en" aria-label="EN - English">EN</button>
+        {% else %}<button name="language" value="ar" class="lang-btn" lang="ar" aria-label="عربي - العربية">عربي</button>{% endif %}
+      </form>
+      {% if site.phone %}<a href="tel:{{ site.phone }}" class="header-phone" dir="ltr">{{ site.phone }}</a>{% endif %}
+      {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number|wa_digits }}" target="_blank" rel="noopener" class="btn btn-accent btn-sm header-wa">{% trans "واتساب" %}</a>{% endif %}
+      <button class="nav-toggle icon-btn" id="nav-toggle" type="button" aria-label="{% trans 'القائمة' %}" aria-expanded="false" aria-controls="main-nav"><span class="ico-open">{% icon "menu" 24 %}</span><span class="ico-close">{% icon "close" 24 %}</span></button>
+    </div>
+  </div>
+</header>
+
+{% if messages %}
+<div class="container flash" role="status" aria-live="polite">
+  {% for message in messages %}<div class="flash-item flash-{{ message.tags }}">{{ message }}</div>{% endfor %}
+</div>
+{% endif %}
+
+<main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="footer-brand-home" href="{% url 'core:home' %}" aria-label="{{ site.company_name_ar }}">
+        {% if site.logo %}<img src="{{ site.logo.url }}" alt="" class="footer-logo" loading="lazy">{% endif %}
+        <h2 class="footer-h">{{ site.company_name_ar }}</h2>
+      </a>
+      {% if site.footer_about %}<p>{{ site|tf:"footer_about" }}</p>{% endif %}
+      {% if site.phone or site.whatsapp_number or site.email or site.address %}
+      <ul class="footer-contact-list">
+        {% if site.phone %}<li>{% icon "phone" 18 %}<span>{% trans "الرقم الموحد" %}:</span> <a href="tel:{{ site.phone }}" dir="ltr">{{ site.phone }}</a></li>{% endif %}
+        {% if site.whatsapp_number %}<li>{% icon "whatsapp" 18 %}<a href="https://wa.me/{{ site.whatsapp_number|wa_digits }}" target="_blank" rel="noopener">{% trans "تواصل عبر واتساب" %}</a></li>{% endif %}
+        {% if site.email %}<li>{% icon "mail" 18 %}<a href="mailto:{{ site.email }}" dir="ltr">{{ site.email }}</a></li>{% endif %}
+        {% if site.address %}<li>{% icon "pin" 18 %}<span>{{ site|tf:"address" }}</span></li>{% endif %}
+      </ul>
+      {% endif %}
+    </div>
+    <div>
+      <h2 class="footer-h">{% trans "روابط سريعة" %}</h2>
+      <ul class="footer-links">
+        <li><a href="{% url 'properties:list' %}">{% icon "building" 18 %}<span>{% trans "المشاريع" %}</span></a></li>
+        <li><a href="{% url 'finder' %}">{% icon "search" 18 %}<span>{% trans "ابحث عن وحدة" %}</span></a></li>
+        <li><a href="{% url 'core:financing' %}">{% icon "wallet" 18 %}<span>{% trans "التمويل وسكني" %}</span></a></li>
+        <li><a href="{% url 'compare' %}">{% icon "scale" 18 %}<span>{% trans "قارن المشاريع" %}</span></a></li>
+        <li><a href="{% url 'properties:map' %}">{% icon "pin" 18 %}<span>{% trans "خريطة المشاريع" %}</span></a></li>
+        <li><a href="{% url 'calculators' %}">{% icon "calc" 18 %}<span>{% trans "حاسبات التمويل" %}</span></a></li>
+        <li><a href="{% url 'cms:blog' %}">{% icon "article" 18 %}<span>{% trans "المدونة" %}</span></a></li>
+        <li><a href="{% url 'core:faq' %}">{% icon "info" 18 %}<span>{% trans "الأسئلة الشائعة" %}</span></a></li>
+        <li><a href="{% url 'core:about' %}">{% icon "users" 18 %}<span>{% trans "من نحن" %}</span></a></li>
+      </ul>
+    </div>
+    {% if site.instagram or site.x_twitter or site.tiktok or site.facebook or site.snapchat %}
+    <div>
+      <h2 class="footer-h">{% trans "تابعنا" %}</h2>
+      <ul class="footer-links social">
+        {% if site.instagram %}<li><a href="{{ site.instagram }}" target="_blank" rel="noopener">{% icon "instagram" 18 %}<span>Instagram</span></a></li>{% endif %}
+        {% if site.x_twitter %}<li><a href="{{ site.x_twitter }}" target="_blank" rel="noopener">{% icon "x-brand" 18 %}<span>X</span></a></li>{% endif %}
+        {% if site.tiktok %}<li><a href="{{ site.tiktok }}" target="_blank" rel="noopener">{% icon "tiktok" 18 %}<span>TikTok</span></a></li>{% endif %}
+        {% if site.facebook %}<li><a href="{{ site.facebook }}" target="_blank" rel="noopener">{% icon "facebook" 18 %}<span>Facebook</span></a></li>{% endif %}
+        {% if site.snapchat %}<li><a href="{{ site.snapchat }}" target="_blank" rel="noopener">{% icon "snapchat" 18 %}<span>Snapchat</span></a></li>{% endif %}
+      </ul>
+    </div>
+    {% endif %}
+    {% if site.rega_licence and not site.rega_licence_expired or site.wafi_licence and not site.wafi_licence_expired %}
+    <div>
+      <h2 class="footer-h">{% trans "التراخيص" %}</h2>
+      <ul class="footer-links">
+        {% if site.rega_licence and not site.rega_licence_expired %}
+        <li>{% icon "shield" 18 %}<span>{% trans "ترخيص الهيئة العامة للعقار" %}: <bdi dir="ltr">{{ site.rega_licence }}</bdi>{% if site.rega_licence_expiry %} - {% trans "حتى" %} {{ site.rega_licence_expiry|date:"Y-m-d" }}{% endif %}</span></li>
+        {% endif %}
+        {% if site.wafi_licence and not site.wafi_licence_expired %}
+        <li>{% icon "shield" 18 %}<span>{% trans "ترخيص وافي" %}: <bdi dir="ltr">{{ site.wafi_licence }}</bdi>{% if site.wafi_licence_expiry %} - {% trans "حتى" %} {{ site.wafi_licence_expiry|date:"Y-m-d" }}{% endif %}</span></li>
+        {% endif %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+  <div class="footer-bar container">
+    <span>{% trans "جميع الحقوق محفوظة" %} © {{ site.company_name_ar }}</span>
+    <a href="{% url 'core:privacy' %}" class="footer-privacy">{% trans "سياسة الخصوصية" %}</a>
+  </div>
+</footer>
+
+{% if site.phone or site.whatsapp_number %}
+<div class="mobile-bar" role="region" aria-label="{% trans 'تواصل سريع' %}">
+  {% if site.phone %}<a href="tel:{{ site.phone }}" class="mb-call">{% icon "phone" 20 %}<span>{% trans "اتصل" %}</span></a>{% endif %}
+  {% block mobile_bar_extra %}{% endblock %}
+  {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number|wa_digits }}?text={% filter urlencode %}{% trans "أهلاً، أرغب بالاستفسار عن مشاريعكم" %}{% endfilter %}" target="_blank" rel="noopener" class="mb-wa">{% icon "whatsapp" 20 %}<span>{% trans "واتساب" %}</span></a>{% endif %}
+</div>
+{% endif %}
+{% if site.whatsapp_number %}
+<aside aria-label="{% trans 'تواصل سريع' %}"><a href="https://wa.me/{{ site.whatsapp_number|wa_digits }}?text={% filter urlencode %}{% trans "أهلاً، أرغب بالاستفسار عن مشاريعكم" %}{% endfilter %}"
+   target="_blank" rel="noopener" class="whatsapp-float" aria-label="{% trans 'واتساب' %}">{% icon "whatsapp" 26 %}</a></aside>
+{% endif %}
+<dialog id="search-dialog" class="search-dialog" aria-label="{% trans 'بحث سريع' %}" data-api="{% url 'search_api' %}" data-empty="{% trans 'لا نتائج. جرّب اسم مشروع أو حي أو رقم وحدة.' %}" data-projects="{% trans 'المشاريع' %}" data-units="{% trans 'الوحدات المتاحة' %}" data-sar="{% trans 'ر.س' %}">
+  <div class="sd-box">
+    <div class="sd-input">{% icon "search" 20 %}<input type="search" id="search-input" placeholder="{% trans 'ابحث باسم المشروع أو الحي أو رقم الوحدة...' %}" autocomplete="off" aria-label="{% trans 'بحث' %}"><button type="button" class="sd-close" id="search-close" aria-label="{% trans 'إغلاق' %}">Esc</button></div>
+    <div class="sd-results" id="search-results" aria-live="polite"></div>
+  </div>
+</dialog>
+<script src="{% static 'js/theme.js' %}"></script>
+<script src="{% static 'js/main.js' %}" defer></script>
+<script src="{% static 'js/favorites.js' %}" defer></script>
+<script src="{% static 'js/ui.js' %}" defer></script>
+<script src="{% static 'js/search.js' %}" defer></script>
+<script src="{% static 'js/motion.js' %}" defer></script>
+<script src="{% static 'js/tips.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% load static admin_dashboard %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site.company_name_ar|default:"لوحة الأدمن" }}{% endblock %}
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">{{ site.company_name_ar|default:"لوحة الأدمن" }} · الإدارة</a></h1>
+{% endblock %}
+{% block nav-global %}
+{% if user|sales_manager %}<a class="admin-jump" href="{% url 'dashboard:control' %}">مركز الإدارة</a>{% endif %}
+{% if user.is_superuser %}<a class="admin-jump" href="{% url 'dashboard:appearance' %}">ألوان الموقع</a>{% endif %}
+{% if perms.cms.change_aboutpage %}<a class="admin-jump" href="{% url 'admin:cms_aboutpage_changelist' %}">إدارة من نحن</a>{% endif %}
+{% if user|sales_user %}<a class="admin-jump" href="{% url 'dashboard:leads' %}">العملاء</a>{% endif %}
+<a class="admin-jump" href="{% url 'core:home' %}" target="_blank" rel="noopener">الموقع ↗</a>
+{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin-brand.css' %}">
+<style>:root{--brand:{{ site.primary_color|default:"#0d3b66" }};--brand-accent:{{ site.accent_color|default:"#c9a24d" }};}
+html[data-theme="light"] #header{background:var(--brand);}</style>
+<script src="{% static 'js/admin-theme.js' %}"></script>
+{% endblock %}
+
+{% block messages %}{{ block.super }}
+{% if cl %}<div class="tip" role="note" data-tip-id="adm-list"><span class="tip-ico" aria-hidden="true">؟</span><div class="tip-body"><strong>قائمة السجلات</strong>استخدم البحث والمرشّحات على الجانب لتضييق القائمة، واضغط على أي صف للتعديل. يمكنك تحديد عدة صفوف وتنفيذ إجراء جماعي من القائمة أعلى الجدول.</div><button type="button" class="tip-x" aria-label="إخفاء التلميح">×</button></div>
+{% elif adminform %}<div class="tip" role="note" data-tip-id="adm-form"><span class="tip-ico" aria-hidden="true">؟</span><div class="tip-body"><strong>نموذج التعديل</strong>الحقول المميزة بالخط العريض مطلوبة. احفظ بزر «حفظ»، أو «حفظ وإضافة آخر» لمتابعة الإدخال. ما تحفظه يظهر في الموقع فوراً.</div><button type="button" class="tip-x" aria-label="إخفاء التلميح">×</button></div>
+{% elif request.path == "/admin/" or request.resolver_match.url_name == "index" %}<div class="tip" role="note" data-tip-id="adm-home"><span class="tip-ico" aria-hidden="true">؟</span><div class="tip-body"><strong>مرحباً بك في الإدارة</strong>من «إعدادات الموقع» تغيّر الاسم والشعار والألوان وأرقام التواصل. المشاريع والوحدات تُدار من قسم PROPERTIES، والمحتوى من CMS، والعملاء من CRM.</div><button type="button" class="tip-x" aria-label="إخفاء التلميح">×</button></div>{% endif %}
+<script src="{% static 'js/tips.js' %}" defer></script>
+{% endblock %}

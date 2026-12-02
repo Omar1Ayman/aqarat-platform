@@ -1,0 +1,8 @@
+<div class="card task-card{% if late %} is-late{% endif %}" data-task>
+  <span class="task-time{% if late %} is-late{% endif %}">{{ f.due_at|date:"m-d H:i" }}</span>
+  <div><strong>{{ f.note }}</strong><small><a href="{% url 'dashboard:lead_detail' f.lead_id %}">{{ f.lead.name }}</a> · <span dir="ltr">{{ f.lead.phone }}</span>{% if f.agent %} · {{ f.agent.get_full_name|default:f.agent.username }}{% endif %}</small></div>
+  <div class="task-actions">
+    <a class="btn btn-sm btn-outline" href="tel:{{ f.lead.phone }}">اتصال</a>
+    <form method="post" action="{% url 'dashboard:followup_done' f.pk %}" data-done-form>{% csrf_token %}<button class="btn btn-sm btn-accent">تمت</button></form>
+  </div>
+</div>

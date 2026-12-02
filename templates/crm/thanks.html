@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n ui %}
+{% block title %}{% trans "شكراً لك" %} | {{ site.company_name_ar }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container narrow center thanks">
+    <span class="thanks-icon">{% icon "check" 38 %}</span>
+    <h1>{% trans "شكراً لك!" %}</h1>
+    <p class="lead">{% trans "وصلنا طلبك، وسيتواصل معك فريق المبيعات في أقرب وقت." %}</p>
+    <div class="thanks-next">
+      <div class="card">{% icon "phone" 22 %}<strong>{% trans "1. نتصل بك" %}</strong><small>{% trans "سنتواصل لتأكيد التفاصيل." %}</small></div>
+      <div class="card">{% icon "calendar" 22 %}<strong>{% trans "2. نرتب المعاينة" %}</strong><small>{% trans "في الوقت الذي يناسبك." %}</small></div>
+      <div class="card">{% icon "key" 22 %}<strong>{% trans "3. تختار وحدتك" %}</strong><small>{% trans "ونوضح لك خطط الدفع." %}</small></div>
+    </div>
+    {% if site.phone or site.whatsapp_number %}<p>{% trans "للتواصل الفوري:" %}
+      {% if site.phone %}<a href="tel:{{ site.phone }}" dir="ltr">{{ site.phone }}</a>{% endif %}
+      {% if site.phone and site.whatsapp_number %} {% trans "أو" %} {% endif %}
+      {% if site.whatsapp_number %}<a href="https://wa.me/{{ site.whatsapp_number|wa_digits }}" target="_blank" rel="noopener">{% trans "واتساب" %}</a>{% endif %}</p>{% endif %}
+    <a href="{% url 'properties:list' %}" class="btn btn-accent">{% trans "العودة للمشاريع" %}</a>
+  </div>
+</section>
+{% endblock %}
